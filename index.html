@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06182f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PokéDive">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>PokéDive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -683,6 +691,12 @@ body.lab #scene,body.lab #fx{display:none}
       <div class="bag" id="bag-list"></div>
       <p class="fine" style="margin-top:12px">Each item works once and is gone after you use it. Solve Professor's Groups to earn more.</p>
     </div>
+    <div class="panel sect" id="install" hidden>
+      <h2>Get the app</h2>
+      <p class="fine" id="install-p" style="margin-bottom:12px"></p>
+      <button class="btn primary" id="btn-install" type="button" hidden>Install PokéDive</button>
+      <button class="alink" id="install-hide" type="button" style="display:block;margin:8px auto 0">Hide this</button>
+    </div>
     <div class="panel sect">
       <h2>Regions</h2>
       <div class="rchips" id="region-chips"></div>
@@ -944,6 +958,11 @@ body.lab #scene,body.lab #fx{display:none}
   <div id="acct-in" hidden>
     <p class="ovp" id="acct-who"></p>
     <p class="ovp" id="acct-sync"></p>
+    <div id="acct-pw" hidden>
+      <p class="ovp" style="margin-bottom:10px">Add a password so you can also sign in with your email. Handy if Google sign-in won't open in the home screen app.</p>
+      <input class="afield" id="acct-newpw" type="password" placeholder="New password (6+ characters)" autocomplete="new-password">
+      <button class="btn primary" id="acct-addpw" type="button" style="width:100%;margin-bottom:10px">Add password</button>
+    </div>
     <button class="btn ghost" id="acct-signout" type="button">Sign out</button>
   </div>
   <p class="aerr" id="acct-err" aria-live="polite"></p>
@@ -2307,7 +2326,7 @@ function renderStart(){
   $('stats-sub').textContent=count(store.badges)+' of '+BADGES.length+' badges';
   $('raid-sub').textContent=raidSub();
   $('groups-sub').textContent=groupsSub();
-  renderTrainer();renderBag();
+  renderTrainer();renderBag();renderInstall();
   disp=target=0;lastZone=zoneAt(0)[1];
   show('start');paintDepth();
   checkEggs();
@@ -4799,6 +4818,30 @@ function leaveDive(){
   else{h='LEAVE THIS DIVE?';p='Unlimited dives you leave are not saved and give no EXP.'+(run.candy?' The Rare Candy you used is gone.':'');}
   confirmBox(h,p,m==='mp'?'Keep playing':'Keep diving',m==='mp'?'End party':'Leave',function(){if(run===mine&&!$('s-play').hidden)renderStart();});
 }
+
+/* ---------- installable app (home screen) ---------- */
+var STANDALONE=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+var IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var installEvt=null;
+function renderInstall(){
+  var p=$('install');if(!p)return;
+  var hid=false;try{hid=localStorage.getItem('pokedive.noinstall')==='1';}catch(e){}
+  var show=!STANDALONE&&!hid&&(!!installEvt||IOS);
+  p.hidden=!show;if(!show)return;
+  $('btn-install').hidden=!installEvt;
+  $('install-p').textContent=installEvt?'Add PokéDive to your home screen. It gets its own icon and opens full screen like a normal app.'
+    :'Open this page in Safari, tap the Share button, then choose "Add to Home Screen". The app keeps its own save, so sign in there to bring your progress.';
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvt=e;renderInstall();});
+window.addEventListener('appinstalled',function(){installEvt=null;renderInstall();toast('INSTALLED','POKÉDIVE IS ON YOUR HOME SCREEN','Open it from there next time');});
+function acctAddPw(){
+  var pw=$('acct-newpw').value;
+  if(pw.length<6){acctMsg(AUTHERR['auth/weak-password']);return;}
+  var u=fbUser;if(!u||!u.email)return;
+  u.updatePassword(pw).then(function(){return u.reload();}).then(function(){fbUser=FB.auth().currentUser||u;
+    $('acct-newpw').value='';renderAcctModal();acctMsg('Password added. You can now also sign in with '+u.email+'.',true);
+  },acctErr);
+}
 /* ---------- Mystery Egg hatching ---------- */
 var hatchQ=[],hatchTok=0;
 function checkEggs(){
@@ -4964,6 +5007,7 @@ function renderAcctModal(){
   if(on){
     $('acct-who').textContent=acctName()+(fbUser.email?' ('+fbUser.email+')':'');
     $('acct-sync').textContent=syncText();
+    $('acct-pw').hidden=!fbUser.email||fbUser.providerData.some(function(x){return x&&x.providerId==='password';});
   }else{
     $('acct-name').hidden=acctMode!=='up';
     $('acct-submit').textContent=acctMode==='up'?'Create account':'Sign in';
@@ -4982,6 +5026,8 @@ var AUTHERR={
   'auth/too-many-requests':'Too many tries. Wait a minute and try again.','auth/network-request-failed':'No connection. Check your internet and try again.',
   'auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/user-cancelled':'',
   'auth/unauthorized-domain':'Sign-in isn\'t set up for this web address yet.','auth/operation-not-allowed':'That sign-in method isn\'t turned on yet.',
+  'auth/provider-already-linked':'Your account already has a password.','auth/credential-already-in-use':'Another account already uses that email with a password.',
+  'auth/requires-recent-login':'For safety, sign out and sign back in, then try again.',
   'auth/web-storage-unsupported':'This browser blocks sign-in. Open the game in Safari or Chrome.','auth/operation-not-supported-in-this-environment':'This browser blocks sign-in. Open the game in Safari or Chrome.'
 };
 function acctErr(e){var c=e&&e.code||'';acctMsg(c in AUTHERR?AUTHERR[c]:'Something went wrong. Try again.');}
@@ -4990,7 +5036,8 @@ function acctGoogle(){
   var auth=FB.auth(),prov=new window.firebase.auth.GoogleAuthProvider();
   acctMsg('');
   auth.signInWithPopup(prov).catch(function(e){
-    if(e&&e.code==='auth/popup-blocked'){auth.signInWithRedirect(prov).catch(acctErr);return;}
+    if(e&&e.code==='auth/popup-blocked'&&!STANDALONE){auth.signInWithRedirect(prov).catch(acctErr);return;}
+    if(STANDALONE&&!(e&&AUTHERR[e.code]==='')){acctMsg('Google sign-in couldn\'t open inside the app. Use your email and password instead. Signed up with Google? Sign in on the website, tap your account and add a password.');return;}
     acctErr(e);
   });
 }
@@ -5099,6 +5146,13 @@ $('acct-form').addEventListener('submit',acctSubmit);
 $('acct-toggle').addEventListener('click',function(){acctMode=acctMode==='up'?'in':'up';acctMsg('');renderAcctModal();});
 $('acct-forgot').addEventListener('click',acctForgot);
 $('acct-signout').addEventListener('click',acctSignOut);
+$('btn-install').addEventListener('click',function(){
+  if(!installEvt)return;var ev=installEvt;installEvt=null;
+  ev.prompt();(ev.userChoice||Promise.resolve()).then(function(){renderInstall();},function(){renderInstall();});
+});
+$('install-hide').addEventListener('click',function(){try{localStorage.setItem('pokedive.noinstall','1');}catch(e){}renderInstall();});
+$('acct-addpw').addEventListener('click',acctAddPw);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
 resize();renderStart();fbBoot();
 requestAnimationFrame(frame);
 })();
