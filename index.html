@@ -4841,7 +4841,8 @@ function hatchNext(){
    document, saves/{uid}, written over the REST API with the player's ID token, so only
    they can read or write it (see the Firestore rules). Guests keep playing on this device
    exactly as before. FBCONFIG stays null until the Firebase project exists. */
-var FBCONFIG=null;
+var FBCONFIG={apiKey:'AIzaSyAxFA8CJ44Sd0ePkEVtoN-BhQ18iSXyT4c',authDomain:'pokedive-22e95.firebaseapp.com',projectId:'pokedive-22e95',
+  storageBucket:'pokedive-22e95.firebasestorage.app',messagingSenderId:'760904670019',appId:'1:760904670019:web:d77a59e04bb5402ef82df6'};
 var ACCTKEY='pokedive.acct',FB=null,fbUser=null,cloudT=0,cloudBusy=false,cloudTok='',localRev=0,acctStatus='',acctMode='in',lastSync=0;
 var ACCT=(function(){try{var a=JSON.parse(localStorage.getItem(ACCTKEY)||'null');if(a&&typeof a==='object'&&typeof a.uid==='string')return a;}catch(e){}return {uid:'',syncedAt:0,dirty:false};})();
 function acctSave(){try{localStorage.setItem(ACCTKEY,JSON.stringify(ACCT));}catch(e){}}
