@@ -1009,7 +1009,7 @@ var ORDER=['S','D','R','T','C','P'];
 var RANK='XPCTRDS';
 var DOWN={S:'D',D:'R',R:'T',T:'C',C:'P',P:'X'};
 var CATS={type:'Types',matchup:'Matchups',color:'Colors',region:'Regions',legend:'Legendaries',gimmick:'Megas & G-Max',evo:'Evolution',special:'Specials',form:'Regional forms',letter:'Letters',
-  people:'Trainers',team:'Trainer teams',place:'Places',move:'Moves',item:'Items',ability:'Abilities',world:'World',misc:'Trivia',kanto:'Gen 1'};
+  dual:'Dual types',typereg:'Types by region',people:'Trainers',team:'Trainer teams',place:'Places',move:'Moves',item:'Items',ability:'Abilities',world:'World',misc:'Trivia',kanto:'Gen 1'};
 var DIFFS={normal:'Normal',legend:'Legendary'};
 
 /* National Dex names (1 to 1025) and types, two letters per entry */
@@ -1128,6 +1128,50 @@ dp('ss','evo','Name a Pokémon that never evolves (no Legendaries or Mythicals)'
 'ABCDEFGHIJKLMNOPQRSTUVWYZ'.split('').forEach(function(L){
   var l=L.toLowerCase();
   dp('lt'+L,'letter','Name a Pokémon whose name starts with '+L,function(e){return norm(e.name).charAt(0)===l;},function(e){return e.name+' doesn\'t start with '+L+'.';},{min:8});
+});
+
+/* ---------- v2 prompts (added 2026-12-04). Flagged v2 so days before then keep their original prompts ---------- */
+function dp2(id,c,q,test,why,x){var p=dp(id,c,q,test,why,x);p.v2=true;return p;}
+function typeList(e){return e.types.map(function(t){return TYPENAMES[t];}).join('/');}
+TYPEKEYS.forEach(function(t,ti){
+  var T=TYPENAMES[ti];
+  dp2('pu'+ti,'type','Name a pure '+T+'-type Pokémon (no second type)',function(e){return e.types.length===1&&e.types[0]===ti;},function(e){return e.name+' is '+typeList(e)+' type.';},{forms:true,min:6});
+  dp2('rs'+ti,'matchup','Name a Pokémon whose type resists '+T+'-type attacks',function(e){var m=eff(ti,e.types);return m>0&&m<1;},function(e){var m=eff(ti,e.types);return e.name+(m===0?' is immune to ':m>1?' is weak to ':' takes neutral damage from ')+T+' attacks.';},{forms:true});
+  dp2('im'+ti,'matchup','Name a Pokémon whose type makes it immune to '+T+'-type attacks',function(e){return eff(ti,e.types)===0;},function(e){return e.name+' isn\'t immune to '+T+' attacks by type.';},{forms:true,min:6});
+  dp2('qw'+ti,'matchup','Name a Pokémon that takes 4× damage from '+T+'-type attacks',function(e){return eff(ti,e.types)>=4;},function(e){return e.name+' takes '+eff(ti,e.types)+'× damage from '+T+' attacks.';},{forms:true,min:6});
+  for(var tj=ti+1;tj<TYPEKEYS.length;tj++)(function(tj){
+    var U=TYPENAMES[tj];
+    dp2('du'+ti+'_'+tj,'dual','Name a Pokémon that\'s both '+T+' and '+U+' type',function(e){return e.types.indexOf(ti)>=0&&e.types.indexOf(tj)>=0;},function(e){return e.name+' is '+typeList(e)+' type.';},{forms:true,min:6});
+  })(tj);
+  REGIONS.forEach(function(r,ri){
+    dp2('tr'+ti+'_'+ri,'typereg','Name '+an(T)+'-type Pokémon that debuted in '+r,function(e){return e.reg===ri&&e.types.indexOf(ti)>=0;},function(e){return e.types.indexOf(ti)<0?e.name+' isn\'t '+an(T)+' type.':e.name+' debuted in '+REGIONS[e.reg]+'.';},{forms:true,min:6});
+  });
+});
+REGIONS.forEach(function(r,ri){
+  dp2('lr'+ri,'legend','Name a Legendary or Mythical Pokémon that debuted in '+r,function(e){return (e.leg||e.myth)&&e.reg===ri;},function(e){return !(e.leg||e.myth)?e.name+' isn\'t Legendary or Mythical.':e.name+' debuted in '+REGIONS[e.reg]+'.';},{min:5});
+});
+REGIONS.forEach(function(r,ri){
+  COLORS.forEach(function(c,ci){
+    dp2('cr'+ci+'_'+ri,'color','Name '+an(c)+' Pokémon that debuted in '+r+' (by official Pokédex color)',function(e){return e.col===ci&&e.reg===ri;},function(e){return e.col!==ci?e.name+'\'s Pokédex color is '+COLORS[e.col]+'.':e.name+' debuted in '+REGIONS[e.reg]+'.';},{min:6});
+  });
+  dp2('t3r'+ri,'evo','Name a third-stage evolution that debuted in '+r+' (baby lines count)',function(e){return e.stage===3&&e.reg===ri;},function(e){return e.stage!==3?e.name+' is a '+['','first','second','third'][e.stage]+'-stage Pokémon.':e.name+' debuted in '+REGIONS[e.reg]+'.';},{min:5});
+  dp2('ssr'+ri,'evo','Name a Pokémon from '+r+' that never evolves (no Legendaries or Mythicals)',function(e){return e.stage===1&&!e.evolves&&!e.leg&&!e.myth&&e.reg===ri;},function(e){return e.leg||e.myth?e.name+' is '+(e.leg?'Legendary':'Mythical')+', which doesn\'t count.':e.reg!==ri?e.name+' debuted in '+REGIONS[e.reg]+'.':e.name+' is part of an evolution line.';},{min:5});
+});
+dp2('md','evo','Name a middle evolution (it evolved once and evolves again)',function(e){return e.stage===2&&e.evolves;},function(e){return e.stage!==2?e.name+' is a '+['','first','second','third'][e.stage]+'-stage Pokémon.':e.name+' doesn\'t evolve any further.';});
+dp2('f2','evo','Name a Pokémon that evolved once and can\'t evolve again',function(e){return e.stage===2&&!e.evolves;},function(e){return e.stage!==2?e.name+' is a '+['','first','second','third'][e.stage]+'-stage Pokémon.':e.name+' can still evolve.';});
+dp2('fe','evo','Name a first-stage Pokémon that can evolve',function(e){return e.stage===1&&e.evolves;},function(e){return e.stage!==1?e.name+' is a '+['','first','second','third'][e.stage]+'-stage Pokémon.':e.name+' never evolves.';});
+'ABCDEFGHIKLMNOPRSTUXYZ'.split('').forEach(function(L){
+  var l=L.toLowerCase();
+  dp2('le'+L,'letter','Name a Pokémon whose name ends with '+L,function(e){var n=norm(e.name);return n.charAt(n.length-1)===l;},function(e){return e.name+' doesn\'t end with '+L+'.';},{min:8});
+});
+[4,5,6,7,8,9,10,11].forEach(function(n){
+  dp2('nl'+n,'letter','Name a Pokémon with exactly '+n+' letters in its name (spaces and symbols don\'t count)',function(e){return norm(e.name).length===n;},function(e){return e.name+' has '+norm(e.name).length+' letters.';},{min:8});
+});
+dp2('dl','letter','Name a Pokémon with a double letter in its name, like the "pp" in Jigglypuff',function(e){return /(.)\1/.test(norm(e.name));},function(e){return e.name+' has no double letter.';},{min:8});
+dp2('se','letter','Name a Pokémon whose name starts and ends with the same letter',function(e){var n=norm(e.name);return n.charAt(0)===n.charAt(n.length-1);},function(e){return e.name+' starts and ends with different letters.';},{min:6});
+'AEIOU'.split('').forEach(function(V){
+  var v=V.toLowerCase();
+  dp2('vw'+V,'letter','Name a Pokémon whose name has at least three '+V+'\'s',function(e){return norm(e.name).split(v).length-1>=3;},function(e){return e.name+' has '+(norm(e.name).split(v).length-1)+' '+V+'\'s.';},{min:6});
 });
 
 /* ---------- pools, filters and tiers ---------- */
@@ -1473,9 +1517,9 @@ function rng(str){
 }
 function shuffle(a,rand){for(var i=a.length-1;i>0;i--){var j=Math.floor(rand()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 /* Pick n prompts round-robin across categories, so 36 matchup prompts don't crowd out the rest */
-function pickCats(list,n,rand){
+function pickCats(list,n,rand,merged){
   var groups={},cats=[],out=[];
-  list.forEach(function(p){if(!groups[p.c]){groups[p.c]=[];cats.push(p.c);}groups[p.c].push(p);});
+  list.forEach(function(p){var g=merged?dgrp(p):p.c;if(!groups[g]){groups[g]=[];cats.push(g);}groups[g].push(p);});
   shuffle(cats,rand);
   while(out.length<n){
     var any=false;
@@ -1487,14 +1531,67 @@ function pickCats(list,n,rand){
   }
   return out;
 }
-function pickRun(diff,F,rand){
-  var data=NORMALP.filter(function(p){return available(p,F);});
+function pickRun(diff,F,rand,legacy){
+  var data=NORMALP.filter(function(p){return (!legacy||!p.v2)&&available(p,F);});
   var game=diff==='legend'?GAMEP.filter(function(p){return available(p,F);}):[];
   var nGame=Math.min(4,game.length);
-  var out=pickCats(game,nGame,rand).concat(pickCats(data,7-nGame,rand));
+  var out=pickCats(game,nGame,rand,!legacy).concat(pickCats(data,7-nGame,rand,!legacy));
   return shuffle(out,rand);
 }
-function dailyPrompts(date,diff){return pickRun(diff,ALLF,rng('pokedive|'+diff+'|'+date));}
+/* ---------- Daily Dive schedule (from 2026-12-04) ----------
+   Every prompt group keeps its own shuffled deck, so a prompt only comes back after every
+   other prompt in its group has had a turn. Groups are dealt from a weighted deck, at most one
+   per group per day, so small groups (Megas and G-Max, regional forms) show up far less often.
+   The schedule is replayed day by day from DAILY_EPOCH, so everyone gets the same seven prompts.
+   If the prompt list changes, move DAILY_EPOCH to the first day of the new list. */
+var DAILY_EPOCH='2026-12-04',DSCHED={};
+var DWEIGHT={type:2,matchup:2,letter:2,people:2};
+function dgrp(p){
+  if(p.c==='gimmick'||p.c==='form')return 'special';
+  if(!p.data&&(p.c==='kanto'||p.c==='evo'||p.c==='ability'))return 'misc';
+  if(!p.data&&p.c==='team')return 'people';
+  return p.c;
+}
+function dayIndex(date){return Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(DAILY_EPOCH+'T00:00:00Z'))/864e5);}
+function makeSched(list,n,seed){
+  var S={seed:seed,groups:{},names:[],catDeck:[],catCycle:0,decks:{},cycles:{}};
+  list.forEach(function(p){var g=dgrp(p);if(!S.groups[g]){S.groups[g]=[];S.names.push(g);}S.groups[g].push(p);});
+  S.n=Math.min(n,S.names.length);
+  return S;
+}
+function schedDay(S){
+  var picked=[],held=[];
+  while(picked.length<S.n){
+    if(!S.catDeck.length){
+      var d=[];S.names.forEach(function(g){for(var i=0;i<(DWEIGHT[g]||1);i++)d.push(g);});
+      S.catDeck=shuffle(d,rng(S.seed+'|cats|'+(S.catCycle++)));
+    }
+    var g=S.catDeck.shift();
+    if(picked.indexOf(g)>=0)held.push(g);else picked.push(g);
+  }
+  S.catDeck=held.concat(S.catDeck);
+  return picked.map(function(g){
+    var dk=S.decks[g];
+    if(!dk||!dk.length){
+      var c=S.cycles[g]=(S.cycles[g]||0)+1,lastP=S.last&&S.last[g];
+      dk=S.decks[g]=shuffle(S.groups[g].slice(),rng(S.seed+'|'+g+'|'+c));
+      /* a new round never opens with the prompt that closed the last one */
+      if(dk.length>1&&dk[0]===lastP)dk.push(dk.shift());
+    }
+    var p=dk.shift();(S.last=S.last||{})[g]=p;return p;
+  });
+}
+function dailyPrompts(date,diff){
+  if(date<DAILY_EPOCH)return pickRun(diff,ALLF,rng('pokedive|'+diff+'|'+date),true);
+  var idx=dayIndex(date),st=DSCHED[diff];
+  if(!st){
+    var data=NORMALP.filter(function(p){return available(p,ALLF);}),legend=diff==='legend';
+    st=DSCHED[diff]={upTo:-1,days:[],data:makeSched(data,legend?3:7,'pd2|'+diff+'|data'),
+      game:legend?makeSched(GAMEP.filter(function(p){return available(p,ALLF);}),4,'pd2|legend|game'):null};
+  }
+  while(st.upTo<idx){st.upTo++;var out=st.game?schedDay(st.game):[];st.days[st.upTo]=out.concat(schedDay(st.data));}
+  return shuffle(st.days[idx].slice(),rng('pokedive2|'+diff+'|'+date));
+}
 /*</CORE>*/
 
 /* ================= DIVERS ================= */
