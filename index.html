@@ -1645,7 +1645,9 @@ var NORMALMIN=20;
     L(p,/^du/.test(p.id)?'ltype':'deep');
   });
   /* fold Normal's small groups together so no group runs through its prompts too fast */
-  var FOLD={evo:'special',inspire:'shape',color:'colreg',region:'colreg'};
+  /* the narrower, less obvious Egg Groups are Legendary deep cuts; broad ones stay in Normal */
+  ['eg12','eg9','eg11','eg10','eg6','eg14'].forEach(function(id){NORMALP.forEach(function(p){if(p.id===id)L(p,'deep');});});
+  var FOLD={evo:'special',inspire:'shape',color:'colreg',region:'colreg',egg:'dex'};
   NORMALP.forEach(function(p){if(p.set3==='N'&&FOLD[p.g3])p.g3=FOLD[p.g3];});
 })();
 /* v3 availability: Normal prompts must still have NORMALMIN answers after region filters */
