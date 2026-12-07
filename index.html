@@ -1219,7 +1219,9 @@ dp3('xg','N','evo','evo','Name a Pokémon that evolves from a Pokémon of an old
 /* NORMAL: Pokédex number ranges */
 for(var dx=1;dx<=1025;dx+=50)(function(a){
   var b=Math.min(a+49,1025);
-  dp3('dx'+a,'N','dex','dex','Name a Pokémon numbered #'+a+' to #'+b+' in the National Pokédex',function(e){return e.id>=a&&e.id<=b;},function(e){return e.name+' is #'+e.id+'.';},{min:20});
+  /* the two Pokémon named as a hint (the range's first and last) only score Pidgey */
+  var dxp=dp3('dx'+a,'N','dex','dex','Name a Pokémon from #'+a+' '+DEX[a-1]+' to #'+b+' '+DEX[b-1]+' in the National Pokédex',function(e){return e.id>=a&&e.id<=b;},function(e){return e.name+' is #'+e.id+'.';},{min:20});
+  dxp.pidgey=[a,b];
 })(dx);
 /* NORMAL: Paradox Pokémon and multiple forms */
 dp3('pxa','N','special','paradox','Name an Ancient Paradox Pokémon (like Great Tusk)',function(e){return !!CURS.ancient[e.id];},function(e){return CURS.future[e.id]?e.name+' is a Future Paradox Pokémon.':e.name+' isn\'t a Paradox Pokémon.';},{min:6});
@@ -1295,6 +1297,7 @@ function poolOf(p,F){
     if(e.clever&&!e.form)t='C';
     map[e.k]=t;
   });
+  if(p.pidgey)list.forEach(function(e){if(!e.form&&p.pidgey.indexOf(e.id)>=0)map[e.k]='P';});
   var lifted={};
   if(surp&&p.data){
     var cap=Math.max(1,Math.round(n*0.15)),got=0;
