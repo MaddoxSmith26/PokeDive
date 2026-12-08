@@ -63,6 +63,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .px{font-family:var(--display)}
 
 /* ---------- shared ---------- */
+/* Normal / Legendary folder tabs that sit on the Daily Dive button; the picked one runs straight into it */
+.divewrap{display:flex;flex-direction:column}
+.dtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative;z-index:2;align-items:end}
+.dtabs button{height:40px;border-radius:14px 14px 0 0;font-family:var(--display);font-size:11px;line-height:1.4;background:var(--panel);color:var(--ink-dim);border:2px solid var(--line);border-bottom:0;margin-bottom:0}
+.dtabs button[aria-pressed=true]{height:44px;margin-bottom:-2px;background:var(--tab);color:#fff;border-color:rgba(255,255,255,.35);
+ text-shadow:1px 2px 0 var(--tabso)}
+.divewrap.l .dtabs button[aria-pressed=true]{border-color:#ffd84d;color:#ffd84d}
+.divewrap #btn-daily{position:relative;z-index:1}
+.divewrap.n #btn-daily{border-top-left-radius:0}
+.divewrap.l #btn-daily{border-top-right-radius:0}
+:root[data-skin="ocean"] .divewrap{--tab:#7fd8f6;--tabso:#063a66}
+:root[data-skin="lava"] .divewrap{--tab:#ffb347;--tabso:#4a0b02}
+:root[data-skin="forest"] .divewrap{--tab:#bfeaa0;--tabso:#0f3a12}
+:root[data-skin="ocean"] .divewrap.l{--tab:#1b2a4a;--tabso:#020a18}
+:root[data-skin="lava"] .divewrap.l{--tab:#1a0603;--tabso:#1a0300}
+:root[data-skin="forest"] .divewrap.l{--tab:#0e2a24;--tabso:#021006}
 /* Daily Dive button: a pixel scene that follows the scenery, stormier on Legendary */
 #btn-daily.scene{position:relative;isolation:isolate;overflow:hidden;min-height:108px;padding:22px 108px 34px 16px;text-align:left;color:#fff;background:var(--sky);
  font-size:15px;text-shadow:1px 0 0 var(--so),-1px 0 0 var(--so),0 1px 0 var(--so),0 -1px 0 var(--so),2px 3px 0 var(--so);
@@ -758,12 +774,7 @@ body.lab #scene,body.lab #fx{display:none}
       <div class="forms" data-forms></div>
       <div class="shinyline" data-shiny></div>
     </div>
-    <div class="panel sect">
-      <h2>Difficulty</h2>
-      <div class="seg two" id="diff-seg"></div>
-      <p class="fine" id="diff-note" style="margin-top:10px"></p>
-    </div>
-    <button class="btn primary scene" id="btn-daily">Daily Dive<small id="daily-sub"></small><span class="scn" id="daily-scn" aria-hidden="true"></span><img class="dv" id="daily-dv" alt="" hidden></button>
+    <div class="divewrap" id="divewrap"><div class="dtabs" id="diff-seg" role="tablist" aria-label="Difficulty"></div><button class="btn primary scene" id="btn-daily">Daily Dive<small id="daily-sub"></small><span class="scn" id="daily-scn" aria-hidden="true"></span><img class="dv" id="daily-dv" alt="" hidden></button></div>
     <button class="btn raidbtn" id="btn-raid">Max Raid<small id="raid-sub"></small></button>
     <button class="btn labbtn" id="btn-groups">Professor's Groups<small id="groups-sub"></small></button>
     <details class="panel sect dd" id="bag" hidden>
@@ -2732,12 +2743,12 @@ function renderTrainer(){
 }
 function renderDiff(){
   var seg=$('diff-seg');seg.textContent='';
-  [['normal','Pokémon questions'],['legend','Plus game questions, ×2 EXP']].forEach(function(o){
-    var b=el('button','',DIFFS[o[0]]);b.type='button';b.setAttribute('aria-pressed',String(store.mode===o[0]));
-    b.appendChild(el('small','',o[1]));
-    b.addEventListener('click',function(){store.mode=o[0];save();renderStart();});seg.appendChild(b);
+  ['normal','legend'].forEach(function(m){
+    var b=el('button','',DIFFS[m].toUpperCase());b.type='button';b.setAttribute('role','tab');
+    b.setAttribute('aria-pressed',String(store.mode===m));b.setAttribute('aria-selected',String(store.mode===m));
+    b.addEventListener('click',function(){if(store.mode===m)return;store.mode=m;save();renderStart();});seg.appendChild(b);
   });
-  $('diff-note').textContent=store.mode==='normal'?'Broad Pokémon prompts. Every valid Pokémon counts, and rarer picks dive deeper.':'Everything in Normal, plus Gym Leaders, towns, TMs, items and more from the games.';
+  $('divewrap').className='divewrap '+(store.mode==='legend'?'l':'n');
 }
 function renderRegions(){
   var host=$('region-chips'),F=store.regions,all=allOn(F);host.textContent='';
