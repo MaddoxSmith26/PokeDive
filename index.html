@@ -63,6 +63,158 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .px{font-family:var(--display)}
 
 /* ---------- shared ---------- */
+/* ===== Rival Battle ===== */
+/* home button: a VS screen with today's rival */
+#btn-battle{position:relative;isolation:isolate;overflow:hidden;min-height:112px;padding:22px 120px 40px 16px;text-align:left;font-size:15px;color:#fff;
+ background:#3a0a14;border:2px solid #ffd84d;box-shadow:0 5px 0 #1a0408;
+ text-shadow:1px 0 0 #1a0408,-1px 0 0 #1a0408,0 1px 0 #1a0408,0 -1px 0 #1a0408,2px 3px 0 #1a0408}
+#btn-battle:active{transform:translateY(3px);box-shadow:0 2px 0 #1a0408}
+#btn-battle small{opacity:1;font-size:13px;font-weight:700;color:#ffe3a8;text-shadow:1px 1px 0 #1a0408,-1px 1px 0 #1a0408,1px -1px 0 #1a0408,-1px -1px 0 #1a0408}
+#btn-battle .bsn{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#btn-battle .bs1{position:absolute;inset:0;background:repeating-linear-gradient(-28deg,#8a1222 0 22px,#5e0a18 22px 44px);background-size:200% 100%;animation:bstripe 3s linear infinite}
+@keyframes bstripe{to{background-position:-100px 0}}
+#btn-battle .bs2{position:absolute;left:-10%;right:-10%;top:52%;height:20px;background:#111;transform:rotate(-6deg);border-top:2px solid #ffd84d;border-bottom:2px solid #ffd84d}
+#btn-battle .bfl{position:absolute;right:20px;top:0;bottom:0;width:120px;background:radial-gradient(ellipse at 50% 55%,rgba(255,216,77,.45),transparent 65%);animation:bflash 2.2s ease-in-out infinite}
+@keyframes bflash{0%,100%{opacity:.4}50%{opacity:1}}
+#btn-battle .bb6{position:absolute;bottom:10px;width:14px;height:14px;border-radius:50%;border:2px solid #111;background:linear-gradient(180deg,#e33 0 44%,#111 44% 56%,#fff 56%);animation:bball 1.8s ease-in-out infinite}
+@keyframes bball{0%,100%{transform:translateY(0)}20%{transform:translateY(-5px)}}
+#btn-battle .rival{position:absolute;right:6px;bottom:-4px;width:112px;height:112px;object-fit:contain;image-rendering:pixelated;z-index:-1;animation:brival 3s ease-in-out infinite}
+#btn-battle .rival.beat{filter:grayscale(.6) brightness(.8)}
+@keyframes brival{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){#btn-battle .bsn *,#btn-battle .rival{animation:none!important}}
+
+#s-battle{gap:12px}
+#s-battle .pball{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #222;background:linear-gradient(180deg,#e33 0 44%,#222 44% 56%,#fff 56%);position:relative}
+#s-battle .pball:after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;border:1.5px solid #222}
+#s-battle .pball.f{filter:grayscale(1) brightness(.5)}
+#s-battle img.px{image-rendering:pixelated}
+#s-battle img.flip{transform:scaleX(-1)}
+/* intro */
+.btvs{position:relative;overflow:hidden;border-radius:20px;min-height:520px;background:repeating-linear-gradient(-28deg,#7a0e1e 0 26px,#5a0816 26px 52px);background-size:200% 100%;border:2px solid #ffd84d}
+.btvs.go{animation:bstripe 4s linear infinite}
+.btvs:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 45%,rgba(255,90,90,.35),transparent 60%),linear-gradient(180deg,transparent 55%,rgba(0,0,0,.6));pointer-events:none}
+.btvs .band{position:absolute;left:-20px;right:-20px;top:44px;height:84px;background:#111;transform:rotate(-6deg);border-top:4px solid #ffd84d;border-bottom:4px solid #ffd84d;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.btvs .band small{font-family:var(--display);font-size:8px;color:#ffb3bf;margin-bottom:8px}
+.btvs .band b{font-family:var(--display);font-weight:400;font-size:15px;color:#ffd84d;line-height:1.5;text-align:center;text-shadow:3px 3px 0 #7a0e1e}
+.btvs.go .band{animation:bslam .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes bslam{0%{transform:rotate(-6deg) scale(2.4);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:1}}
+.btvs .trn{position:absolute;right:0;top:140px;width:220px;height:220px;object-fit:contain;image-rendering:pixelated;z-index:1;filter:drop-shadow(0 0 18px rgba(255,80,80,.6))}
+.btvs.go .trn{animation:bslide .7s .25s cubic-bezier(.2,1,.3,1) both}
+@keyframes bslide{0%{transform:translateX(120%)}100%{transform:none}}
+.btvs .who{position:absolute;left:18px;right:18px;bottom:20px;z-index:3}
+.btvs .who h3{font-family:var(--display);font-weight:400;font-size:13px;line-height:1.6;color:#fff;text-shadow:2px 2px 0 #000;margin-bottom:6px}
+.btvs .who p{font-size:15px;color:#ffd6dc;margin-bottom:14px;font-weight:600}
+.btvs .balls{display:flex;gap:8px}
+.btvs .balls .pball{width:24px;height:24px}
+.btvs.go .balls .pball{animation:bpop .35s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes bpop{0%{transform:scale(0)}100%{transform:scale(1)}}
+/* PC */
+.btslots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.btslots .slot{background:rgba(6,24,47,.94);border:2px solid rgba(255,216,77,.7);border-radius:14px;text-align:center;padding:8px 4px;position:relative;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.btslots .slot.empty{border-style:dashed;border-color:var(--line)}
+.btslots .slot .n{position:absolute;left:8px;top:6px;font-family:var(--display);font-size:9px;color:var(--accent)}
+.btslots .slot img{width:72px;height:72px}
+.btslots .slot b{display:block;font-family:var(--display);font-size:8px;font-weight:400;line-height:1.5}
+.btslots .slot small{display:block;font-size:11px;color:var(--ink-dim)}
+.btslots .slot .mv{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.btslots .slot .mv button{width:28px;height:24px;border-radius:7px;background:rgba(255,255,255,.12);font-size:11px;color:var(--ink)}
+.btgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.btgrid .mon{background:rgba(6,24,47,.94);border:1px solid var(--line);border-radius:12px;text-align:center;padding:6px 2px 7px;position:relative;cursor:pointer}
+.btgrid .mon.on{border:2px solid var(--accent);background:#3a3208}
+.btgrid .mon img{width:56px;height:56px;display:block;margin:6px auto 0}
+.btgrid .mon b{display:block;font-size:11px;font-weight:600;line-height:1.15}
+.btgrid .mon .no{position:absolute;left:6px;top:4px;font-size:9px;color:var(--ink-dim)}
+.btgrid .mon .star{position:absolute;right:3px;top:1px;width:24px;height:24px;font-size:14px;color:rgba(255,255,255,.35)}
+.btgrid .mon .star.a{color:#ffd84d;text-shadow:0 0 6px rgba(255,216,77,.8)}
+.btgrid .mon .dots{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;margin-top:3px}
+.btgrid .mon .dots button{width:14px;height:14px;border-radius:50%;position:relative}
+.btgrid .mon .dots button:after{content:'';position:absolute;left:4px;top:4px;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3)}
+.btgrid .mon .dots button.a:after{background:var(--accent)}
+.btgrid .mon .bxp{height:5px;margin:4px 8px 0;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+.btgrid .mon .bxp i{display:block;height:100%;background:#6be36b}
+.btgrid .mon .bxp.sh i{background:linear-gradient(90deg,#ffd84d,#fff1a8)}
+.btgrid .mon .bxp.tot i{background:linear-gradient(90deg,#9ad4ff,#e6f6ff)}
+.btgrid .mon .tg{font-size:9.5px;color:var(--ink-dim);margin-top:2px;line-height:1.2}
+#bt-go:disabled{opacity:.55}
+/* fight */
+.btfield{position:relative;height:330px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#bfe6ff 0%,#e8f6ff 42%,#9ad86a 42.3%,#7cc24f 100%);border:2px solid rgba(255,255,255,.4)}
+.btfield.shake{animation:bshake .45s}
+@keyframes bshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.btfield .pf{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#c8ec98,#8fcf5c 60%,#6aa83f);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.btfield .pf.o{right:14px;top:130px;width:170px;height:46px}
+.btfield .pf.m{left:-14px;top:276px;width:210px;height:56px}
+.btfield .sp{position:absolute;image-rendering:pixelated}
+#bt-op{right:30px;top:36px;width:136px;height:136px;animation:bidle 2.6s ease-in-out infinite}
+#bt-me{left:8px;top:132px;width:176px;height:176px;animation:bidle 2.2s ease-in-out infinite}
+#bt-me.flip{transform:scaleX(-1)}
+@keyframes bidle{50%{translate:0 -4px}}
+#bt-op.enter-o{animation:benter .7s ease-out}
+@keyframes benter{0%{scale:0;filter:brightness(6)}60%{scale:1.12;filter:brightness(2)}100%{scale:1;filter:none}}
+#bt-me.enter-m{animation:bmein .6s ease-out}
+@keyframes bmein{0%{translate:-140% 0;opacity:0}100%{translate:0 0;opacity:1}}
+#bt-me.lunge-m{animation:blm .5s ease-in-out}
+@keyframes blm{40%{translate:70px -40px}}
+#bt-op.lunge-o{animation:blo .5s ease-in-out}
+@keyframes blo{40%{translate:-70px 40px}}
+.btfield .sp.hit{animation:bhit .5s steps(2) !important}
+@keyframes bhit{0%,100%{opacity:1}25%,75%{opacity:0}}
+#bt-op.faint,#bt-me.faint{transition:translate .5s ease-in,opacity .5s;translate:0 60px;opacity:0;animation:none}
+#bt-me.evolving{animation:bevo 1.6s ease-in-out}
+@keyframes bevo{0%{filter:brightness(1)}20%,40%,60%,80%{filter:brightness(0) invert(1) drop-shadow(0 0 12px #fff)}30%,50%,70%{filter:brightness(1)}100%{filter:brightness(0) invert(1) drop-shadow(0 0 20px #fff)}}
+#bt-me.evolved{animation:bevd .8s ease-out}
+@keyframes bevd{0%{filter:brightness(0) invert(1) drop-shadow(0 0 20px #fff);scale:1.15}100%{filter:none;scale:1}}
+.btbox{position:absolute;background:#f8f8f0;border:3px solid #384850;color:#283038;padding:8px 10px;box-shadow:4px 4px 0 rgba(0,0,0,.25);width:190px;border-radius:10px 10px 10px 2px}
+.btbox b{font-family:var(--display);font-size:10px;font-weight:400;display:block;margin-bottom:6px}
+.btbox .lv{font-size:11px;font-weight:700;color:#506070}
+.btbox.o{left:12px;top:14px}.btbox.m{right:12px;top:196px;border-radius:10px 10px 2px 10px}
+.btbox .mini{display:flex;gap:4px;margin-top:6px}
+.btbox .mini .pball{width:14px;height:14px;border-width:1.5px}.btbox .mini .pball:after{width:4px;height:4px;margin:-2px;border-width:1px}
+.btbox .wbar{height:7px;border-radius:4px;background:#d8e0e0;margin-top:6px;overflow:hidden;border:1px solid #9aa}
+.btbox .wbar i{display:block;height:100%;background:#58c858;transition:width .6s}
+.btbox .wbar i.sh{background:linear-gradient(90deg,#e0b020,#ffd84d)}
+#bt-shield{position:absolute;right:36px;top:30px;width:130px;height:130px;border-radius:50%;border:4px solid rgba(120,200,255,.9);background:radial-gradient(circle,rgba(160,220,255,.15),rgba(120,200,255,.45));opacity:0;pointer-events:none}
+#bt-shield.pop{animation:bshield .9s ease-out}
+@keyframes bshield{0%{opacity:0;scale:.5}30%{opacity:1;scale:1.05}100%{opacity:0;scale:1.2}}
+.arrow{position:absolute;left:50%;top:40%;width:84px;height:84px;margin:-42px;border-radius:20px;display:grid;place-items:center;font-size:44px;font-weight:800;color:#fff;opacity:0;pointer-events:none;z-index:5}
+.arrow.g{background:#3fae5a}.arrow.r{background:#d95050}
+.arrow.show{animation:barrow .9s ease-out}
+@keyframes barrow{0%{opacity:0;scale:.3}25%{opacity:1;scale:1.1}70%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+.bttray{background:#283848;border:2px solid #f0c050;border-radius:20px;padding:12px}
+.btchips{display:flex;gap:5px;margin-bottom:10px}
+.btchips .chip{flex:1;text-align:center;font-family:var(--display);font-size:8px;padding:8px 0;border-radius:8px;background:rgba(255,255,255,.08);color:#a8c9de}
+.btchips .chip.done{text-decoration:line-through;opacity:.45}
+.btchips .chip.on{background:#f0c050;color:#2a1c00}
+.btq{background:#f8f8f0;border:3px solid #384850;border-radius:10px;color:#283038;padding:12px 14px;font-size:16px;font-weight:600;line-height:1.35;margin-bottom:10px}
+.btq .D{font-family:var(--display);font-size:10px;color:#a05a00;display:block;margin-bottom:8px}
+.btans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btans button{padding:18px 0;border-radius:14px;text-align:center;font-family:var(--display);font-size:12px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.btans button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+#bt-hi{background:#3fae5a}#bt-lo{background:#d95050}
+.btmsg{font-size:13.5px;color:#e8f0f8;margin-top:10px;min-height:20px}
+.last{font-size:12.5px;margin-top:6px;padding-left:10px;border-left:4px solid}
+.last.g{border-color:#3fae5a;color:#b8f0c4}.last.r{border-color:#d95050;color:#ffc4c4}
+/* results */
+#bt-rh{font-family:var(--display);font-size:18px;font-weight:400;text-align:center;line-height:1.5;animation:bresult .6s cubic-bezier(.2,1.7,.4,1)}
+#bt-rh.win{color:var(--accent)}#bt-rh.lose{color:#ff8a96}
+@keyframes bresult{0%{scale:.3;opacity:0}100%{scale:1;opacity:1}}
+#bt-rsub{text-align:center;color:var(--ink-dim);font-size:14px}
+.bttab{width:100%;border-collapse:collapse;font-size:12.5px}
+.bttab th{font-family:var(--display);font-size:7.5px;font-weight:400;color:var(--ink-dim);text-align:left;padding:8px 6px}
+.bttab td{padding:6px;border-top:1px solid var(--line)}
+.bttab tr{animation:browin .4s both}
+@keyframes browin{0%{opacity:0;translate:-10px 0}100%{opacity:1;translate:0 0}}
+.bttab td.s{font-family:var(--display);font-size:8px;color:var(--accent)}
+.bttab td img{width:34px;height:34px;vertical-align:middle;margin:-6px 0}
+.bttab td.v{font-weight:700;text-align:center;white-space:nowrap}
+.bttab tr.ev td{color:#ffd84d;font-weight:600;text-align:center}
+.arr{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;color:#fff;font-weight:800;font-size:13px}
+.arr.g{background:#3fae5a}.arr.r{background:#d95050}.arr.b{background:#6b8aa8}
+.btxp{padding:10px 14px}
+.btxp .xr{display:flex;align-items:center;gap:10px;padding:6px 0}
+.btxp .xr img{width:52px;height:52px;flex:none}
+.btxp .xr b{font-size:14px;display:block}
+.btxp .xr span{font-size:12.5px;color:var(--ink-dim)}
+@media (prefers-reduced-motion:reduce){#s-battle *{animation-duration:.01s!important;animation-iteration-count:1!important}}
 /* Professor's Groups button: a bright lab with today's professor on the right */
 #btn-groups.lscene{position:relative;isolation:isolate;overflow:hidden;min-height:138px;padding:58px 120px 40px 16px;text-align:left;font-size:15px;color:#16324f;
  background:linear-gradient(115deg,rgba(255,255,255,.75) 0 18%,transparent 40%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20width%3D%228%22%20height%3D%228%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23f4f8fb%22/%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e3ecf3%22/%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23f4f8fb%22/%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e3ecf3%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23f4f8fb%22/%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e3ecf3%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23f4f8fb%22/%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e3ecf3%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23f4f8fb%22/%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e3ecf3%22/%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23f4f8fb%22/%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e3ecf3%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23f4f8fb%22/%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e3ecf3%22/%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23e3ecf3%22/%3E%3C/svg%3E") 0 0/24px 24px repeat,#f4f8fb;
@@ -830,6 +982,7 @@ body.lab #scene,body.lab #fx{display:none}
     <div class="divewrap" id="divewrap"><div class="dtabs" id="diff-seg" role="tablist" aria-label="Difficulty"></div><button class="btn primary scene" id="btn-daily">Daily Dive<small id="daily-sub"></small><span class="scn" id="daily-scn" aria-hidden="true"></span><img class="dv" id="daily-dv" alt="" hidden></button></div>
     <button class="btn raidbtn rscene" id="btn-raid">Max Raid<small id="raid-sub"></small><span class="rs" id="raid-scn" aria-hidden="true"></span><img class="rmon" id="raid-mon" alt="" hidden></button>
     <button class="btn labbtn lscene" id="btn-groups">Professor's Groups<small id="groups-sub"></small><span class="ls" id="groups-scn" aria-hidden="true"></span><img class="prof" id="groups-prof" alt=""></button>
+    <button class="btn" id="btn-battle" type="button">Rival Battle<small id="battle-sub"></small><span class="bsn" id="battle-scn" aria-hidden="true"></span><img class="rival" id="battle-rival" alt=""></button>
     <details class="panel sect dd" id="bag" hidden>
       <summary><h2>Items</h2><span class="sum" id="bag-sum"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="ddb">
@@ -862,6 +1015,7 @@ body.lab #scene,body.lab #fx{display:none}
         <details class="hq"><summary><span>PARTY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>2 to 4 players take turns on one device, each diving the same 7 prompts. If two or more players give the same answer, each of them drops one tier for it, so go for answers nobody else will think of.</p></div></details>
         <details class="hq"><summary><span>MAX RAID</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Guess the day&#39;s Dynamax Pokémon in 6 tries. Each guess compares type, evolution stage, color, habitats and generation.</p><p>Green is a match, yellow is partly right, red is no match, and the arrows show whether the answer&#39;s stage or generation is higher or lower. A Max Potion adds a 7th guess and a Silph Scope reveals one clue.</p></div></details>
         <details class="hq"><summary><span>PROFESSOR&#39;S GROUPS</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Sort 16 Pokémon into 4 groups of 4 that share something. Pick 4 and tap Submit. You can make 4 mistakes.</p><p>Groups go from easiest to hardest: Poké Ball, Great Ball, Ultra Ball, Master Ball. Watch for Pokémon that look like they fit more than one group. Solving earns a lab gift item, research EXP and the day&#39;s professor stamp.</p></div></details>
+        <details class="hq"><summary><span>RIVAL BATTLE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>A rival challenges you with 6 Pokémon. Pick 3 from your PC and set their order. Each round asks if your Pokémon&#39;s base stat is higher or lower than the rival&#39;s, using each of HP, Attack, Defense, Sp. Atk, Sp. Def and Speed once.</p><p>Right answers knock out their Pokémon. A wrong answer knocks out yours and the next one takes the same question. A tie blocks the attack and that stat moves to their next Pokémon. If both sides send out the same Pokémon, you guess if its stat is over or under 100.</p><p>Only the daily battle earns wins. 6 wins evolve a Pokémon one stage, and once its line is fully evolved, 6 more unlock the final form&#39;s shiny. Lose and nobody keeps progress, except an evolution that already happened mid-battle. Everyone starts with Pikachu, Bidoof and Caterpie, and raid catches and egg hatches join your PC.</p></div></details>
       </div>
     </details>
     <p class="fine brandfine">Unofficial fan-made trivia. Pokémon names and sprites belong to their owners.</p>
@@ -875,7 +1029,51 @@ body.lab #scene,body.lab #fx{display:none}
     <div class="tiles">
       <button class="tile" id="btn-dex"><b>POKÉDEX</b><small id="dex-sub">0 / 1025 caught</small></button>
       <button class="tile" id="btn-stats"><b>STATS</b><small>Logbook, records, reward track</small></button>
-      <button class="tile wide" id="btn-badges"><b>BADGES</b><small id="stats-sub"></small></button>
+      <button class="tile" id="btn-badges"><b>BADGES</b><small id="stats-sub"></small></button>
+      <button class="tile" id="btn-pc"><b>PC</b><small id="pc-sub"></small></button>
+    </div>
+  </section>
+
+  <!-- RIVAL BATTLE -->
+  <section class="screen" id="s-battle" hidden>
+    <div class="bar"><button class="sq" id="bt-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7"/></svg></button><h2 id="bt-title">RIVAL BATTLE</h2></div>
+    <div id="bt-intro">
+      <div class="btvs" id="bt-anim">
+        <div class="band"><small id="bt-kicker">TODAY'S CHALLENGER</small><b>A CHALLENGER<br>APPROACHES!</b></div>
+        <img class="trn" id="bt-trimg" alt="">
+        <div class="who"><h3 id="bt-trn"></h3><p id="bt-trp"></p><div class="balls" id="bt-balls"></div></div>
+      </div>
+      <button class="btn primary" id="bt-choose" type="button" style="margin-top:14px">CHOOSE YOUR TEAM</button>
+    </div>
+    <div id="bt-pick" hidden>
+      <div class="btslots" id="bt-slots"></div>
+      <p class="fine" id="bt-pchint" style="margin:12px 0;padding:10px 12px;border-radius:12px;background:rgba(6,24,47,.92)"></p>
+      <div class="btgrid" id="bt-grid"></div>
+      <button class="btn primary" id="bt-go" type="button" style="margin-top:14px;position:sticky;bottom:8px">BATTLE!</button>
+    </div>
+    <div id="bt-fight" hidden>
+      <div class="btfield" id="bt-field">
+        <div class="pf o"></div><div class="pf m"></div>
+        <img class="sp px" id="bt-op" alt=""><img class="sp px" id="bt-me" alt="">
+        <div id="bt-shield"></div>
+        <div class="btbox o"><b id="bt-opn"></b><div class="mini" id="bt-opballs"></div></div>
+        <div class="btbox m"><b id="bt-men"></b><span class="lv" id="bt-mep"></span><div class="wbar"><i id="bt-mebar"></i></div><div class="mini" id="bt-meballs"></div></div>
+        <div class="arrow" id="bt-arrow"></div>
+      </div>
+      <div class="bttray" style="margin-top:12px">
+        <div class="btchips" id="bt-chips"></div>
+        <div class="btq"><span class="D" id="bt-qs"></span><span id="bt-q"></span></div>
+        <div class="btans"><button type="button" id="bt-hi">▲ HIGHER</button><button type="button" id="bt-lo">▼ LOWER</button></div>
+        <p class="btmsg" id="bt-msg"></p>
+        <p class="last" id="bt-last" hidden></p>
+      </div>
+    </div>
+    <div id="bt-res" hidden>
+      <div class="panel" style="padding:16px 14px;margin-bottom:12px"><h2 id="bt-rh"></h2><p id="bt-rsub" style="margin-top:8px"></p></div>
+      <div class="panel" style="padding:4px 6px 6px"><table class="bttab" id="bt-rtab"></table></div>
+      <div class="panel btxp" id="bt-xp" style="margin-top:12px"></div>
+      <button class="btn primary" id="bt-again" type="button" style="margin-top:14px">UNLIMITED BATTLE</button>
+      <button class="btn ghost" id="bt-pcbtn" type="button" style="margin-top:10px">OPEN PC</button>
     </div>
   </section>
 
@@ -2742,7 +2940,7 @@ function evolveCheck(mine){
 
 /* ================= GAME ================= */
 var run=null,mp=null,state='idle',deadline=0,nextT=0,LIMIT=25000,C=138.23;
-var SCREENS=['start','profile','raid','groups','party','pass','play','results','race','dex','stats'];
+var SCREENS=['start','profile','battle','raid','groups','party','pass','play','results','race','dex','stats'];
 function show(name){
   SCREENS.forEach(function(s){$('s-'+s).hidden=(s!==name);});
   document.body.classList.toggle('lab',name==='groups');
@@ -2774,6 +2972,7 @@ function renderStart(){
   $('stats-sub').textContent=count(store.badges)+' of '+BADGES.length+' earned';
   $('raid-sub').textContent=raidSub();renderRaidBtn();
   $('groups-sub').textContent=groupsSub();renderGroupsBtn();
+  renderBattleBtn();$('battle-sub').textContent=btSub();$('pc-sub').textContent=btPC().length+' Pokémon';
   renderTrainer();renderBag();renderInstall();
   disp=target=0;lastZone=zoneAt(0)[1];
   show('start');paintDepth();
@@ -4956,6 +5155,393 @@ function groupsState(date){
 }
 function groupOf(pz,id){for(var i=0;i<4;i++){if(pz[i][2].indexOf(id)>=0)return i;}return -1;}
 function groupsStreak(){var s=store.groupsStats;return (s.last===today()||s.last===yesterday())?s.streak:0;}
+/* ================= RIVAL BATTLE =================
+   Six higher-or-lower stat questions against a rival's team of six, with a team of three from your PC.
+   Only the daily battle (same rival, team and stat order for everyone) earns wins. Wins evolve a Pokemon
+   (6 per stage) or, once its line is fully evolved, unlock the final form's shiny (6 more). */
+var EVF=[0,1,2,0,4,5,0,7,8,0,10,11,0,13,14,0,16,17,0,19,0,21,0,23,172,25,0,27,0,29,30,0,32,33,173,35,0,37,174,39,0,41,0,43,44,0,46,0,48,0,50,0,52,0,54,0,56,0,58,0,60,61,0,63,64,0,66,67,0,69,70,0,72,0,74,75,0,77,0,79,0,81,0,0,84,0,86,0,88,0,90,0,92,93,0,0,96,0,98,0,100,0,102,0,104,236,236,0,0,109,0,111,440,0,0,0,116,0,118,0,120,439,0,238,239,240,0,0,0,129,0,0,0,133,133,133,0,0,138,0,140,0,446,0,0,0,0,147,148,0,0,0,152,153,0,155,156,0,158,159,0,161,0,163,0,165,0,167,42,0,170,0,0,0,0,175,0,177,0,179,180,44,298,183,438,61,0,187,188,0,0,191,0,0,194,133,133,0,79,0,0,360,0,0,204,0,0,95,0,209,0,123,0,0,0,0,216,0,218,0,220,0,0,223,0,458,0,0,228,117,0,231,137,0,0,0,236,0,0,0,0,113,0,0,0,0,246,247,0,0,0,0,252,253,0,255,256,0,258,259,0,261,0,263,0,265,266,265,268,0,270,271,0,273,274,0,276,0,278,0,280,281,0,283,0,285,0,287,288,0,290,290,0,293,294,0,296,0,0,0,300,0,0,0,304,305,0,307,0,309,0,0,0,0,406,0,316,0,318,0,320,0,322,0,0,325,0,0,328,329,0,331,0,333,0,0,0,0,0,339,0,341,0,343,0,345,0,347,0,349,0,0,0,353,0,355,0,433,0,0,0,361,0,363,364,0,366,366,0,0,0,371,372,0,374,375,0,0,0,0,0,0,0,0,0,0,0,387,388,0,390,391,0,393,394,0,396,397,0,399,0,401,0,403,404,0,315,0,408,0,410,0,412,412,0,415,0,0,418,0,420,0,422,190,0,425,0,427,200,198,0,431,0,0,434,0,436,0,0,0,0,0,0,443,444,0,0,447,0,449,0,451,0,453,0,0,456,0,0,459,215,82,108,112,114,125,126,176,193,133,133,207,221,233,281,299,356,361,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,495,496,0,498,499,0,501,502,0,504,0,506,507,0,509,0,511,0,513,0,515,0,517,0,519,520,0,522,0,524,525,0,527,0,529,0,0,532,533,0,535,536,0,0,0,540,541,0,543,544,0,546,0,548,0,0,551,552,0,554,0,0,557,0,559,0,0,562,0,564,0,566,0,568,0,570,0,572,0,574,575,0,577,578,0,580,0,582,583,0,585,0,0,588,0,590,0,592,0,0,595,0,597,0,599,600,0,602,603,0,605,0,607,608,0,610,611,0,613,0,0,616,0,0,619,0,0,622,0,624,0,0,627,0,629,0,0,0,633,634,0,636,0,0,0,0,0,0,0,0,0,0,0,0,0,650,651,0,653,654,0,656,657,0,659,0,661,662,0,664,665,0,667,0,669,670,0,672,0,674,0,0,677,0,679,680,0,682,0,684,0,686,0,688,0,690,0,692,0,694,0,696,0,698,133,0,0,0,0,704,705,0,0,708,0,710,0,712,0,714,0,0,0,0,0,0,0,722,723,0,725,726,0,728,729,0,731,732,0,734,0,736,737,0,739,0,0,742,0,744,0,0,747,0,749,0,751,0,753,0,755,0,757,0,759,0,761,762,0,0,0,0,767,0,769,0,0,772,0,0,0,0,0,0,0,0,0,782,783,0,0,0,0,0,789,790,790,0,0,0,0,0,0,0,0,0,0,0,803,0,0,0,0,808,0,810,811,0,813,814,0,816,817,0,819,0,821,822,0,824,825,0,827,0,829,0,831,0,833,0,835,0,837,838,0,840,840,0,843,0,0,846,0,848,0,850,0,852,0,854,0,856,857,0,859,860,264,52,222,83,122,562,0,868,0,0,0,872,0,0,0,0,0,878,0,0,0,0,0,0,885,886,0,0,0,0,891,0,0,0,0,0,0,234,123,217,550,215,211,0,0,906,907,0,909,910,0,912,913,0,915,0,917,0,919,0,921,922,0,924,0,926,0,928,929,0,0,932,933,0,935,935,0,938,0,940,0,942,0,944,0,946,0,948,0,0,951,0,953,0,955,0,957,958,0,960,0,0,963,0,965,0,0,0,969,0,971,0,0,974,0,0,0,57,194,203,206,625,0,0,0,0,0,0,0,0,0,0,0,0,0,996,997,0,999,0,0,0,0,0,0,0,0,0,0,840,0,1012,0,0,0,0,884,1011,0,0,0,0,0,0];
+var KIDS={};EVF.forEach(function(f,i){if(f)(KIDS[f]=KIDS[f]||[]).push(i+1);});
+var BT_START=[25,399,10];
+var BT_STAT=['HP','Attack','Defense','Sp. Atk','Sp. Def','Speed'],BT_ST=['HP','ATK','DEF','SPA','SPD','SPE'];
+var RIVALS=[['blue','Blue'],['silver','Silver'],['brendan','Brendan'],['may','May'],['wally','Wally'],['barry','Barry'],['cheren','Cheren'],['bianca','Bianca'],
+  ['hugh','Hugh'],['calem','Calem'],['serena','Serena'],['shauna','Shauna'],['hau','Hau'],['gladion','Gladion'],['hop','Hop'],['marnie','Marnie'],['bede','Bede'],
+  ['nemona','Nemona'],['arven','Arven'],['penny','Penny'],['kieran','Kieran'],['carmine','Carmine']];
+var RIVAL_SIL='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><g fill="#1a0610"><ellipse cx="40" cy="22" rx="12" ry="13"/><path d="M24 18q16-16 32 0l4 3q-20-7-40 0z"/><path d="M20 80l5-38q3-7 15-8 12 1 15 8l5 38z"/></g></svg>');
+if(!store.bt||typeof store.bt!=='object')store.bt={};
+['own','ev','sp','sh','tot','sel','use'].forEach(function(k){if(!store.bt[k]||typeof store.bt[k]!=='object'||Array.isArray(store.bt[k]))store.bt[k]={};});
+if(!Array.isArray(store.bt.team))store.bt.team=[];
+(function(){var s=store.bt.stats,d={played:0,wins:0,streak:0,best:0,last:''};if(!s||typeof s!=='object')s=store.bt.stats={};for(var k in d){if(typeof s[k]!==typeof d[k])s[k]=d[k];}})();
+
+function btSt(id,i){return XD.st[id-1][i];}
+function btName(id){return DEX[id-1];}
+function btRoot(id){while(EVF[id-1])id=EVF[id-1];return id;}
+function btFamily(root){var out=[root],q=[root];while(q.length){var x=q.shift();(KIDS[x]||[]).forEach(function(k){out.push(k);q.push(k);});}return out;}
+function btDepth(id){var d=0;while(EVF[id-1]){id=EVF[id-1];d++;}return d;}
+/* forms you own outright: the three starters, raid catches, egg hatches, and anything unlocked by battling */
+function btOwned(){
+  var o={};BT_START.forEach(function(i){o[i]=1;});
+  [store.raidCaught,store.eggCaught,store.bt.own].forEach(function(m){for(var k in m)if(+k>=1&&+k<=1025)o[+k]=1;});
+  return o;
+}
+/* owning a form also lets you play as any earlier stage of it */
+function btPlayable(){var own=btOwned(),p={};for(var k in own){var id=+k;while(id&&!p[id]){p[id]=1;id=EVF[id-1];}}return p;}
+function btShinyOK(id){return !!store.bt.sh[id]||store.eggCaught[id]===2;}
+/* where a form's wins go: evolving itself, evolving a later stage you can already play, the final form's shiny, or just its total */
+function btMode(F,P){
+  P=P||btPlayable();
+  var lk=(KIDS[F]||[]).filter(function(k){return !P[k];});
+  if(lk.length)return {k:'evo',key:F,self:true,have:store.bt.ev[F]||0,locked:lk};
+  var q=(KIDS[F]||[]).slice().sort(function(a,b){return a-b;}),fin=[];
+  if(!q.length)fin.push(F);
+  while(q.length){
+    var x=q.shift(),ks=KIDS[x]||[],l2=ks.filter(function(k){return !P[k];});
+    if(l2.length)return {k:'evo',key:x,self:false,have:store.bt.ev[x]||0,locked:l2};
+    if(!ks.length)fin.push(x);
+    ks.slice().sort(function(a,b){return a-b;}).forEach(function(k){q.push(k);});
+  }
+  fin.sort(function(a,b){return a-b;});
+  for(var i=0;i<fin.length;i++)if(!btShinyOK(fin[i]))return {k:'sh',key:fin[i],have:store.bt.sp[fin[i]]||0};
+  return {k:'tot',key:F,have:store.bt.tot[F]||0};
+}
+function btModeText(m,id){
+  if(m.k==='evo')return m.self?'Evolve '+m.have+'/6':btName(m.key)+' '+m.have+'/6';
+  if(m.k==='sh')return (m.key===id?'Shiny ':btName(m.key)+' shiny ')+m.have+'/6';
+  return m.have+(m.have===1?' win':' wins');
+}
+/* PC: one entry per evolution family, in Pokedex order */
+function btPC(){
+  var P=btPlayable(),fams={};
+  for(var k in P){var r=btRoot(+k);(fams[r]=fams[r]||[]).push(+k);}
+  var out=[];
+  for(var r in fams){
+    var mem=fams[r].sort(function(a,b){return a-b;}),fam=btFamily(+r),lo=Math.min.apply(null,fam);
+    var sel=store.bt.sel[r];
+    if(!P[sel]){sel=mem.slice().sort(function(a,b){return btDepth(b)-btDepth(a)||a-b;})[0];}
+    out.push({root:+r,forms:mem.sort(function(a,b){return btDepth(a)-btDepth(b)||a-b;}),sel:sel,order:lo});
+  }
+  return out.sort(function(a,b){return a.order-b.order;});
+}
+function btFront(img,id,sh){
+  img.classList.remove('flip');
+  var chain=[SPR+(sh?'shiny/':'')+id+'.png',SPR+id+'.png'],i=0;
+  img.onerror=function(){i++;if(i<chain.length)img.src=chain[i];else img.onerror=null;};img.src=chain[0];
+}
+function btBack(img,id,sh){
+  var s=sh?'shiny/':'',chain=[SPR+'back/'+s+id+'.png',SPR+'other/showdown/back/'+s+id+'.gif',SPR+s+id+'.png'],i=0;
+  img.classList.remove('flip');
+  img.onerror=function(){i++;if(i<chain.length){if(i===2)img.classList.add('flip');img.src=chain[i];}else img.onerror=null;};
+  img.src=chain[0];
+}
+function btTrainerImg(img,key){img.onerror=function(){this.onerror=null;this.src=RIVAL_SIL;};img.src=TRAINER_SPR+key+'.png';}
+function btPCName(){var n=typeof acctName==='function'?acctName():'';n=(n||'').split(/\s+/)[0];return n?n.toUpperCase()+"'S PC":'YOUR PC';}
+
+/* the rival, their team and the stat order: the same for everyone on a given day */
+function btSetup(kind,date){
+  var R=kind==='daily'?rng('pokedive|battle|'+date):rng('pokedive|battlefree|'+Date.now()+'|'+Math.random());
+  var tr=RIVALS[Math.floor(R()*RIVALS.length)],opp=[];
+  while(opp.length<6){var id=1+Math.floor(R()*1025);if(opp.indexOf(id)<0)opp.push(id);}
+  return {kind:kind,date:date,tr:tr,opp:opp,queue:shuffle([0,1,2,3,4,5],R),oi:0,team:[],ti:0,log:[],done:false,won:false,started:false,applied:false,cur:null};
+}
+function btDaily(){
+  var t=today(),c=store.bt.daily;
+  if(c&&c.date!==t&&!c.done){c.done=true;c.won=false;c.forfeit=true;if(c.started){btCount(false);}save();}
+  if(!c||c.date!==t){c=store.bt.daily=btSetup('daily',t);}
+  return c;
+}
+function btCount(won){var s=store.bt.stats;s.played++;if(won){s.wins++;s.streak++;s.best=Math.max(s.best,s.streak);}else s.streak=0;s.last=store.bt.daily?store.bt.daily.date:today();}
+var B=null,btBusy=false,btView='intro',btPick=[],btBrowse=false;
+
+/* ---------- home button ---------- */
+function btSub(){
+  var c=store.bt.daily,t=today();
+  if(c&&c.date===t){
+    if(c.done)return c.won?'You beat '+c.tr[1]+'!':c.tr[1]+' won this time.';
+    if(c.started)return 'Paused: '+c.oi+' of 6 defeated';
+  }
+  return 'A challenger approaches!';
+}
+function renderBattleBtn(){
+  var host=$('battle-scn');if(!host)return;
+  if(!host.firstChild){
+    var h='<i class="bs1"></i><i class="bs2"></i><i class="bfl"></i>';
+    for(var i=0;i<6;i++)h+='<span class="bb6" style="left:'+(16+i*22)+'px;animation-delay:'+(i*.18)+'s"></span>';
+    host.innerHTML=h;
+  }
+  var c=btDaily(),im=$('battle-rival');
+  if(im.dataset.k!==c.tr[0]){im.dataset.k=c.tr[0];btTrainerImg(im,c.tr[0]);}
+  im.classList.toggle('beat',!!(c.done&&c.won));
+}
+
+/* ---------- screens ---------- */
+function openBattle(kind){
+  if(kind==='free'){B=store.bt.free&&!store.bt.free.done?store.bt.free:(store.bt.free=btSetup('free',today()));}
+  else B=btDaily();
+  btBusy=false;btBrowse=false;
+  show('battle');$('s-battle').scrollTop=0;
+  if(B.done)btResults(false);
+  else if(B.started)btFight(true);
+  else btIntro();
+}
+function btPane(v){btView=v;$('bt-title').textContent=v==='pick'?btPCName():'RIVAL BATTLE';['bt-intro','bt-pick','bt-fight','bt-res'].forEach(function(id){$(id).hidden=(id!=='bt-'+v);});$('s-battle').classList.toggle('dark',v==='intro'||v==='fight');}
+function btIntro(){
+  btPane('intro');
+  $('bt-kicker').textContent=B.kind==='daily'?'TODAY\'S CHALLENGER':'UNLIMITED BATTLE';
+  $('bt-trn').textContent='RIVAL '+B.tr[1].toUpperCase();
+  $('bt-trp').textContent=B.kind==='daily'?'wants to battle! Same rival and team for everyone today.':'wants to battle! Practice only: no wins or progress.';
+  btTrainerImg($('bt-trimg'),B.tr[0]);
+  var bl=$('bt-balls');bl.textContent='';for(var i=0;i<6;i++){var b=el('i','pball');b.style.animationDelay=(.5+i*.12)+'s';bl.appendChild(b);}
+  var a=$('bt-anim');a.classList.remove('go');void a.offsetWidth;a.classList.add('go');
+}
+function openPC(browse){
+  btBrowse=!!browse;
+  if(browse){show('battle');$('s-battle').scrollTop=0;}
+  var P=btPlayable(),fams={};btPC().forEach(function(e){fams[e.root]=1;});
+  btPick=(store.bt.team||[]).filter(function(r){return fams[r];}).slice(0,3);
+  if(!browse){var pc=btPC();for(var i=0;btPick.length<3&&i<pc.length;i++)if(btPick.indexOf(pc[i].root)<0)btPick.push(pc[i].root);}
+  btPane('pick');renderPC();
+}
+function renderPC(){
+  var pc=btPC(),P=btPlayable(),by={};pc.forEach(function(e){by[e.root]=e;});
+  $('bt-slots').hidden=btBrowse;$('bt-go').hidden=btBrowse;
+  $('bt-pchint').textContent=btBrowse?'Every Pokémon you own, in Pokédex order. Tap the dots to switch forms and the star to use a shiny. Wins come from daily Rival Battles.':'Tap Pokémon to fill your 3 slots. Arrows set the order: slot 1 battles first.';
+  var sl=$('bt-slots');sl.textContent='';
+  for(var s=0;s<3;s++){
+    var r=btPick[s],box=el('div','slot'+(r?'':' empty'));box.appendChild(el('span','n',String(s+1)));
+    if(r&&by[r]){
+      var e=by[r],id=e.sel,im=el('img','px');im.alt='';btFront(im,id,!!store.bt.use[id]&&btShinyOK(id));box.appendChild(im);
+      box.appendChild(el('b','',btName(id).toUpperCase()));box.appendChild(el('small','',btModeText(btMode(id,P),id)));
+      var mv=el('div','mv');
+      [['◀',-1],['▶',1]].forEach(function(a){var b=el('button','',a[0]);b.type='button';b.setAttribute('aria-label',a[1]<0?'Move left':'Move right');
+        (function(ix,d){b.addEventListener('click',function(ev){ev.stopPropagation();var j=ix+d;if(j<0||j>=btPick.length)return;var t=btPick[ix];btPick[ix]=btPick[j];btPick[j]=t;renderPC();});})(s,a[1]);mv.appendChild(b);});
+      box.appendChild(mv);
+      (function(rr){box.addEventListener('click',function(){btPick=btPick.filter(function(x){return x!==rr;});renderPC();});})(r);
+    }else box.appendChild(el('small','','Empty'));
+    sl.appendChild(box);
+  }
+  var g=$('bt-grid');g.textContent='';
+  pc.forEach(function(e){
+    var id=e.sel,on=btPick.indexOf(e.root)>=0,c=el('div','mon'+(on?' on':''));
+    c.appendChild(el('span','no','#'+id));
+    var shOK=btShinyOK(id),useSh=shOK&&!!store.bt.use[id];
+    if(shOK){var st=el('button','star'+(useSh?' a':''),'★');st.type='button';st.setAttribute('aria-label','Use shiny');
+      st.addEventListener('click',function(ev){ev.stopPropagation();store.bt.use[id]=!store.bt.use[id];save();renderPC();});c.appendChild(st);}
+    var im=el('img','px');im.alt='';btFront(im,id,useSh);c.appendChild(im);
+    c.appendChild(el('b','',btName(id)));
+    if(e.forms.length>1){var dots=el('div','dots');e.forms.forEach(function(f){var d=el('button',f===id?'a':'');d.type='button';d.setAttribute('aria-label',btName(f));
+      d.addEventListener('click',function(ev){ev.stopPropagation();store.bt.sel[e.root]=f;save();renderPC();});dots.appendChild(d);});c.appendChild(dots);}
+    var m=btMode(id,P),bar=el('div','bxp'+(m.k==='sh'?' sh':m.k==='tot'?' tot':''));var fill=el('i');fill.style.width=(m.k==='tot'?100:Math.min(100,m.have/6*100))+'%';bar.appendChild(fill);c.appendChild(bar);
+    c.appendChild(el('div','tg',btModeText(m,id)));
+    if(!btBrowse)c.addEventListener('click',function(){
+      if(on)btPick=btPick.filter(function(x){return x!==e.root;});
+      else if(btPick.length<3)btPick.push(e.root);
+      else{btPick[2]=e.root;}
+      renderPC();
+    });
+    g.appendChild(c);
+  });
+  $('bt-go').disabled=btPick.length<3;
+  $('bt-go').textContent=btPick.length<3?'PICK '+(3-btPick.length)+' MORE':'BATTLE!';
+}
+function btStart(){
+  if(btPick.length<3)return;
+  var by={};btPC().forEach(function(e){by[e.root]=e;});
+  store.bt.team=btPick.slice();
+  B.team=btPick.map(function(r){var id=by[r].sel;return {root:r,id:id,sh:!!store.bt.use[id]&&btShinyOK(id),segs:[{id:id,w:0}],faint:false,evo:false};});
+  B.started=true;B.ti=0;B.oi=0;B.cur=B.queue.shift();
+  if(B.kind==='daily')store.bt.daily=B;else store.bt.free=B;
+  save();btFight(false);
+}
+/* ---------- the battle ---------- */
+function btMe(){return B.team[B.ti];}
+function btQ(){
+  var me=btMe().id,op=B.opp[B.oi],s=B.cur;
+  if(me===op){var v=btSt(me,s),thr=v===100?90:100;return {me:me,op:op,s:s,mirror:true,thr:thr,a:v>thr};}
+  return {me:me,op:op,s:s,mirror:false,a:btSt(me,s)>btSt(op,s),tie:btSt(me,s)===btSt(op,s)};
+}
+function btFight(resume){
+  btPane('fight');
+  var oi=$('bt-op'),mi=$('bt-me');
+  btFront(oi,B.opp[B.oi],false);btBack(mi,btMe().id,btMe().sh);
+  btBoxes();btAsk();
+  btAnim(oi,'enter-o',700);btAnim(mi,'enter-m',600);
+  $('bt-msg').textContent=resume?'Battle resumed.':'Rival '+B.tr[1]+' sent out '+btName(B.opp[B.oi])+'! Go, '+btName(btMe().id)+'!';
+  $('bt-last').hidden=true;
+  btTie();
+}
+function btBoxes(){
+  $('bt-opn').textContent=btName(B.opp[B.oi]).toUpperCase();
+  var ob=$('bt-opballs');ob.textContent='';for(var i=0;i<6;i++)ob.appendChild(el('i','pball'+(i<B.oi?' f':'')));
+  var me=btMe(),P=btPlayable(),m=btMode(me.id,P);
+  $('bt-men').textContent=btName(me.id).toUpperCase();
+  var seg=me.segs[me.segs.length-1],have=m.have+seg.w;
+  $('bt-mep').textContent=B.kind==='daily'?(m.k==='evo'?(m.self?'Evolve ':btName(m.key)+' ')+Math.min(have,6)+'/6':m.k==='sh'?'Shiny '+Math.min(have,6)+'/6':have+(have===1?' win':' wins')):'Practice battle';
+  var f=$('bt-mebar');f.className=m.k==='sh'?'sh':'';f.style.width=(B.kind==='daily'&&m.k!=='tot'?Math.min(100,have/6*100):0)+'%';
+  var mb=$('bt-meballs');mb.textContent='';for(var j=0;j<3;j++)mb.appendChild(el('i','pball'+(B.team[j].faint?' f':'')));
+  var ch=$('bt-chips');ch.textContent='';
+  var used={};B.log.forEach(function(l){if(l.ok)used[l.s]=1;});
+  for(var k=0;k<6;k++){var c=el('span','chip'+(k===B.cur?' on':used[k]?' done':''),BT_ST[k]);ch.appendChild(c);}
+}
+function btAsk(){
+  var q=btQ(),me=btName(q.me),op=btName(q.op);
+  $('bt-qs').textContent=BT_STAT[q.s].toUpperCase();
+  $('bt-q').textContent=q.mirror?'Mirror match! Is '+me+'\'s base '+BT_STAT[q.s]+' over or under '+q.thr+'?':'Is '+me+'\'s '+BT_STAT[q.s]+' higher or lower than '+op+'\'s?';
+  $('bt-hi').textContent=q.mirror?'▲ OVER':'▲ HIGHER';$('bt-lo').textContent=q.mirror?'▼ UNDER':'▼ LOWER';
+}
+function btAnim(elm,cls,ms){elm.classList.remove(cls);void elm.offsetWidth;elm.classList.add(cls);setTimeout(function(){elm.classList.remove(cls);},ms);}
+function btLater(fn,ms){setTimeout(fn,REDUCED?Math.min(ms,120):ms);}
+var REDUCED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* a tie between different Pokemon blocks the attack: move to the next stat, and the blocked one goes to the next opponent */
+function btTie(){
+  var q=btQ();if(q.mirror||!q.tie)return false;
+  btBusy=true;
+  B.log.push({s:q.s,me:q.me,op:q.op,blocked:true});
+  var blocked=q.s;
+  if(B.queue.length){B.cur=B.queue.shift();B.queue.unshift(blocked);}
+  else{var opts=[];for(var i=0;i<6;i++)if(i!==blocked&&btSt(q.me,i)!==btSt(q.op,i))opts.push(i);B.cur=opts.length?opts[Math.floor(Math.random()*opts.length)]:blocked;}
+  save();
+  $('bt-msg').textContent=BT_STAT[blocked]+' is tied at '+btSt(q.me,blocked)+'! '+btName(q.op)+' blocked the attack.';
+  btAnim($('bt-field'),'shake',500);btAnim($('bt-shield'),'pop',900);
+  btLater(function(){btBusy=false;btBoxes();btAsk();if(!btTie())btSave();},950);
+  return true;
+}
+function btSave(){if(B.kind==='daily')store.bt.daily=B;else store.bt.free=B;save();}
+function btAnswer(up){
+  if(btBusy||!B||B.done)return;
+  var q=btQ(),ok=(up===q.a),me=btMe(),seg=me.segs[me.segs.length-1];
+  btBusy=true;
+  B.log.push({s:q.s,me:q.me,op:q.op,up:up,ok:ok,mirror:q.mirror,thr:q.thr,shm:me.sh});
+  var arr=$('bt-arrow');arr.className='arrow '+(ok?'g':'r');arr.textContent=up?'▲':'▼';btAnim(arr,'show',900);
+  var last=$('bt-last');last.hidden=false;last.className='last '+(ok?'g':'r');
+  last.textContent=(ok?'Right! ':'Wrong. ')+(q.mirror?btName(q.me)+'\'s '+BT_STAT[q.s]+' is '+(q.a?'over ':'under ')+q.thr+'.':btName(q.me)+'\'s '+BT_STAT[q.s]+' is '+(q.a?'higher':'lower')+'.');
+  if(ok){
+    seg.w++;
+    $('bt-msg').textContent=btName(q.me)+' attacked! '+btName(q.op)+' fainted!';
+    btAnim($('bt-me'),'lunge-m',500);
+    btLater(function(){btAnim($('bt-op'),'hit',500);},250);
+    btLater(function(){$('bt-op').classList.add('faint');},700);
+    btLater(function(){
+      B.oi++;
+      if(B.oi>=6){btEnd(true);return;}
+      B.cur=B.queue.length?B.queue.shift():btPickUsed();
+      var ev=btMaybeEvolve();
+      $('bt-op').classList.remove('faint');btFront($('bt-op'),B.opp[B.oi],false);btAnim($('bt-op'),'enter-o',700);
+      $('bt-msg').textContent='Rival '+B.tr[1]+' sent out '+btName(B.opp[B.oi])+'!';
+      btBoxes();btAsk();btSave();
+      if(ev){$('bt-men').textContent=btName(ev.from).toUpperCase();$('bt-q').textContent='…';$('bt-qs').textContent='';}
+      if(ev)btEvolveAnim(ev,function(){btBusy=false;btTie();});
+      else btLater(function(){btBusy=false;btTie();},500);
+    },1300);
+  }else{
+    me.faint=true;
+    $('bt-msg').textContent=btName(q.op)+' attacked! '+btName(q.me)+' fainted!';
+    btAnim($('bt-op'),'lunge-o',500);
+    btLater(function(){btAnim($('bt-me'),'hit',500);},250);
+    btLater(function(){$('bt-me').classList.add('faint');},700);
+    btLater(function(){
+      B.ti++;
+      if(B.ti>=3){btEnd(false);return;}
+      $('bt-me').classList.remove('faint');btBack($('bt-me'),btMe().id,btMe().sh);btAnim($('bt-me'),'enter-m',600);
+      $('bt-msg').textContent='Go, '+btName(btMe().id)+'! Same question.';
+      btBoxes();btAsk();btSave();
+      btLater(function(){btBusy=false;btTie();},500);
+    },1300);
+  }
+}
+function btPickUsed(){var q=btQ(),o=[];for(var i=0;i<6;i++)if(btSt(q.me,i)!==btSt(q.op,i))o.push(i);return o.length?o[Math.floor(Math.random()*o.length)]:0;}
+/* evolving mid-battle: only in the daily, only once per Pokemon per battle, and it sticks even if you lose */
+function btMaybeEvolve(){
+  if(B.kind!=='daily')return null;
+  var me=btMe();if(me.evo||me.faint)return null;
+  var seg=me.segs[me.segs.length-1],m=btMode(me.id);
+  if(m.k!=='evo'||!m.self||m.have+seg.w<6)return null;
+  var to=m.locked[Math.floor(Math.random()*m.locked.length)],from=me.id;
+  store.bt.own[to]=1;store.bt.ev[from]=0;seg.used=true;
+  if(!store.dex[to])store.dex[to]=1;
+  store.bt.sel[me.root]=to;
+  me.id=to;me.sh=false;me.evo=true;me.segs.push({id:to,w:0});
+  B.log.push({evo:true,from:from,to:to});
+  return {from:from,to:to};
+}
+function btEvolveAnim(ev,done){
+  var mi=$('bt-me');
+  $('bt-msg').textContent='What? '+btName(ev.from)+' is evolving!';
+  mi.classList.add('evolving');
+  btLater(function(){btBack(mi,ev.to,false);},1400);
+  btLater(function(){mi.classList.remove('evolving');btAnim(mi,'evolved',800);$('bt-msg').textContent=btName(ev.from)+' evolved into '+btName(ev.to)+'!';btBoxes();btAsk();},1700);
+  btLater(done,2500);
+}
+function btEnd(won){
+  B.done=true;B.won=won;
+  var gained=[];
+  if(B.kind==='daily'){
+    btCount(won);
+    if(won)gained=btApply();
+  }
+  B.gained=gained;btSave();
+  btLater(function(){btBusy=false;btResults(true);},600);
+}
+/* a won daily: each Pokemon keeps the wins it earned (even if it fainted later); a loss keeps nothing but in-battle evolutions */
+function btApply(){
+  var out=[],P;
+  B.team.forEach(function(t){
+    t.segs.forEach(function(sg){
+      if(!sg.w)return;
+      if(sg.used){store.bt.tot[sg.id]=(store.bt.tot[sg.id]||0)+sg.w;return;}
+      P=btPlayable();
+      var m=btMode(sg.id,P),note='';
+      store.bt.tot[sg.id]=(store.bt.tot[sg.id]||0)+sg.w;
+      if(m.k==='evo'){
+        var n=(store.bt.ev[m.key]||0)+sg.w;
+        if(n>=6){var to=m.locked[Math.floor(Math.random()*m.locked.length)];store.bt.own[to]=1;if(!store.dex[to])store.dex[to]=1;store.bt.ev[m.key]=0;note=btName(m.key)+' evolved into '+btName(to)+'!';out.push({id:sg.id,w:sg.w,note:note,evo:to});return;}
+        store.bt.ev[m.key]=n;note=(m.self?'Evolve ':btName(m.key)+' ')+n+'/6';
+      }else if(m.k==='sh'){
+        var s=(store.bt.sp[m.key]||0)+sg.w;
+        if(s>=6){store.bt.sh[m.key]=1;store.bt.sp[m.key]=0;note='Shiny '+btName(m.key)+' unlocked!';out.push({id:sg.id,w:sg.w,note:note,shiny:m.key});return;}
+        store.bt.sp[m.key]=s;note=(m.key===sg.id?'Shiny ':btName(m.key)+' shiny ')+s+'/6';
+      }else note=store.bt.tot[sg.id]+' total wins';
+      out.push({id:sg.id,w:sg.w,note:note});
+    });
+  });
+  return out;
+}
+function btResults(fresh){
+  btPane('res');
+  $('bt-rh').textContent=B.won?'YOU WON!':'YOU LOST';
+  $('bt-rh').className=B.won?'win':'lose';
+  $('bt-rsub').textContent=B.forfeit?'Time ran out on this battle at midnight.':B.won?'Rival '+B.tr[1]+'\'s whole team fainted. Official base stats:':'Rival '+B.tr[1]+' won this time. Official base stats:';
+  var tb=$('bt-rtab');tb.textContent='';
+  var hd=el('tr');['STAT','YOU','','THEM',''].forEach(function(h){hd.appendChild(el('th','',h));});tb.appendChild(hd);
+  B.log.forEach(function(l,i){
+    var tr=el('tr');tr.style.animationDelay=(fresh?i*.08:0)+'s';
+    if(l.evo){tr.className='ev';var td=el('td','',btName(l.from)+' evolved into '+btName(l.to)+'!');td.colSpan=5;tr.appendChild(td);tb.appendChild(tr);return;}
+    tr.appendChild(el('td','s',BT_ST[l.s]));
+    var a=el('td'),ai=el('img','px');ai.alt=btName(l.me);btFront(ai,l.me,!!l.shm);a.appendChild(ai);tr.appendChild(a);
+    tr.appendChild(el('td','v',l.mirror?btSt(l.me,l.s)+' vs '+l.thr:btSt(l.me,l.s)+' vs '+btSt(l.op,l.s)));
+    var b=el('td'),bi=el('img','px');bi.alt=btName(l.op);btFront(bi,l.op,false);b.appendChild(bi);tr.appendChild(b);
+    var r=el('td');r.appendChild(l.blocked?el('span','arr b','='):el('span','arr '+(l.ok?'g':'r'),l.up?'▲':'▼'));tr.appendChild(r);
+    tb.appendChild(tr);
+  });
+  var x=$('bt-xp');x.textContent='';
+  if(B.kind!=='daily'){x.appendChild(el('p','fine','Practice battle: no wins or progress. Only the daily Rival Battle counts.'));}
+  else B.team.forEach(function(t){
+    var row=el('div','xr'),im=el('img','px');im.alt='';btFront(im,t.id,t.sh);row.appendChild(im);
+    var w=t.segs.reduce(function(s,g){return s+g.w;},0),g=(B.gained||[]).filter(function(z){return z.id===t.id||t.segs.some(function(sg){return sg.id===z.id;});});
+    var tx=el('div','bar2');
+    tx.appendChild(el('b','',btName(t.id)+(B.won?' +'+w:'')));
+    var parts=[];
+    if(t.evo)parts.push('Evolved mid-battle!');
+    if(B.won){
+      g.forEach(function(z){parts.push(z.note);});
+      if(t.faint&&g.length)parts.push('Fainted, but keeps its wins.');
+      if(!parts.length)parts.push(B.log.some(function(l){return t.segs.some(function(sg){return sg.id===l.me;});})?'No wins this time.':'Didn\'t battle.');
+    }else parts.push(t.evo?'The evolution sticks, but a loss keeps no other progress.':'No progress from a loss.');
+    var note=parts.join(' ');
+    tx.appendChild(el('span','',note));row.appendChild(tx);x.appendChild(row);
+  });
+  $('bt-again').hidden=false;$('bt-again').textContent=B.kind==='daily'?'UNLIMITED BATTLE':'BATTLE AGAIN';
+}
+function btLeave(){if(B&&B.started&&!B.done)btSave();var br=btBrowse;B=null;btBrowse=false;if(br&&typeof renderProfile==='function')renderProfile();else renderStart();}
+
 /* lab scene on the Professor's Groups button: bubbling flasks, steam, glowing jars, the healing machine, and today's professor */
 function renderGroupsBtn(){
   var host=$('groups-scn');if(!host)return;
@@ -5601,6 +6187,15 @@ $('btn-stats').addEventListener('click',function(){fromProf=true;renderStats();$
 $('btn-badges').addEventListener('click',function(){fromProf=true;renderStats();var h=$('st-bh');if(h)h.parentNode.scrollIntoView({block:'start'});});
 $('prof-back').addEventListener('click',renderStart);
 $('btn-acct2').addEventListener('click',openAcct);
+$('btn-battle').addEventListener('click',function(){openBattle('daily');});
+$('btn-pc').addEventListener('click',function(){openPC(true);});
+$('bt-back').addEventListener('click',btLeave);
+$('bt-choose').addEventListener('click',function(){openPC(false);});
+$('bt-go').addEventListener('click',btStart);
+$('bt-hi').addEventListener('click',function(){btAnswer(true);});
+$('bt-lo').addEventListener('click',function(){btAnswer(false);});
+$('bt-again').addEventListener('click',function(){if(B&&B.kind==='free')store.bt.free=null;openBattle('free');});
+$('bt-pcbtn').addEventListener('click',function(){openPC(true);});
 $('btn-raid').addEventListener('click',renderRaid);
 $('btn-groups').addEventListener('click',renderGroups);
 $('hatch-ok').addEventListener('click',function(){hatchNext();});
