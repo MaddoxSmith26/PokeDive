@@ -150,6 +150,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .btgrid .sbar i{display:block;height:100%}
 .btgrid .sv{width:20px;text-align:right;font-weight:700}
 .btgrid .stot{font-size:9.5px;text-align:center;color:var(--accent);margin-top:3px;font-weight:700}
+#bt-revive{background:#f8f8f0;border:3px solid #e0b020;border-radius:12px;color:#283038;padding:12px;text-align:center}
+#bt-revive img{image-rendering:pixelated;display:block;margin:0 auto 4px}
+#bt-revive p{font-size:14.5px;font-weight:600;line-height:1.35;margin-bottom:10px}
+#bt-rvyes{background:#e0a020}#bt-rvno{background:#6b7d90}
+#bt-rvfx{position:absolute;left:30px;top:150px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,150,.95),rgba(255,210,60,.4) 45%,transparent 70%);opacity:0;pointer-events:none}
+#bt-rvfx.pop{animation:brvfx 1s ease-out}
+@keyframes brvfx{0%{opacity:0;scale:.3}30%{opacity:1;scale:1.1}100%{opacity:0;scale:1.4}}
+#bt-me.revived{animation:brev .9s ease-out}
+@keyframes brev{0%{opacity:0;translate:0 30px;filter:brightness(3)}60%{opacity:1;translate:0 -6px;filter:brightness(1.6)}100%{translate:0 0;filter:none}}
 #bt-go:disabled{opacity:.55}
 /* fight */
 .btfield{position:relative;height:330px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#bfe6ff 0%,#e8f6ff 42%,#9ad86a 42.3%,#7cc24f 100%);border:2px solid rgba(255,255,255,.4)}
@@ -1030,7 +1039,7 @@ body.lab #scene,body.lab #fx{display:none}
         <details class="hq"><summary><span>PARTY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>2 to 4 players take turns on one device, each diving the same 7 prompts. If two or more players give the same answer, each of them drops one tier for it, so go for answers nobody else will think of.</p></div></details>
         <details class="hq"><summary><span>MAX RAID</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Guess the day&#39;s Dynamax Pokémon in 6 tries. Each guess compares type, evolution stage, color, habitats and generation.</p><p>Green is a match, yellow is partly right, red is no match, and the arrows show whether the answer&#39;s stage or generation is higher or lower. A Max Potion adds a 7th guess and a Silph Scope reveals one clue.</p></div></details>
         <details class="hq"><summary><span>PROFESSOR&#39;S GROUPS</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Sort 16 Pokémon into 4 groups of 4 that share something. Pick 4 and tap Submit. You can make 4 mistakes.</p><p>Groups go from easiest to hardest: Poké Ball, Great Ball, Ultra Ball, Master Ball. Watch for Pokémon that look like they fit more than one group. Solving earns a lab gift item, research EXP and the day&#39;s professor stamp.</p></div></details>
-        <details class="hq"><summary><span>RIVAL BATTLE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>A rival challenges you with 6 Pokémon. Pick 3 from your PC and set their order. Each round asks if your Pokémon&#39;s base stat is higher or lower than the rival&#39;s, using each of HP, Attack, Defense, Sp. Atk, Sp. Def and Speed once.</p><p>Right answers knock out their Pokémon. A wrong answer knocks out yours and the next one takes the same question. A tie blocks the attack and that stat moves to their next Pokémon. If both sides send out the same Pokémon, you guess if its stat is over or under 100.</p><p>Only the daily battle earns wins. 6 wins evolve a Pokémon one stage, and once its line is fully evolved, 6 more unlock the final form&#39;s shiny. Lose and nobody keeps progress, except an evolution that already happened mid-battle. Everyone starts with Pikachu, Bidoof and Caterpie, and raid catches and egg hatches join your PC.</p></div></details>
+        <details class="hq"><summary><span>RIVAL BATTLE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>A rival challenges you with 6 Pokémon. Pick 3 from your PC and set their order. Each round asks if your Pokémon&#39;s base stat is higher or lower than the rival&#39;s, using each of HP, Attack, Defense, Sp. Atk, Sp. Def and Speed once.</p><p>Right answers knock out their Pokémon. A wrong answer knocks out yours and the next one takes the same question. A tie blocks the attack and that stat moves to their next Pokémon. If both sides send out the same Pokémon, you guess if its stat is over or under 100.</p><p>Only the daily battle earns wins. 6 wins evolve a Pokémon one stage, and once its line is fully evolved, 6 more unlock the final form&#39;s shiny. Lose and nobody keeps progress, except an evolution that already happened mid-battle. If you have a Revive, you can use it on your first Pokémon to faint for one more guess. Everyone starts with Pikachu, Bidoof and Caterpie, and raid catches and egg hatches join your PC.</p></div></details>
       </div>
     </details>
     <p class="fine brandfine">Unofficial fan-made trivia. Pokémon names and sprites belong to their owners.</p>
@@ -1071,6 +1080,7 @@ body.lab #scene,body.lab #fx{display:none}
         <div class="pf o"></div><div class="pf m"></div>
         <img class="sp px" id="bt-op" alt=""><img class="sp px" id="bt-me" alt="">
         <div id="bt-shield"></div>
+        <div id="bt-rvfx"></div>
         <div class="btbox o"><b id="bt-opn"></b><div class="mini" id="bt-opballs"></div></div>
         <div class="btbox m"><b id="bt-men"></b><span class="lv" id="bt-mep"></span><div class="wbar"><i id="bt-mebar"></i></div><div class="mini" id="bt-meballs"></div></div>
         <div class="arrow" id="bt-arrow"></div>
@@ -1078,7 +1088,8 @@ body.lab #scene,body.lab #fx{display:none}
       <div class="bttray" style="margin-top:12px">
         <div class="btchips" id="bt-chips"></div>
         <div class="btq"><span class="D" id="bt-qs"></span><span id="bt-q"></span></div>
-        <div class="btans"><button type="button" id="bt-hi">▲ HIGHER</button><button type="button" id="bt-lo">▼ LOWER</button></div>
+        <div class="btans" id="bt-ans"><button type="button" id="bt-hi">▲ HIGHER</button><button type="button" id="bt-lo">▼ LOWER</button></div>
+        <div class="btrev" id="bt-revive" hidden><img class="px" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/revive.png" alt="" width="40" height="40"><p id="bt-rvtx"></p><div class="btans"><button type="button" id="bt-rvyes">USE REVIVE</button><button type="button" id="bt-rvno">NO THANKS</button></div></div>
         <p class="btmsg" id="bt-msg"></p>
         <p class="last" id="bt-last" hidden></p>
       </div>
@@ -2272,7 +2283,7 @@ var KEY='pokedive.v1';
 var store={avatar:'ocean:7',avatarBy:{},shinyOn:{},theme:'ocean',played:0,best:0,streak:0,longest:0,lastDaily:'',dailies:{},mode:'normal',regions:null,
   bestBy:{},regionsDived:{},exp:0,title:'rookie',trail:'none',badges:{},unlocked:{},dex:{},shinyCount:{},tc:{},cat:{},rarest:null,mpPlayed:0,themesUsed:{},party:null,formsOpen:{},formSel:{},
   raid:null,raidCaught:{},raidStats:{played:0,wins:0,streak:0,best:0,last:'',perfect:0,dist:[0,0,0,0,0,0,0]},
-  items:{lucky:0,candy:0,scope:0,potion:0},eggs:[],stamps:{},eggCaught:{},
+  items:{lucky:0,candy:0,scope:0,potion:0,revive:0},eggs:[],stamps:{},eggCaught:{},gift1:'',
   groups:null,groupsStats:{played:0,wins:0,streak:0,best:0,last:'',perfect:0,masterFirst:0},updatedAt:0};
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object'){for(var k0 in store){if(saved[k0]!==undefined&&saved[k0]!==null)store[k0]=saved[k0];}}}catch(e){}
 if(!DIFFS[store.mode])store.mode='normal';
@@ -2281,7 +2292,7 @@ if(!Array.isArray(store.regions)||store.regions.length!==REGIONS.length||!store.
 ['shinyOn','dailies','bestBy','regionsDived','badges','unlocked','dex','shinyCount','tc','cat','themesUsed'].forEach(function(k){if(!store[k]||typeof store[k]!=='object')store[k]={};});
 if(!store.raidCaught||typeof store.raidCaught!=='object')store.raidCaught={};
 ['stamps','eggCaught'].forEach(function(k){if(!store[k]||typeof store[k]!=='object'||Array.isArray(store[k]))store[k]={};});
-(function(){var it=store.items,d={lucky:0,candy:0,scope:0,potion:0};
+(function(){var it=store.items,d={lucky:0,candy:0,scope:0,potion:0,revive:0};
   if(!it||typeof it!=='object')it=store.items={};
   for(var k in d){var v=it[k];it[k]=(typeof v==='number'&&v>0)?Math.floor(v):0;}
   if(!Array.isArray(store.eggs))store.eggs=[];
@@ -5390,6 +5401,8 @@ function btFight(resume){
   var oi=$('bt-op'),mi=$('bt-me');
   btFront(oi,B.opp[B.oi],false);btBack(mi,btMe().id,btMe().sh);
   btBoxes();btAsk();
+  $('bt-revive').hidden=true;$('bt-ans').hidden=false;
+  if(B.pendRevive){mi.classList.add('faint');btReviveAsk();$('bt-msg').textContent=btName(btMe().id)+' fainted!';return;}
   btAnim(oi,'enter-o',700);btAnim(mi,'enter-m',600);
   $('bt-msg').textContent=resume?'Battle resumed.':'Rival '+B.tr[1]+' sent out '+btName(B.opp[B.oi])+'! Go, '+btName(btMe().id)+'!';
   $('bt-last').hidden=true;
@@ -5460,19 +5473,41 @@ function btAnswer(up){
     },1300);
   }else{
     me.faint=true;
+    var rv=btCanRevive();if(rv)B.pendRevive=true;
     $('bt-msg').textContent=btName(q.op)+' attacked! '+btName(q.me)+' fainted!';
     btAnim($('bt-op'),'lunge-o',500);
     btLater(function(){btAnim($('bt-me'),'hit',500);},250);
     btLater(function(){$('bt-me').classList.add('faint');},700);
-    btLater(function(){
-      B.ti++;
-      if(B.ti>=3){btEnd(false);return;}
-      $('bt-me').classList.remove('faint');btBack($('bt-me'),btMe().id,btMe().sh);btAnim($('bt-me'),'enter-m',600);
-      $('bt-msg').textContent='Go, '+btName(btMe().id)+'! Same question.';
-      btBoxes();btAsk();btSave();
-      btLater(function(){btBusy=false;btTie();},500);
-    },1300);
+    if(rv){btSave();btLater(btReviveAsk,1300);return;}
+    btLater(btNextMon,1300);
   }
+}
+/* Revive: offered once per daily battle, only for the first Pokemon that faints */
+function btCanRevive(){return B.kind==='daily'&&!B.reviveSeen&&store.items.revive>0&&B.team.filter(function(t){return t.faint;}).length===1;}
+function btReviveAsk(){
+  B.reviveSeen=true;btSave();btBusy=true;
+  $('bt-rvtx').textContent='Use a Revive on '+btName(btMe().id)+'? It gets another guess at the same question. ('+store.items.revive+' left)';
+  $('bt-revive').hidden=false;$('bt-ans').hidden=true;
+}
+function btReviveUse(yes){
+  $('bt-revive').hidden=true;$('bt-ans').hidden=false;B.pendRevive=false;
+  if(!yes){btSave();btNextMon();return;}
+  store.items.revive=Math.max(0,store.items.revive-1);
+  var me=btMe();me.faint=false;me.revived=true;
+  B.log.push({revive:true,id:me.id});btSave();
+  var mi=$('bt-me');mi.classList.remove('faint');btAnim(mi,'revived',900);btAnim($('bt-rvfx'),'pop',1000);
+  var who=(typeof acctName==='function'?acctName():'').split(/\s+/)[0]||'You';
+  $('bt-msg').textContent=who+' used a Revive! '+btName(me.id)+' is back. Try again!';
+  btBoxes();renderBag();
+  btLater(function(){btBusy=false;},900);
+}
+function btNextMon(){
+  B.ti++;
+  if(B.ti>=3){btEnd(false);return;}
+  $('bt-me').classList.remove('faint');btBack($('bt-me'),btMe().id,btMe().sh);btAnim($('bt-me'),'enter-m',600);
+  $('bt-msg').textContent='Go, '+btName(btMe().id)+'! Same question.';
+  btBoxes();btAsk();btSave();
+  btLater(function(){btBusy=false;btTie();},500);
 }
 function btPickUsed(){var q=btQ(),o=[];for(var i=0;i<6;i++)if(btSt(q.me,i)!==btSt(q.op,i))o.push(i);return o.length?o[Math.floor(Math.random()*o.length)]:0;}
 /* evolving mid-battle: only in the daily, only once per Pokemon per battle, and it sticks even if you lose */
@@ -5540,6 +5575,7 @@ function btResults(fresh){
   var hd=el('tr');['STAT','YOU','','THEM',''].forEach(function(h){hd.appendChild(el('th','',h));});tb.appendChild(hd);
   B.log.forEach(function(l,i){
     var tr=el('tr');tr.style.animationDelay=(fresh?i*.08:0)+'s';
+    if(l.revive){tr.className='ev';var tdr=el('td','','Used a Revive on '+btName(l.id)+'!');tdr.colSpan=5;tr.appendChild(tdr);tb.appendChild(tr);return;}
     if(l.evo){tr.className='ev';var td=el('td','',btName(l.from)+' evolved into '+btName(l.to)+'!');td.colSpan=5;tr.appendChild(td);tb.appendChild(tr);return;}
     tr.appendChild(el('td','s',BT_ST[l.s]));
     var a=el('td'),ai=el('img','px');ai.alt=btName(l.me);btFront(ai,l.me,!!l.shm);a.appendChild(ai);tr.appendChild(a);
@@ -5557,6 +5593,7 @@ function btResults(fresh){
     tx.appendChild(el('b','',btName(t.id)+(B.won?' +'+w:'')));
     var parts=[];
     if(t.evo)parts.push('Evolved mid-battle!');
+    if(t.revived)parts.push('Revived once.');
     if(B.won){
       g.forEach(function(z){parts.push(z.note);});
       if(t.faint&&g.length)parts.push('Fainted, but keeps its wins.');
@@ -5741,10 +5778,11 @@ var LABITEMS={
   candy:{n:'Rare Candy',img:'rare-candy',d:'Your diver starts a dive one evolution stage up.',u:'Choose it when you start a dive.'},
   scope:{n:'Silph Scope',img:'silph-scope',d:'Reveals one clue in a Max Raid.',u:'Use it on the Max Raid screen.'},
   potion:{n:'Max Potion',img:'max-potion',d:'Gives a Max Raid a 7th guess.',u:'Use it on the Max Raid screen.'},
+  revive:{n:'Revive',img:'revive',d:'Brings back your first Pokémon to faint in a daily Rival Battle for one more guess at the same question.',u:'You\'re offered it when that Pokémon faints.'},
   egg:{n:'Mystery Egg',img:'mystery-egg',d:'Hatches tomorrow into a random baby, first-stage or single-stage Pokémon. 1 in 10 hatch shiny.'}
 };
 /* the professor's gift odds, in percent */
-var GIFTODDS=[['lucky',60],['candy',15],['scope',9],['potion',9],['egg',6]];
+var GIFTODDS=[['lucky',51],['candy',15],['revive',10],['scope',9],['potion',9],['egg',6]];
 function rollGift(rand){var x=(rand||Math.random)()*100;for(var i=0;i<GIFTODDS.length;i++){x-=GIFTODDS[i][1];if(x<0)return GIFTODDS[i][0];}return GIFTODDS[0][0];}
 function itemImg(k,size){var img=el('img');img.alt='';img.width=size;img.height=size;img.src=ITEMSPR+LABITEMS[k].img+'.png';img.onerror=function(){this.onerror=null;this.style.visibility='hidden';};return img;}
 function itemIcon(k){return '<img src="'+ITEMSPR+LABITEMS[k].img+'.png" alt="" width="34" height="34" style="width:34px;height:34px;flex:none;image-rendering:pixelated">';}
@@ -5813,10 +5851,10 @@ function stampsRender(){
 function renderBag(){
   var host=$('bag-list');if(!host)return;host.textContent='';
   var rows=[],t=today();
-  ['lucky','candy','scope','potion'].forEach(function(k){if(store.items[k]>0)rows.push({k:k,n:LABITEMS[k].n,d:LABITEMS[k].d+' '+LABITEMS[k].u,c:'×'+store.items[k]});});
+  ['lucky','candy','scope','potion','revive'].forEach(function(k){if(store.items[k]>0)rows.push({k:k,n:LABITEMS[k].n,d:LABITEMS[k].d+' '+LABITEMS[k].u,c:'×'+store.items[k]});});
   store.eggs.forEach(function(e){var ready=e.got<t;rows.push({k:'egg',n:'Mystery Egg',d:ready?'Ready to hatch!':'Hatches tomorrow. Something is moving inside.',c:'',ready:ready});});
   $('bag').hidden=!rows.length;
-  var sm=[];['lucky','candy','scope','potion'].forEach(function(k){if(store.items[k]>0)sm.push(LABITEMS[k].n+' ×'+store.items[k]);});
+  var sm=[];['lucky','candy','scope','potion','revive'].forEach(function(k){if(store.items[k]>0)sm.push(LABITEMS[k].n+' ×'+store.items[k]);});
   if(store.eggs.length)sm.push(store.eggs.length+(store.eggs.length===1?' egg':' eggs'));
   $('bag-sum').textContent=sm.join(', ');
   rows.forEach(function(x){
@@ -6221,6 +6259,8 @@ $('bt-choose').addEventListener('click',function(){openPC(false);});
 $('bt-go').addEventListener('click',btStart);
 $('bt-hi').addEventListener('click',function(){btAnswer(true);});
 $('bt-lo').addEventListener('click',function(){btAnswer(false);});
+$('bt-rvyes').addEventListener('click',function(){btReviveUse(true);});
+$('bt-rvno').addEventListener('click',function(){btReviveUse(false);});
 $('bt-again').addEventListener('click',function(){if(B&&B.kind==='free')store.bt.free=null;openBattle('free');});
 $('bt-pcbtn').addEventListener('click',function(){openPC(true);});
 $('btn-raid').addEventListener('click',renderRaid);
@@ -6269,6 +6309,12 @@ $('btn-install').addEventListener('click',function(){
 $('install-hide').addEventListener('click',function(){try{localStorage.setItem('pokedive.noinstall','1');}catch(e){}renderInstall();});
 $('acct-addpw').addEventListener('click',acctAddPw);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
+/* one-time thank-you: one of every item so everyone can try them all */
+if(!store.gift1){
+  store.gift1=today();['lucky','candy','scope','potion','revive'].forEach(function(k){store.items[k]=(store.items[k]||0)+1;});
+  var ge=rollEgg();ge.got=today();store.eggs.push(ge);save();
+  setTimeout(function(){toast('LAB GIFT','ONE OF EVERY ITEM','A Lucky Egg, Rare Candy, Silph Scope, Max Potion, Revive and Mystery Egg. Check Items.',itemIcon('revive'));},900);
+}
 resize();renderStart();fbBoot();
 requestAnimationFrame(frame);
 })();
