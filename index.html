@@ -9,9 +9,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PokéDive">
+<meta name="apple-mobile-web-app-title" content="DailyDex">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>PokéDive</title>
+<title>DailyDex</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -662,7 +662,7 @@ body.lab #scene,body.lab #fx{display:none}
   <section class="screen" id="s-start">
     <header class="brand">
       <div>
-        <h1>Poké<span>Dive</span></h1>
+        <h1>Daily<span>Dex</span></h1>
         <p>Seven prompts a day. The rarer your answer, the deeper you sink.</p>
       </div>
       <button class="sq" id="btn-set" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
@@ -695,7 +695,7 @@ body.lab #scene,body.lab #fx{display:none}
     <div class="panel sect" id="install" hidden>
       <h2>Get the app</h2>
       <p class="fine" id="install-p" style="margin-bottom:12px"></p>
-      <button class="btn primary" id="btn-install" type="button" hidden>Install PokéDive</button>
+      <button class="btn primary" id="btn-install" type="button" hidden>Install DailyDex</button>
       <button class="alink" id="install-hide" type="button" style="display:block;margin:8px auto 0">Hide this</button>
     </div>
     <div class="panel sect">
@@ -1211,7 +1211,7 @@ for(var shp=1;shp<=14;shp++)(function(k){
  ['fish','a fish (seahorses and rays count)'],['bird','a bird'],['food','a food, fruit or drink'],['object','an object, like a magnet, key, candle or sword']
 ].forEach(function(x){
   var k=x[0];
-  dp3('in'+k,'N','inspire','inspire','Name a Pokémon based on '+x[1],function(e){return !!CURS[k][e.id];},function(e){return e.name+' isn\'t on PokéDive\'s list of Pokémon based on '+x[1].replace(/ \(.*\)$/,'').replace(/, like .*$/,'')+'.';},{min:6});
+  dp3('in'+k,'N','inspire','inspire','Name a Pokémon based on '+x[1],function(e){return !!CURS[k][e.id];},function(e){return e.name+' isn\'t on DailyDex\'s list of Pokémon based on '+x[1].replace(/ \(.*\)$/,'').replace(/, like .*$/,'')+'.';},{min:6});
 });
 /* NORMAL: evolution trees */
 dp3('br','N','evo','evo','Name a Pokémon that can evolve into more than one different Pokémon (like Eevee)',function(e){return (XCH[e.id]||[]).length>=2;},function(e){var n=(XCH[e.id]||[]).length;return e.name+(n?' only evolves into one Pokémon.':' doesn\'t evolve.');});
@@ -1811,7 +1811,7 @@ var REWARDS=[
   {lv:26,k:'title',id:'scholar',n:'Deep Cut Scholar'},
   {lv:30,k:'title',id:'sonar',n:'Sonar Sage'},
   {lv:40,k:'title',id:'legend',n:'Trench Legend'},
-  {lv:50,k:'title',id:'champ',n:'PokéDive Champion'}
+  {lv:50,k:'title',id:'champ',n:'DailyDex Champion'}
 ];
 [3,5,7,10,14,20].forEach(function(lv){
   var keys=Object.keys(DLV).filter(function(k){return DLV[k]===lv;}),names=[];
@@ -2868,7 +2868,7 @@ function showResults(r){
     xp.appendChild(el('small','','Trainer Lv '+L.lv+(L.need?', '+fmt(L.need-L.into)+' EXP to Lv '+(L.lv+1):', max level')));
   }
   var head=DIFFS[r.diff]+' '+(r.mode==='daily'?r.date:'Unlimited');
-  shareText='PokéDive '+head+'\n🤿 '+fmt(depth)+' m ('+pts+' pts)\n'+r.res.map(function(x){return TIERS[x.t].e;}).join('');
+  shareText='DailyDex '+head+'\n🤿 '+fmt(depth)+' m ('+pts+' pts)\n'+r.res.map(function(x){return TIERS[x.t].e;}).join('');
   $('btn-share').textContent='Copy result';$('shareBox').hidden=true;
   $('btn-again').textContent=r.mode==='free'?'Dive again':'Unlimited';
   $('s-results').scrollTop=0;
@@ -4342,7 +4342,7 @@ function raidStatsRender(){
 }
 function raidShare(r,a){
   var E={g:'🟩',y:'🟨',r:'🟥'};
-  return 'PokéDive Max Raid '+r.date+'\n'+(r.won?r.g.length:'X')+'/'+MAXG(r)+'\n'+r.g.map(function(id){return raidCells(RAIDBY[id],a).map(function(c){return E[c.s];}).join('');}).join('\n');
+  return 'DailyDex Max Raid '+r.date+'\n'+(r.won?r.g.length:'X')+'/'+MAXG(r)+'\n'+r.g.map(function(id){return raidCells(RAIDBY[id],a).map(function(c){return E[c.s];}).join('');}).join('\n');
 }
 /* finished state: also what you see if you come back later the same day */
 function raidFinal(r,a){
@@ -4879,7 +4879,7 @@ function gStats(r,pz){
   }else s.streak=0;
 }
 function groupsShare(r,pz){
-  return "PokéDive Professor's Groups "+r.date+'\n'+r.guesses.map(function(g){return g.map(function(id){return GTIER[pz[groupOf(pz,id)][0]].e;}).join('');}).join('\n');
+  return "DailyDex Professor's Groups "+r.date+'\n'+r.guesses.map(function(g){return g.map(function(id){return GTIER[pz[groupOf(pz,id)][0]].e;}).join('');}).join('\n');
 }
 function gFinal(r,pz){
   var end=$('g-end');end.textContent='';end.hidden=false;$('g-msg').textContent='';
@@ -5100,11 +5100,11 @@ function renderInstall(){
   var show=!STANDALONE&&!hid&&(!!installEvt||IOS);
   p.hidden=!show;if(!show)return;
   $('btn-install').hidden=!installEvt;
-  $('install-p').textContent=installEvt?'Add PokéDive to your home screen. It gets its own icon and opens full screen like a normal app.'
+  $('install-p').textContent=installEvt?'Add DailyDex to your home screen. It gets its own icon and opens full screen like a normal app.'
     :'Open this page in Safari, tap the Share button, then choose "Add to Home Screen". The app keeps its own save, so sign in there to bring your progress.';
 }
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvt=e;renderInstall();});
-window.addEventListener('appinstalled',function(){installEvt=null;renderInstall();toast('INSTALLED','POKÉDIVE IS ON YOUR HOME SCREEN','Open it from there next time');});
+window.addEventListener('appinstalled',function(){installEvt=null;renderInstall();toast('INSTALLED','DAILYDEX IS ON YOUR HOME SCREEN','Open it from there next time');});
 function acctAddPw(){
   var pw=$('acct-newpw').value;
   if(pw.length<6){acctMsg(AUTHERR['auth/weak-password']);return;}
