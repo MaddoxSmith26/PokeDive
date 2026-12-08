@@ -65,6 +65,31 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 /* ---------- shared ---------- */
 .brand{padding:10px 2px 0;display:flex;align-items:flex-start;gap:12px}
 .brand>div{flex:1;min-width:0}
+.brand{align-items:center}
+.dd{padding:0}
+.dd>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:16px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.dd>summary::-webkit-details-marker{display:none}
+.dd>summary h2{margin:0!important;flex:none}
+.dd>summary .sum{flex:1;min-width:0;text-align:right;font-size:13px;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd .chev{width:18px;height:18px;flex:none;transition:transform .2s;color:var(--accent)}
+.dd[open]>summary .chev{transform:rotate(180deg)}
+.dd .ddb{padding:0 16px 16px}
+.hq{border-top:1px solid var(--line)}
+.hq:first-child{border-top:0}
+.hq>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;cursor:pointer;font-family:var(--display);font-size:10px;line-height:1.5}
+.hq>summary::-webkit-details-marker{display:none}
+.hq .chev{width:15px;height:15px;flex:none;color:var(--ink-dim);transition:transform .2s}
+.hq[open]>summary .chev{transform:rotate(180deg)}
+.hq .hb{padding:0 0 14px}
+.hq .hb p{font-size:13px;line-height:1.5;color:var(--ink-dim);margin:0 0 8px}
+.hq .hb p:last-child{margin:0}
+.hq .tiers{margin:4px 0 10px}
+#s-profile .acctchip{padding:16px;gap:14px}
+#s-profile .acctchip .av{width:52px;height:52px;font-size:16px}
+#s-profile .acctchip .av svg{width:24px;height:24px}
+#s-profile .acctchip b{font-size:11px}
+#s-profile .acctchip .lv{color:var(--ink);font-size:13px;margin-top:2px}
+.tile.wide{grid-column:1/-1}
 .brand h1{font-family:var(--display);font-size:clamp(26px,8.4vw,40px);line-height:1.15;color:#fff;
   text-shadow:3px 3px 0 var(--title-shadow),6px 6px 0 rgba(0,0,0,.25)}
 .brand h1 span{color:var(--accent)}
@@ -663,11 +688,9 @@ body.lab #scene,body.lab #fx{display:none}
     <header class="brand">
       <div>
         <h1>Daily<span>Dex</span></h1>
-        <p>Seven prompts a day. The rarer your answer, the deeper you sink.</p>
       </div>
-      <button class="sq" id="btn-set" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
+      <button class="sq" id="btn-set" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
     </header>
-    <button class="panel acctchip guest" id="btn-acct" type="button" hidden><span class="av" id="acct-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="tx"><b id="acct-t">SAVE YOUR PROGRESS</b><span id="acct-s">Sign in so it's never lost</span></span><i class="dot" id="acct-dot" hidden></i></button>
     <button class="panel trainer" id="btn-trainer" aria-label="Trainer level and rewards">
       <span class="tl"><b id="tr-lv">LV 1</b><i id="tr-title">Rookie Diver</i></span>
       <span class="tb"><span class="meter"><i id="tr-bar" style="width:0"></i></span><small id="tr-next"></small></span>
@@ -687,34 +710,53 @@ body.lab #scene,body.lab #fx{display:none}
     <button class="btn primary" id="btn-daily">Daily Dive<small id="daily-sub"></small></button>
     <button class="btn raidbtn" id="btn-raid">Max Raid<small id="raid-sub"></small></button>
     <button class="btn labbtn" id="btn-groups">Professor's Groups<small id="groups-sub"></small></button>
-    <div class="panel sect" id="bag" hidden>
-      <h2>Bag</h2>
+    <details class="panel sect dd" id="bag" hidden>
+      <summary><h2>Items</h2><span class="sum" id="bag-sum"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="ddb">
       <div class="bag" id="bag-list"></div>
       <p class="fine" style="margin-top:12px">Each item works once and is gone after you use it. Solve Professor's Groups to earn more.</p>
-    </div>
+      </div>
+    </details>
     <div class="panel sect" id="install" hidden>
       <h2>Get the app</h2>
       <p class="fine" id="install-p" style="margin-bottom:12px"></p>
       <button class="btn primary" id="btn-install" type="button" hidden>Install DailyDex</button>
       <button class="alink" id="install-hide" type="button" style="display:block;margin:8px auto 0">Hide this</button>
     </div>
-    <div class="panel sect">
-      <h2>Regions</h2>
+    <details class="panel sect dd" id="regions-dd">
+      <summary><h2>Regions</h2><span class="sum" id="region-sum"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="ddb">
       <div class="rchips" id="region-chips"></div>
       <p class="fine" id="region-note" style="margin-top:10px"></p>
-    </div>
+      </div>
+    </details>
     <div class="tiles">
       <button class="tile" id="btn-free"><b>UNLIMITED</b><small id="free-sub">Random prompts, no limit</small></button>
       <button class="tile" id="btn-party"><b>PARTY DIVE</b><small>2 to 4 players, one device</small></button>
-      <button class="tile" id="btn-dex"><b>POKÉDEX</b><small id="dex-sub">0 / 1025 caught</small></button>
-      <button class="tile" id="btn-stats"><b>STATS</b><small id="stats-sub"></small></button>
     </div>
-    <div class="panel sect">
-      <h2>How depth works</h2>
-      <div class="tiers" id="tier-legend"></div>
-      <p class="fine" style="margin-top:12px">Every point is 10 meters. Wrong answers bounce back, so keep guessing until the 25-second timer runs out. Your diver evolves at 2,500 m and 5,000 m. A perfect run reaches 7,000 m.</p>
-    </div>
+    <details class="panel sect dd" id="help-dd">
+      <summary><h2>Help</h2><span class="sum">How each game works</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="ddb">
+        <details class="hq" open><summary><span>DAILY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Seven prompts a day, the same for everyone. Name a Pokémon that fits each prompt before the 25-second timer runs out.</p><div class="tiers" id="tier-legend"></div><p>The rarer your answer, the deeper you sink. Every point is 10 meters, and a perfect run reaches 7,000 m. Wrong answers bounce back, so keep guessing until time runs out.</p><p>Legendary adds game questions (moves, abilities, items) and doubles your EXP. Your diver evolves at 2,500 m and 5,000 m. Once the first prompt appears, leaving counts it as a miss.</p></div></details>
+        <details class="hq"><summary><span>UNLIMITED</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Random prompts with no daily limit, scored the same way as the Daily Dive. Pick which regions the prompts come from in the Regions dropdown.</p></div></details>
+        <details class="hq"><summary><span>PARTY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>2 to 4 players take turns on one device, each diving the same 7 prompts. If two or more players give the same answer, each of them drops one tier for it, so go for answers nobody else will think of.</p></div></details>
+        <details class="hq"><summary><span>MAX RAID</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Guess the day&#39;s Dynamax Pokémon in 6 tries. Each guess compares type, evolution stage, color, habitats and generation.</p><p>Green is a match, yellow is partly right, red is no match, and the arrows show whether the answer&#39;s stage or generation is higher or lower. A Max Potion adds a 7th guess and a Silph Scope reveals one clue.</p></div></details>
+        <details class="hq"><summary><span>PROFESSOR&#39;S GROUPS</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Sort 16 Pokémon into 4 groups of 4 that share something. Pick 4 and tap Submit. You can make 4 mistakes.</p><p>Groups go from easiest to hardest: Poké Ball, Great Ball, Ultra Ball, Master Ball. Watch for Pokémon that look like they fit more than one group. Solving earns a lab gift item, research EXP and the day&#39;s professor stamp.</p></div></details>
+      </div>
+    </details>
     <p class="fine brandfine">Unofficial fan-made trivia. Pokémon names and sprites belong to their owners.</p>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="screen" id="s-profile" hidden>
+    <div class="bar"><button class="sq" id="prof-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7"/></svg></button><h2>PROFILE</h2></div>
+    <button class="panel acctchip guest" id="btn-acct" type="button" hidden><span class="av" id="acct-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="tx"><b id="acct-t">SAVE YOUR PROGRESS</b><span class="lv" id="acct-lv"></span><span id="acct-s">Sign in so it's never lost</span></span><i class="dot" id="acct-dot" hidden></i></button>
+    <button class="btn ghost" id="btn-acct2" type="button" hidden>Account and sign-in</button>
+    <div class="tiles">
+      <button class="tile" id="btn-dex"><b>POKÉDEX</b><small id="dex-sub">0 / 1025 caught</small></button>
+      <button class="tile" id="btn-stats"><b>STATS</b><small>Logbook, records, reward track</small></button>
+      <button class="tile wide" id="btn-badges"><b>BADGES</b><small id="stats-sub"></small></button>
+    </div>
   </section>
 
   <!-- PARTY SETUP -->
@@ -2559,7 +2601,7 @@ function evolveCheck(mine){
 
 /* ================= GAME ================= */
 var run=null,mp=null,state='idle',deadline=0,nextT=0,LIMIT=25000,C=138.23;
-var SCREENS=['start','raid','groups','party','pass','play','results','race','dex','stats'];
+var SCREENS=['start','profile','raid','groups','party','pass','play','results','race','dex','stats'];
 function show(name){
   SCREENS.forEach(function(s){$('s-'+s).hidden=(s!==name);});
   document.body.classList.toggle('lab',name==='groups');
@@ -2588,7 +2630,7 @@ function renderStart(){
   btn.firstChild.nodeValue=label;$('daily-sub').textContent=sub;
   $('dex-sub').textContent=count(store.dex)+' / 1025 caught';
   $('free-sub').textContent=DIFFS[diff]+', '+regionLabel(store.regions);
-  $('stats-sub').textContent=count(store.badges)+' of '+BADGES.length+' badges';
+  $('stats-sub').textContent=count(store.badges)+' of '+BADGES.length+' earned';
   $('raid-sub').textContent=raidSub();
   $('groups-sub').textContent=groupsSub();
   renderTrainer();renderBag();renderInstall();
@@ -2633,6 +2675,7 @@ function renderRegions(){
     });
     host.appendChild(c);
   });
+  $('region-sum').textContent=regionLabel(F);
   $('region-note').textContent='Applies to Unlimited and Party Dive. Daily Dives always use every region. Megas need Kalos on, Gigantamax needs Galar.';
 }
 
@@ -4994,6 +5037,9 @@ function renderBag(){
   ['lucky','candy','scope','potion'].forEach(function(k){if(store.items[k]>0)rows.push({k:k,n:LABITEMS[k].n,d:LABITEMS[k].d+' '+LABITEMS[k].u,c:'×'+store.items[k]});});
   store.eggs.forEach(function(e){var ready=e.got<t;rows.push({k:'egg',n:'Mystery Egg',d:ready?'Ready to hatch!':'Hatches tomorrow. Something is moving inside.',c:'',ready:ready});});
   $('bag').hidden=!rows.length;
+  var sm=[];['lucky','candy','scope','potion'].forEach(function(k){if(store.items[k]>0)sm.push(LABITEMS[k].n+' ×'+store.items[k]);});
+  if(store.eggs.length)sm.push(store.eggs.length+(store.eggs.length===1?' egg':' eggs'));
+  $('bag-sum').textContent=sm.join(', ');
   rows.forEach(function(x){
     var d=el('div','bagi'+(x.ready?' ready':'')),ic=el('div','ic');ic.appendChild(itemImg(x.k,34));d.appendChild(ic);
     var tx=el('div','tx');tx.appendChild(el('b','',x.n.toUpperCase()));tx.appendChild(el('span','',x.d));d.appendChild(tx);
@@ -5376,8 +5422,19 @@ $('answer').addEventListener('input',function(){if(sugRaw!==null){hideSug();if(s
 $('btn-daily').addEventListener('click',function(){startDaily();});
 $('btn-free').addEventListener('click',function(){startFree();});
 $('btn-party').addEventListener('click',renderParty);
-$('btn-dex').addEventListener('click',renderDex);
-$('btn-stats').addEventListener('click',renderStats);
+/* Profile: Pokédex, Stats and Badges open from here, and their back buttons return here */
+var fromProf=false;
+function renderProfile(){
+  fromProf=false;renderStart();
+  $('acct-lv').textContent=$('tr-lv').textContent.replace('LV','Lv')+' '+$('tr-title').textContent;
+  $('btn-acct2').hidden=!FBCONFIG;
+  show('profile');$('s-profile').scrollTop=0;
+}
+$('btn-dex').addEventListener('click',function(){fromProf=true;renderDex();});
+$('btn-stats').addEventListener('click',function(){fromProf=true;renderStats();$('s-stats').scrollTop=0;});
+$('btn-badges').addEventListener('click',function(){fromProf=true;renderStats();var h=$('st-bh');if(h)h.parentNode.scrollIntoView({block:'start'});});
+$('prof-back').addEventListener('click',renderStart);
+$('btn-acct2').addEventListener('click',openAcct);
 $('btn-raid').addEventListener('click',renderRaid);
 $('btn-groups').addEventListener('click',renderGroups);
 $('hatch-ok').addEventListener('click',function(){hatchNext();});
@@ -5393,19 +5450,19 @@ $('g-shuffle').addEventListener('click',function(){var r=groupsState(groupsDate)
 $('raid-form').addEventListener('submit',function(e){e.preventDefault();raidSubmit();});
 $('raid-input').addEventListener('input',raidAuto);
 $('raid-swap').addEventListener('click',openSettings);
-$('btn-trainer').addEventListener('click',renderStats);
+$('btn-trainer').addEventListener('click',function(){fromProf=false;renderStats();});
 $('btn-party-go').addEventListener('click',startParty);
 $('btn-pass-go').addEventListener('click',function(){var pl=mp.players[mp.turn];beginRun({mode:'mp',diff:mp.diff,F:mp.F,name:pl.name,av:pl.av,shiny:false,prompts:mp.prompts,res:[]});});
 $('btn-rematch').addEventListener('click',startParty);
 $('btn-again').addEventListener('click',function(){startFree();});
 $('btn-share').addEventListener('click',function(){copyText(shareText,$('btn-share'));});
-$('btn-set').addEventListener('click',openSettings);
+$('btn-set').addEventListener('click',renderProfile);
 $('btn-gear').addEventListener('click',openSettings);
 $('btn-close').addEventListener('click',closeModal);
 $('modal').addEventListener('click',function(e){if(e.target===$('modal'))closeModal();});
 $('btn-quit').addEventListener('click',function(){$('modal').hidden=true;pickCb=null;renderStart();});
 var homes=document.querySelectorAll('[data-home]');
-for(var hi=0;hi<homes.length;hi++)homes[hi].addEventListener('click',renderStart);
+for(var hi=0;hi<homes.length;hi++)homes[hi].addEventListener('click',function(){if(fromProf&&(!$('s-dex').hidden||!$('s-stats').hidden))renderProfile();else renderStart();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('modal').hidden)closeModal();});
 
 ORDER.slice().reverse().forEach(function(t){$('tier-legend').appendChild(chip(t,true));});
