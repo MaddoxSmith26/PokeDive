@@ -182,6 +182,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .btgrid .mon.nope{animation:bshake .4s}
 #bt-pchint.warn{color:#ffd0d0!important;background:rgba(120,20,30,.92)!important;animation:bshake .4s}
 #bt-go:disabled{opacity:.55}
+#raid-partner img.flip{transform:scaleX(-1)}
+.pgain{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(255,216,77,.12);border:1px solid rgba(255,216,77,.5)}
+.pgain img{width:56px;height:56px;image-rendering:pixelated}
+.pgain b{display:block;font-size:14px}.pgain span{font-size:12.5px;color:var(--ink-dim)}
 /* fight */
 .btfield{position:relative;height:330px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#bfe6ff 0%,#e8f6ff 42%,#9ad86a 42.3%,#7cc24f 100%);border:2px solid rgba(255,255,255,.4)}
 .btfield.shake{animation:bshake .45s}
@@ -1059,7 +1063,7 @@ body.lab #scene,body.lab #fx{display:none}
         <details class="hq" open><summary><span>DAILY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Seven prompts a day, the same for everyone. Name a Pokémon that fits each prompt before the 25-second timer runs out.</p><div class="tiers" id="tier-legend"></div><p>The rarer your answer, the deeper you sink. Every point is 10 meters, and a perfect run reaches 7,000 m. Wrong answers bounce back, so keep guessing until time runs out.</p><p>Legendary adds game questions (moves, abilities, items) and doubles your EXP. Your diver evolves at 2,500 m and 5,000 m. Once the first prompt appears, leaving counts it as a miss.</p></div></details>
         <details class="hq"><summary><span>UNLIMITED</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Random prompts with no daily limit, scored the same way as the Daily Dive. Pick which regions the prompts come from in the Regions dropdown.</p></div></details>
         <details class="hq"><summary><span>PARTY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>2 to 4 players take turns on one device, each diving the same 7 prompts. If two or more players give the same answer, each of them drops one tier for it, so go for answers nobody else will think of.</p></div></details>
-        <details class="hq"><summary><span>MAX RAID</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Guess the day&#39;s Dynamax Pokémon in 6 tries. Each guess compares type, evolution stage, color, habitats and generation.</p><p>Green is a match, yellow is partly right, red is no match, and the arrows show whether the answer&#39;s stage or generation is higher or lower. A Max Potion adds a 7th guess and a Silph Scope reveals one clue.</p></div></details>
+        <details class="hq"><summary><span>MAX RAID</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Guess the day&#39;s Dynamax Pokémon in 6 tries. Each guess compares type, evolution stage, color, habitats and generation.</p><p>Green is a match, yellow is partly right, red is no match, and the arrows show whether the answer&#39;s stage or generation is higher or lower. A Max Potion adds a 7th guess and a Silph Scope reveals one clue. Pick a raid partner from your PC before your first guess. Winning gives it +2 wins toward evolving or its shiny.</p></div></details>
         <details class="hq"><summary><span>PROFESSOR&#39;S GROUPS</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Sort 16 Pokémon into 4 groups of 4 that share something. Pick 4 and tap Submit. You can make 4 mistakes.</p><p>Groups go from easiest to hardest: Poké Ball, Great Ball, Ultra Ball, Master Ball. Watch for Pokémon that look like they fit more than one group. Solving earns a lab gift item, research EXP and the day&#39;s professor stamp.</p></div></details>
         <details class="hq"><summary><span>RIVAL BATTLE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>A rival challenges you with 6 Pokémon. Pick 3 from your PC and set their order. Only one Legendary or Mythical Pokémon is allowed per team. Each round asks if your Pokémon&#39;s base stat is higher or lower than the rival&#39;s, using each of HP, Attack, Defense, Sp. Atk, Sp. Def and Speed once.</p><p>Right answers knock out their Pokémon. A wrong answer knocks out yours and the next one takes the same question. A tie blocks the attack and that stat moves to their next Pokémon. If both sides send out the same Pokémon, you guess if its stat is over or under 100.</p><p>Only the daily battle earns wins. 6 wins evolve a Pokémon one stage, and once its line is fully evolved, 6 more unlock the final form&#39;s shiny. Lose and nobody keeps progress, except an evolution that already happened mid-battle. If you have a Revive, you&#39;re offered it whenever one of your Pokémon faints, so you can save it for later in the battle. One Revive per battle. Everyone starts with Pikachu, Bidoof and Caterpie, and raid catches and egg hatches join your PC.</p></div></details>
       </div>
@@ -1262,6 +1266,7 @@ body.lab #scene,body.lab #fx{display:none}
       <div class="note" id="raid-note"></div>
       <div class="scopeline" id="raid-scope" hidden></div>
       <div class="ritems" id="raid-items"></div>
+      <p class="fine" id="raid-pnote" style="margin-top:10px"></p>
       <button class="btn ghost" id="raid-swap" style="margin-top:8px;padding:12px">Change raid partner</button>
     </div>
     <div class="panel sect" id="raid-end" hidden></div>
@@ -4686,11 +4691,13 @@ function raidRow(g,a,animate){
   return row;
 }
 function raidPartner(){
-  var img=$('raid-partner-img'),line=EVO[store.avatar],st=myForm(store.avatar),id=line[st],av=avatar(store.avatar),sh=myShiny();
-  var chain=[];if(sh)chain.push(SPR+'back/shiny/'+id+'.png');
-  chain.push(SPR+'back/'+id+'.png',SPR+id+'.png',helmet(av[2],st,sh));
-  var i=0;img.onerror=function(){i++;if(i<chain.length)img.src=chain[i];else img.onerror=null;};
-  img.alt=DEX[id-1];img.src=chain[0];
+  var img=$('raid-partner-img'),r=raidState(raidDate||today()),p=r.partner||raidPartnerPick();
+  img.alt=btName(p.id);btBack(img,p.id,p.sh);
+  var n=$('raid-pnote');if(n){
+    if(r.done&&r.won&&r.pgain)n.textContent=btName(p.id)+' +2 wins. '+r.pgain.note;
+    else if(r.done)n.textContent=r.partner?btName(p.id)+' gets no wins when the Pokémon flees.':'';
+    else n.textContent='Raid partner: '+btName(p.id)+' ('+btModeText(btMode(p.id),p.id)+'). A win gives it +2 wins.';
+  }
 }
 function raidPips(left,breaking){
   var host=$('raid-pips');host.textContent='';
@@ -4802,6 +4809,7 @@ function raidFinal(r,a){
   info.appendChild(el('small','',cap(a.t1)+(a.t2?' / '+cap(a.t2):'')+' type. Stage '+a.stage+', '+(a.full?'fully evolved':'not fully evolved')+'. '+cap(a.color)+'. '+a.habs.map(function(h){return HABS[h];}).join(' and ')+'. Gen '+a.gen+'.'));
   info.appendChild(el('small','',r.won?'Added to your Pokédex as a Raid catch.':'Not added to your Pokédex.'));
   card.appendChild(info);end.appendChild(card);
+  if(r.won&&r.partner&&r.pgain){var pg=el('div','pgain'),pim=el('img','px');pim.alt='';btFront(pim,r.pgain.evo||r.partner.id,!r.pgain.evo&&r.partner.sh);pg.appendChild(pim);var pt=el('div');pt.appendChild(el('b','',btName(r.partner.id)+' +2 wins'));pt.appendChild(el('span','',r.pgain.note));pg.appendChild(pt);end.appendChild(pg);}
   var cd=el('p','fine');cd.style.marginTop='12px';end.appendChild(cd);
   function tick(){
     if($('s-raid').hidden){clearInterval(raidTimer);return;}
@@ -4824,11 +4832,13 @@ function raidGuess(m){
   if(r.done||raidBusy)return;
   if(r.g.indexOf(m.id)>=0){raidReject('You already guessed '+m.name+'.');return;}
   raidBusy=true;raidHideSug();$('raid-ac').hidden=true;$('raid-input').value='';$('raid-swap').hidden=true;
+  if(!r.g.length&&!r.partner)r.partner=raidPartnerPick();
   r.g.push(m.id);
   var won=m.id===a.id,over=won||r.g.length>=MAXG(r),st=store.raidStats;
   if(over){
     r.done=true;r.won=won;st.played++;
     if(won){
+      if(r.partner&&!r.pgain){r.pgain=btGain(r.partner.id,2);}
       st.wins++;st.dist[r.g.length-1]++;
       st.streak=(st.last===dayBefore(r.date)||st.last===r.date)?st.streak+1:1;
       if(!st.last||st.last<r.date)st.last=r.date;
@@ -5301,7 +5311,7 @@ function btDaily(){
   return c;
 }
 function btCount(won){var s=store.bt.stats;s.played++;if(won){s.wins++;s.streak++;s.best=Math.max(s.best,s.streak);}else s.streak=0;s.last=store.bt.daily?store.bt.daily.date:today();}
-var B=null,btBusy=false,btView='intro',btPick=[],btBrowse=false,btFlip={},btFlipIn=0;
+var B=null,btBusy=false,btView='intro',btPick=[],btBrowse=false,btRaidPick=false,btFlip={},btFlipIn=0;
 function btFlipCard(c,root){c.classList.add('turnout');setTimeout(function(){btFlip[root]=!btFlip[root];btFlipIn=root;renderPC();},REDUCED?0:160);}
 
 /* ---------- home button ---------- */
@@ -5335,7 +5345,7 @@ function openBattle(kind){
   else if(B.started)btFight(true);
   else btIntro();
 }
-function btPane(v){btView=v;$('bt-title').textContent=v==='pick'?btPCName():'RIVAL BATTLE';['bt-intro','bt-pick','bt-fight','bt-res'].forEach(function(id){$(id).hidden=(id!=='bt-'+v);});$('s-battle').classList.toggle('dark',v==='intro'||v==='fight');}
+function btPane(v){btView=v;$('bt-title').textContent=v==='pick'?(btRaidPick?'RAID PARTNER':btPCName()):'RIVAL BATTLE';['bt-intro','bt-pick','bt-fight','bt-res'].forEach(function(id){$(id).hidden=(id!=='bt-'+v);});$('s-battle').classList.toggle('dark',v==='intro'||v==='fight');}
 function btIntro(){
   btPane('intro');
   $('bt-kicker').textContent=B.kind==='daily'?'TODAY\'S CHALLENGER':'UNLIMITED BATTLE';
@@ -5345,8 +5355,8 @@ function btIntro(){
   var bl=$('bt-balls');bl.textContent='';for(var i=0;i<6;i++){var b=el('i','pball');b.style.animationDelay=(.5+i*.12)+'s';bl.appendChild(b);}
   var a=$('bt-anim');a.classList.remove('go');void a.offsetWidth;a.classList.add('go');
 }
-function openPC(browse){
-  btBrowse=!!browse;
+function openPC(browse,raid){
+  btBrowse=!!browse;btRaidPick=!!raid;if(raid)btBrowse=true;
   if(browse){show('battle');$('s-battle').scrollTop=0;}
   var P=btPlayable(),fams={};btPC().forEach(function(e){fams[e.root]=1;});
   var by={},pc=btPC();pc.forEach(function(e){by[e.root]=e;});
@@ -5365,7 +5375,7 @@ function renderPC(){
   var pc=btPC(),P=btPlayable(),by={};pc.forEach(function(e){by[e.root]=e;});
   $('bt-slots').hidden=btBrowse;$('bt-go').hidden=btBrowse;
   $('bt-pchint').classList.remove('warn');
-  $('bt-pchint').textContent=btBrowse?'Every Pokémon you own, in Pokédex order. Tap the dots to switch forms and the star to use a shiny. Wins come from daily Rival Battles.':BT_PICKHINT;
+  $('bt-pchint').textContent=btRaidPick?'Pick your Max Raid partner. Winning today\'s raid gives it +2 wins toward evolving or its shiny.':btBrowse?'Every Pokémon you own, in Pokédex order. Tap the dots to switch forms and the star to use a shiny. Wins come from daily Rival Battles.':BT_PICKHINT;
   var sl=$('bt-slots');sl.textContent='';
   for(var s=0;s<3;s++){
     var r=btPick[s],box=el('div','slot'+(r?'':' empty'));box.appendChild(el('span','n',String(s+1)));
@@ -5382,7 +5392,7 @@ function renderPC(){
   }
   var g=$('bt-grid');g.textContent='';
   pc.forEach(function(e){
-    var id=e.sel,on=btPick.indexOf(e.root)>=0,c=el('div','mon'+(on?' on':''));
+    var id=e.sel,on=btRaidPick?raidPartnerPick().root===e.root:btPick.indexOf(e.root)>=0,c=el('div','mon'+(on?' on':''));
     c.appendChild(el('span','no','#'+id));
     if(btLeg(id))c.appendChild(el('span','lgt',(parseInt(SPD.flag.charAt(id-1),32)&4)?'MYTHICAL':'LEGENDARY'));
     var flipped=!!btFlip[e.root],fb=el('button','flipb','i');fb.type='button';fb.setAttribute('aria-label',flipped?'Show sprite':'Show stats');
@@ -5405,6 +5415,7 @@ function renderPC(){
     var m=btMode(id,P),bar=el('div','bxp'+(m.k==='sh'?' sh':m.k==='tot'?' tot':''));var fill=el('i');fill.style.width=(m.k==='tot'?100:Math.min(100,m.have/6*100))+'%';bar.appendChild(fill);c.appendChild(bar);
     c.appendChild(el('div','tg',btModeText(m,id)));
     }
+    if(btRaidPick)c.addEventListener('click',function(){store.raidPart=e.root;save();btRaidPick=false;btBrowse=false;renderRaid();});
     if(!btBrowse)c.addEventListener('click',function(){
       if(on){btPick=btPick.filter(function(x){return x!==e.root;});renderPC();return;}
       var slot=btPick.length<3?btPick.length:2,others=btPick.filter(function(x,i){return i!==slot;});
@@ -5753,28 +5764,38 @@ function btEnd(won){
   btLater(function(){btBusy=false;btResults(true);},600);
 }
 /* a won daily: each Pokemon keeps the wins it earned (even if it fainted later); a loss keeps nothing but in-battle evolutions */
+/* adds wins to a form and returns what happened: evolving, a shiny unlock, or the new progress */
+function btGain(id,w){
+  var P=btPlayable(),m=btMode(id,P);
+  store.bt.tot[id]=(store.bt.tot[id]||0)+w;
+  if(m.k==='evo'){
+    var n=(store.bt.ev[m.key]||0)+w;
+    if(n>=6){var to=m.locked[Math.floor(Math.random()*m.locked.length)];store.bt.own[to]=1;if(!store.dex[to])store.dex[to]=1;store.bt.ev[m.key]=0;return {note:btName(m.key)+' evolved into '+btName(to)+'!',evo:to};}
+    store.bt.ev[m.key]=n;return {note:(m.self?'Evolve ':btName(m.key)+' ')+n+'/6'};
+  }
+  if(m.k==='sh'){
+    var s=(store.bt.sp[m.key]||0)+w;
+    if(s>=6){store.bt.sh[m.key]=1;store.bt.sp[m.key]=0;return {note:'Shiny '+btName(m.key)+' unlocked!',shiny:m.key};}
+    store.bt.sp[m.key]=s;return {note:(m.key===id?'Shiny ':btName(m.key)+' shiny ')+s+'/6'};
+  }
+  return {note:store.bt.tot[id]+' total wins'};
+}
 function btApply(){
-  var out=[],P;
+  var out=[];
   B.team.forEach(function(t){
     t.segs.forEach(function(sg){
       if(!sg.w)return;
       if(sg.used){store.bt.tot[sg.id]=(store.bt.tot[sg.id]||0)+sg.w;return;}
-      P=btPlayable();
-      var m=btMode(sg.id,P),note='';
-      store.bt.tot[sg.id]=(store.bt.tot[sg.id]||0)+sg.w;
-      if(m.k==='evo'){
-        var n=(store.bt.ev[m.key]||0)+sg.w;
-        if(n>=6){var to=m.locked[Math.floor(Math.random()*m.locked.length)];store.bt.own[to]=1;if(!store.dex[to])store.dex[to]=1;store.bt.ev[m.key]=0;note=btName(m.key)+' evolved into '+btName(to)+'!';out.push({id:sg.id,w:sg.w,note:note,evo:to});return;}
-        store.bt.ev[m.key]=n;note=(m.self?'Evolve ':btName(m.key)+' ')+n+'/6';
-      }else if(m.k==='sh'){
-        var s=(store.bt.sp[m.key]||0)+sg.w;
-        if(s>=6){store.bt.sh[m.key]=1;store.bt.sp[m.key]=0;note='Shiny '+btName(m.key)+' unlocked!';out.push({id:sg.id,w:sg.w,note:note,shiny:m.key});return;}
-        store.bt.sp[m.key]=s;note=(m.key===sg.id?'Shiny ':btName(m.key)+' shiny ')+s+'/6';
-      }else note=store.bt.tot[sg.id]+' total wins';
-      out.push({id:sg.id,w:sg.w,note:note});
+      var g=btGain(sg.id,sg.w);g.id=sg.id;g.w=sg.w;out.push(g);
     });
   });
   return out;
+}
+/* Max Raid partner from the PC: a raid win gives it +2 wins */
+function raidPartnerPick(){
+  var pc=btPC(),by={};pc.forEach(function(e){by[e.root]=e;});
+  var r=store.raidPart;if(!by[r])r=by[btRoot(25)]?btRoot(25):(pc[0]&&pc[0].root);
+  var e=by[r],id=e.sel;return {root:r,id:id,sh:!!store.bt.use[id]&&btShinyOK(id)};
 }
 function btResults(fresh){
   btPane('res');
@@ -5814,7 +5835,7 @@ function btResults(fresh){
   });
   $('bt-again').hidden=false;$('bt-again').textContent=B.kind==='daily'?'UNLIMITED BATTLE':'BATTLE AGAIN';
 }
-function btLeave(){if(B&&B.started&&!B.done)btSave();var br=btBrowse;B=null;btBrowse=false;if(br&&typeof renderProfile==='function')renderProfile();else renderStart();}
+function btLeave(){if(btRaidPick){btRaidPick=false;btBrowse=false;renderRaid();return;}if(B&&B.started&&!B.done)btSave();var br=btBrowse;B=null;btBrowse=false;if(br&&typeof renderProfile==='function')renderProfile();else renderStart();}
 
 /* lab scene on the Professor's Groups button: bubbling flasks, steam, glowing jars, the healing machine, and today's professor */
 function renderGroupsBtn(){
@@ -6487,7 +6508,7 @@ $('g-clear').addEventListener('click',function(){gSel=[];gMsg('');gRender(false)
 $('g-shuffle').addEventListener('click',function(){var r=groupsState(groupsDate);if(r.done||gBusy)return;shuffle(r.order,Math.random);save();gRender(false);});
 $('raid-form').addEventListener('submit',function(e){e.preventDefault();raidSubmit();});
 $('raid-input').addEventListener('input',raidAuto);
-$('raid-swap').addEventListener('click',openSettings);
+$('raid-swap').addEventListener('click',function(){openPC(true,true);});
 $('btn-trainer').addEventListener('click',function(){fromProf=false;renderStats();});
 $('btn-party-go').addEventListener('click',startParty);
 $('btn-pass-go').addEventListener('click',function(){var pl=mp.players[mp.turn];beginRun({mode:'mp',diff:mp.diff,F:mp.F,name:pl.name,av:pl.av,shiny:false,prompts:mp.prompts,res:[]});});
