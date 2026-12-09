@@ -159,6 +159,28 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 @keyframes brvfx{0%{opacity:0;scale:.3}30%{opacity:1;scale:1.1}100%{opacity:0;scale:1.4}}
 #bt-me.revived{animation:brev .9s ease-out}
 @keyframes brev{0%{opacity:0;translate:0 30px;filter:brightness(3)}60%{opacity:1;translate:0 -6px;filter:brightness(1.6)}100%{translate:0 0;filter:none}}
+#bt-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;image-rendering:pixelated}
+#bt-op.gone,#bt-me.gone{opacity:0}
+#bt-me.cast,#bt-op.cast{animation:bcast .5s ease-out}
+@keyframes bcast{0%{filter:none}35%{filter:brightness(1.8) drop-shadow(0 0 10px #fff);scale:1.06}100%{filter:none;scale:1}}
+#bt-op.knock{animation:bknocko .4s ease-out}
+@keyframes bknocko{30%{translate:14px -4px}}
+#bt-me.knock{animation:bknockm .4s ease-out}
+@keyframes bknockm{30%{translate:-14px 4px}}
+#bt-op.faint,#bt-me.faint{animation:none;transition:translate .55s ease-in,opacity .55s ease-in,filter .2s;translate:0 70px;opacity:0;filter:brightness(.6) saturate(.4)}
+#bt-op.hit{animation:bhito .5s linear!important}
+#bt-me.hit{animation:bhitm .5s linear!important}
+@keyframes bhito{0%{opacity:1}12%{opacity:0;translate:10px -3px}25%{opacity:1;translate:14px -4px}40%{opacity:0;translate:10px -2px}55%{opacity:1;translate:5px 0}100%{opacity:1;translate:0 0}}
+@keyframes bhitm{0%{opacity:1}12%{opacity:0;translate:-10px 3px}25%{opacity:1;translate:-14px 4px}40%{opacity:0;translate:-10px 2px}55%{opacity:1;translate:-5px 0}100%{opacity:1;translate:0 0}}
+#s-battle #bt-ball{position:absolute;width:20px;height:20px;opacity:0;z-index:3;pointer-events:none}
+#s-battle #bt-ball.top{right:88px;top:92px}#s-battle #bt-ball.tme{left:86px;top:226px}
+#s-battle #bt-ball.top.go{animation:bthrowo .5s cubic-bezier(.3,.6,.5,1)}
+#s-battle #bt-ball.tme.go{animation:bthrowm .5s cubic-bezier(.3,.6,.5,1)}
+@keyframes bthrowo{0%{opacity:1;translate:150px -60px;rotate:0deg}70%{opacity:1;translate:0 0;rotate:540deg}85%{opacity:1;scale:1.3;filter:brightness(3)}100%{opacity:0;scale:2.2;filter:brightness(6)}}
+@keyframes bthrowm{0%{opacity:1;translate:-140px 40px;rotate:0deg}70%{opacity:1;translate:0 0;rotate:-540deg}85%{opacity:1;scale:1.3;filter:brightness(3)}100%{opacity:0;scale:2.2;filter:brightness(6)}}
+.btgrid .mon .lgt{position:absolute;left:5px;top:15px;font-family:var(--display);font-size:5.5px;color:#ffd84d;letter-spacing:.3px}
+.btgrid .mon.nope{animation:bshake .4s}
+#bt-pchint.warn{color:#ffd0d0!important;background:rgba(120,20,30,.92)!important;animation:bshake .4s}
 #bt-go:disabled{opacity:.55}
 /* fight */
 .btfield{position:relative;height:330px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#bfe6ff 0%,#e8f6ff 42%,#9ad86a 42.3%,#7cc24f 100%);border:2px solid rgba(255,255,255,.4)}
@@ -182,7 +204,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 @keyframes blo{40%{translate:-70px 40px}}
 .btfield .sp.hit{animation:bhit .5s steps(2) !important}
 @keyframes bhit{0%,100%{opacity:1}25%,75%{opacity:0}}
-#bt-op.faint,#bt-me.faint{transition:translate .5s ease-in,opacity .5s;translate:0 60px;opacity:0;animation:none}
+
 #bt-me.evolving{animation:bevo 1.6s ease-in-out}
 @keyframes bevo{0%{filter:brightness(1)}20%,40%,60%,80%{filter:brightness(0) invert(1) drop-shadow(0 0 12px #fff)}30%,50%,70%{filter:brightness(1)}100%{filter:brightness(0) invert(1) drop-shadow(0 0 20px #fff)}}
 #bt-me.evolved{animation:bevd .8s ease-out}
@@ -1039,7 +1061,7 @@ body.lab #scene,body.lab #fx{display:none}
         <details class="hq"><summary><span>PARTY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>2 to 4 players take turns on one device, each diving the same 7 prompts. If two or more players give the same answer, each of them drops one tier for it, so go for answers nobody else will think of.</p></div></details>
         <details class="hq"><summary><span>MAX RAID</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Guess the day&#39;s Dynamax Pokémon in 6 tries. Each guess compares type, evolution stage, color, habitats and generation.</p><p>Green is a match, yellow is partly right, red is no match, and the arrows show whether the answer&#39;s stage or generation is higher or lower. A Max Potion adds a 7th guess and a Silph Scope reveals one clue.</p></div></details>
         <details class="hq"><summary><span>PROFESSOR&#39;S GROUPS</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Sort 16 Pokémon into 4 groups of 4 that share something. Pick 4 and tap Submit. You can make 4 mistakes.</p><p>Groups go from easiest to hardest: Poké Ball, Great Ball, Ultra Ball, Master Ball. Watch for Pokémon that look like they fit more than one group. Solving earns a lab gift item, research EXP and the day&#39;s professor stamp.</p></div></details>
-        <details class="hq"><summary><span>RIVAL BATTLE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>A rival challenges you with 6 Pokémon. Pick 3 from your PC and set their order. Each round asks if your Pokémon&#39;s base stat is higher or lower than the rival&#39;s, using each of HP, Attack, Defense, Sp. Atk, Sp. Def and Speed once.</p><p>Right answers knock out their Pokémon. A wrong answer knocks out yours and the next one takes the same question. A tie blocks the attack and that stat moves to their next Pokémon. If both sides send out the same Pokémon, you guess if its stat is over or under 100.</p><p>Only the daily battle earns wins. 6 wins evolve a Pokémon one stage, and once its line is fully evolved, 6 more unlock the final form&#39;s shiny. Lose and nobody keeps progress, except an evolution that already happened mid-battle. If you have a Revive, you&#39;re offered it whenever one of your Pokémon faints, so you can save it for later in the battle. One Revive per battle. Everyone starts with Pikachu, Bidoof and Caterpie, and raid catches and egg hatches join your PC.</p></div></details>
+        <details class="hq"><summary><span>RIVAL BATTLE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>A rival challenges you with 6 Pokémon. Pick 3 from your PC and set their order. Only one Legendary or Mythical Pokémon is allowed per team. Each round asks if your Pokémon&#39;s base stat is higher or lower than the rival&#39;s, using each of HP, Attack, Defense, Sp. Atk, Sp. Def and Speed once.</p><p>Right answers knock out their Pokémon. A wrong answer knocks out yours and the next one takes the same question. A tie blocks the attack and that stat moves to their next Pokémon. If both sides send out the same Pokémon, you guess if its stat is over or under 100.</p><p>Only the daily battle earns wins. 6 wins evolve a Pokémon one stage, and once its line is fully evolved, 6 more unlock the final form&#39;s shiny. Lose and nobody keeps progress, except an evolution that already happened mid-battle. If you have a Revive, you&#39;re offered it whenever one of your Pokémon faints, so you can save it for later in the battle. One Revive per battle. Everyone starts with Pikachu, Bidoof and Caterpie, and raid catches and egg hatches join your PC.</p></div></details>
       </div>
     </details>
     <p class="fine brandfine">Unofficial fan-made trivia. Pokémon names and sprites belong to their owners.</p>
@@ -1081,6 +1103,7 @@ body.lab #scene,body.lab #fx{display:none}
         <img class="sp px" id="bt-op" alt=""><img class="sp px" id="bt-me" alt="">
         <div id="bt-shield"></div>
         <div id="bt-rvfx"></div>
+        <canvas id="bt-fx"></canvas><i class="pball tball" id="bt-ball"></i>
         <div class="btbox o"><b id="bt-opn"></b><div class="mini" id="bt-opballs"></div></div>
         <div class="btbox m"><b id="bt-men"></b><span class="lv" id="bt-mep"></span><div class="wbar"><i id="bt-mebar"></i></div><div class="mini" id="bt-meballs"></div></div>
         <div class="arrow" id="bt-arrow"></div>
@@ -5211,6 +5234,9 @@ function btOwned(){
 }
 /* owning a form also lets you play as any earlier stage of it */
 function btPlayable(){var own=btOwned(),p={};for(var k in own){var id=+k;while(id&&!p[id]){p[id]=1;id=EVF[id-1];}}return p;}
+/* only one Legendary or Mythical Pokemon per team */
+function btLeg(id){return (parseInt(SPD.flag.charAt(id-1),32)&6)!==0;}
+function btLegRoot(r,by){var e=by[r];return !!(e&&e.forms.some(btLeg));}
 function btShinyOK(id){return !!store.bt.sh[id]||store.eggCaught[id]===2;}
 /* where a form's wins go: evolving itself, evolving a later stage you can already play, the final form's shiny, or just its total */
 function btMode(F,P){
@@ -5323,14 +5349,23 @@ function openPC(browse){
   btBrowse=!!browse;
   if(browse){show('battle');$('s-battle').scrollTop=0;}
   var P=btPlayable(),fams={};btPC().forEach(function(e){fams[e.root]=1;});
-  btPick=(store.bt.team||[]).filter(function(r){return fams[r];}).slice(0,3);
-  if(!browse){var pc=btPC();for(var i=0;btPick.length<3&&i<pc.length;i++)if(btPick.indexOf(pc[i].root)<0)btPick.push(pc[i].root);}
+  var by={},pc=btPC();pc.forEach(function(e){by[e.root]=e;});
+  var hasLeg=false;
+  btPick=(store.bt.team||[]).filter(function(r){if(!fams[r])return false;if(btLegRoot(r,by)){if(hasLeg)return false;hasLeg=true;}return true;}).slice(0,3);
+  if(!browse){for(var i=0;btPick.length<3&&i<pc.length;i++){var rr=pc[i].root;if(btPick.indexOf(rr)>=0)continue;if(btLegRoot(rr,by)){if(hasLeg)continue;hasLeg=true;}btPick.push(rr);}}
   btPane('pick');renderPC();
+}
+var BT_PICKHINT='Tap Pokémon to fill your 3 slots. Arrows set the order: slot 1 battles first.',btWarnT=0;
+function btLegWarn(card){
+  var h=$('bt-pchint');h.textContent='Only one Legendary or Mythical Pokémon per team. Remove the one you have first.';h.classList.remove('warn');void h.offsetWidth;h.classList.add('warn');
+  clearTimeout(btWarnT);btWarnT=setTimeout(function(){if(h.classList.contains('warn')&&!btBrowse){h.classList.remove('warn');h.textContent=BT_PICKHINT;}},3000);
+  if(card)btAnim(card,'nope',400);
 }
 function renderPC(){
   var pc=btPC(),P=btPlayable(),by={};pc.forEach(function(e){by[e.root]=e;});
   $('bt-slots').hidden=btBrowse;$('bt-go').hidden=btBrowse;
-  $('bt-pchint').textContent=btBrowse?'Every Pokémon you own, in Pokédex order. Tap the dots to switch forms and the star to use a shiny. Wins come from daily Rival Battles.':'Tap Pokémon to fill your 3 slots. Arrows set the order: slot 1 battles first.';
+  $('bt-pchint').classList.remove('warn');
+  $('bt-pchint').textContent=btBrowse?'Every Pokémon you own, in Pokédex order. Tap the dots to switch forms and the star to use a shiny. Wins come from daily Rival Battles.':BT_PICKHINT;
   var sl=$('bt-slots');sl.textContent='';
   for(var s=0;s<3;s++){
     var r=btPick[s],box=el('div','slot'+(r?'':' empty'));box.appendChild(el('span','n',String(s+1)));
@@ -5349,6 +5384,7 @@ function renderPC(){
   pc.forEach(function(e){
     var id=e.sel,on=btPick.indexOf(e.root)>=0,c=el('div','mon'+(on?' on':''));
     c.appendChild(el('span','no','#'+id));
+    if(btLeg(id))c.appendChild(el('span','lgt',(parseInt(SPD.flag.charAt(id-1),32)&4)?'MYTHICAL':'LEGENDARY'));
     var flipped=!!btFlip[e.root],fb=el('button','flipb','i');fb.type='button';fb.setAttribute('aria-label',flipped?'Show sprite':'Show stats');
     fb.addEventListener('click',function(ev){ev.stopPropagation();btFlipCard(c,e.root);});c.appendChild(fb);
     if(btFlipIn===e.root){c.classList.add('turnin');btFlipIn=0;}
@@ -5370,9 +5406,10 @@ function renderPC(){
     c.appendChild(el('div','tg',btModeText(m,id)));
     }
     if(!btBrowse)c.addEventListener('click',function(){
-      if(on)btPick=btPick.filter(function(x){return x!==e.root;});
-      else if(btPick.length<3)btPick.push(e.root);
-      else{btPick[2]=e.root;}
+      if(on){btPick=btPick.filter(function(x){return x!==e.root;});renderPC();return;}
+      var slot=btPick.length<3?btPick.length:2,others=btPick.filter(function(x,i){return i!==slot;});
+      if(btLegRoot(e.root,by)&&others.some(function(x){return btLegRoot(x,by);})){btLegWarn(c);return;}
+      if(btPick.length<3)btPick.push(e.root);else btPick[2]=e.root;
       renderPC();
     });
     g.appendChild(c);
@@ -5383,6 +5420,7 @@ function renderPC(){
 function btStart(){
   if(btPick.length<3)return;
   var by={};btPC().forEach(function(e){by[e.root]=e;});
+  if(btPick.filter(function(r){return btLegRoot(r,by);}).length>1)return;
   store.bt.team=btPick.slice();
   B.team=btPick.map(function(r){var id=by[r].sel;return {root:r,id:id,sh:!!store.bt.use[id]&&btShinyOK(id),segs:[{id:id,w:0}],faint:false,evo:false};});
   B.started=true;B.ti=0;B.oi=0;B.cur=B.queue.shift();
@@ -5455,31 +5493,32 @@ function btAnswer(up){
   last.textContent=(ok?'Right! ':'Wrong. ')+(q.mirror?btName(q.me)+'\'s '+BT_STAT[q.s]+' is '+(q.a?'over ':'under ')+q.thr+'.':btName(q.me)+'\'s '+BT_STAT[q.s]+' is '+(q.a?'higher':'lower')+'.');
   if(ok){
     seg.w++;
-    $('bt-msg').textContent=btName(q.me)+' attacked! '+btName(q.op)+' fainted!';
-    btAnim($('bt-me'),'lunge-m',500);
-    btLater(function(){btAnim($('bt-op'),'hit',500);},250);
-    btLater(function(){$('bt-op').classList.add('faint');},700);
-    btLater(function(){
-      B.oi++;
-      if(B.oi>=6){btEnd(true);return;}
-      B.cur=B.queue.length?B.queue.shift():btPickUsed();
-      var ev=btMaybeEvolve();
-      $('bt-op').classList.remove('faint');btFront($('bt-op'),B.opp[B.oi],false);btAnim($('bt-op'),'enter-o',700);
-      $('bt-msg').textContent='Rival '+B.tr[1]+' sent out '+btName(B.opp[B.oi])+'!';
-      btBoxes();btAsk();btSave();
-      if(ev){$('bt-men').textContent=btName(ev.from).toUpperCase();$('bt-q').textContent='…';$('bt-qs').textContent='';}
-      if(ev)btEvolveAnim(ev,function(){btBusy=false;btTie();});
-      else btLater(function(){btBusy=false;btTie();},500);
-    },1300);
+    btLater(function(){btStrike('me',q.me,null,function(){
+      $('bt-op').classList.add('faint');$('bt-msg').textContent='The rival\'s '+btName(q.op)+' fainted!';
+      btLater(function(){
+        B.oi++;
+        if(B.oi>=6){btEnd(true);return;}
+        B.cur=B.queue.length?B.queue.shift():btPickUsed();
+        var ev=btMaybeEvolve(),op=$('bt-op');
+        op.classList.add('gone');op.classList.remove('faint');
+        $('bt-msg').textContent='Rival '+B.tr[1]+' sent out '+btName(B.opp[B.oi])+'!';
+        btBoxes();btAsk();btSave();
+        if(ev){$('bt-men').textContent=btName(ev.from).toUpperCase();$('bt-q').textContent='…';$('bt-qs').textContent='';}
+        btThrow('op',function(){
+          btFront(op,B.opp[B.oi],false);op.classList.remove('gone');btAnim(op,'enter-o',700);
+          if(ev)btLater(function(){btEvolveAnim(ev,function(){btBusy=false;btTie();});},600);
+          else btLater(function(){btBusy=false;btTie();},600);
+        });
+      },750);
+    });},350);
   }else{
     me.faint=true;
     var rv=btCanRevive();if(rv)B.pendRevive=true;
-    $('bt-msg').textContent=btName(q.op)+' attacked! '+btName(q.me)+' fainted!';
-    btAnim($('bt-op'),'lunge-o',500);
-    btLater(function(){btAnim($('bt-me'),'hit',500);},250);
-    btLater(function(){$('bt-me').classList.add('faint');},700);
-    if(rv){btSave();btLater(btReviveAsk,1300);return;}
-    btLater(btNextMon,1300);
+    btSave();
+    btLater(function(){btStrike('op',q.op,null,function(){
+      $('bt-me').classList.add('faint');$('bt-msg').textContent=btName(q.me)+' fainted!';
+      btLater(rv?btReviveAsk:btNextMon,750);
+    });},350);
   }
 }
 /* Revive: offered every time a Pokemon faints in a daily battle until you use one; one Revive per battle */
@@ -5504,11 +5543,182 @@ function btReviveUse(yes){
 function btNextMon(){
   B.ti++;
   if(B.ti>=3){btEnd(false);return;}
-  $('bt-me').classList.remove('faint');btBack($('bt-me'),btMe().id,btMe().sh);btAnim($('bt-me'),'enter-m',600);
+  var mi=$('bt-me');mi.classList.add('gone');mi.classList.remove('faint');
   $('bt-msg').textContent='Go, '+btName(btMe().id)+'! Same question.';
   btBoxes();btAsk();btSave();
-  btLater(function(){btBusy=false;btTie();},500);
+  btThrow('me',function(){btBack(mi,btMe().id,btMe().sh);mi.classList.remove('gone');btAnim(mi,'enter-m',600);btLater(function(){btBusy=false;btTie();},600);});
 }
+/* ---------- battle moves: every Pokemon attacks with a move of its primary type,
+   a physical move when its Attack is at least its Sp. Atk, a special move otherwise.
+   Effects are drawn frame by frame on a canvas over the field, as chunky pixels to match the sprites. ---------- */
+var BTMOVES={
+  normal:[['Body Slam','slam'],['Hyper Beam','hyperbeam']],
+  fighting:[['Close Combat','combo'],['Aura Sphere','aura']],
+  flying:[['Brave Bird','bravebird'],['Air Slash','airslash']],
+  poison:[['Poison Jab','jab'],['Sludge Bomb','sludge']],
+  ground:[['Earthquake','quake'],['Earth Power','earthpower']],
+  rock:[['Rock Slide','rockslide'],['Power Gem','powergem']],
+  bug:[['X-Scissor','xscissor'],['Bug Buzz','buzz']],
+  ghost:[['Shadow Claw','claw'],['Shadow Ball','orb']],
+  steel:[['Iron Head','ironhead'],['Flash Cannon','beam']],
+  fire:[['Fire Punch','punch'],['Flamethrower','stream']],
+  water:[['Waterfall','waterfall'],['Hydro Pump','stream']],
+  grass:[['Leaf Blade','leafblade'],['Solar Beam','solar']],
+  electric:[['Thunder Punch','punch'],['Thunderbolt','bolt']],
+  psychic:[['Zen Headbutt','zen'],['Psychic','psychic']],
+  ice:[['Ice Punch','punch'],['Ice Beam','beam']],
+  dragon:[['Dragon Claw','claw'],['Dragon Pulse','pulse']],
+  dark:[['Crunch','crunch'],['Dark Pulse','darkpulse']],
+  fairy:[['Play Rough','playrough'],['Moonblast','moonblast']]
+};
+/* light, mid and dark shade for each type */
+var BTCOL={normal:['#ffffff','#d8d8c0','#8a8a70'],fighting:['#fff0c8','#f07a3a','#a8301a'],flying:['#ffffff','#b8d0ff','#6a88e0'],poison:['#f4d0ff','#b860e0','#6a2a90'],
+  ground:['#fff0c0','#d8b060','#7a5a28'],rock:['#f8e8b8','#b8a060','#5a4a28'],bug:['#f4ffb8','#b0d030','#5a7a10'],ghost:['#efe0ff','#9068e0','#34206a'],
+  steel:['#ffffff','#c8d4e8','#6a7a98'],fire:['#fff6a8','#ff9a2a','#d82a08'],water:['#ecfbff','#4ab4ff','#1a58d0'],grass:['#f4ffb8','#6ad048','#22802a'],
+  electric:['#ffffff','#ffe44a','#e09a00'],psychic:['#ffe0f4','#ff60b4','#b8207a'],ice:['#ffffff','#aef0ff','#48b0e8'],dragon:['#e4dcff','#7a5af0','#3420b0'],
+  dark:['#e0d0c8','#6a5a58','#1a1214'],fairy:['#ffffff','#ffb4e4','#e070b4']};
+function btType(id){var t=DTYPE.charCodeAt((id-1)*2)-97;return TYPEKEYS[t]||'normal';}
+function btMove(id){var ty=btType(id),phys=btSt(id,1)>=btSt(id,3),m=BTMOVES[ty][phys?0:1];return {type:ty,phys:phys,name:m[0],kind:m[1],c:BTCOL[ty]};}
+function hsh2(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
+function clamp01(x){return x<0?0:x>1?1:x;}
+function seg(t,a,b){return clamp01((t-a)/(b-a));}
+var BTPX=4;
+function pxr(ctx,x,y,s,c,a){ctx.globalAlpha=a==null?1:a;ctx.fillStyle=c;var q=Math.max(BTPX,Math.round(s/BTPX)*BTPX);ctx.fillRect(Math.round((x-q/2)/BTPX)*BTPX,Math.round((y-q/2)/BTPX)*BTPX,q,q);}
+function lerp(a,b,t){return a+(b-a)*t;}
+/* shared pieces */
+function fxBurst(ctx,P,t,c,n,r,seed){
+  if(t<=0||t>=1)return;
+  for(var i=0;i<n;i++){var an=hsh2(i,seed)*6.283,sp=.4+hsh2(i,seed+1)*.6,d=r*sp*Math.pow(t,.6);
+    pxr(ctx,P.x+Math.cos(an)*d,P.y+Math.sin(an)*d,(1-t)*12+4,c[i%3===0?0:i%3===1?1:2],1-t);}
+}
+function fxRing(ctx,P,t,c,r,w){if(t<=0||t>=1)return;ctx.globalAlpha=1-t;ctx.strokeStyle=c;ctx.lineWidth=w*(1-t)+2;ctx.beginPath();ctx.arc(P.x,P.y,r*t,0,6.283);ctx.stroke();}
+function fxStar(ctx,P,t,c,r){if(t<=0||t>=1)return;var s=r*(t<.3?t/.3:1)*(1.2-t*.4);ctx.globalAlpha=t<.7?1:(1-t)/.3;ctx.fillStyle=c;ctx.beginPath();
+  for(var i=0;i<16;i++){var a=i*Math.PI/8,rr=i%2?s*.42:s;ctx.lineTo(P.x+Math.cos(a)*rr,P.y+Math.sin(a)*rr);}ctx.closePath();ctx.fill();}
+function fxSlash(ctx,P,t,c,ang,len,w){if(t<=0||t>=1)return;var h=len/2,dx=Math.cos(ang),dy=Math.sin(ang),k=seg(t,0,.45),f=1-seg(t,.45,1);
+  ctx.globalAlpha=f;ctx.strokeStyle=c[0];ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(P.x-dx*h,P.y-dy*h);ctx.lineTo(P.x-dx*h+dx*len*k,P.y-dy*h+dy*len*k);ctx.stroke();
+  ctx.strokeStyle=c[1];ctx.lineWidth=w*2.2;ctx.globalAlpha=f*.35;ctx.stroke();}
+function fxStream(ctx,A,B,t,c,n,spread,size){
+  var dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;
+  for(var i=0;i<n;i++){var born=hsh2(i,3)*.55,life=.32,u=(t-born)/life;if(u<0||u>1)continue;
+    var off=(hsh2(i,4)-.5)*spread*u,wob=Math.sin(u*9+i)*4;
+    var x=A.x+dx*u+nx*(off+wob),y=A.y+dy*u+ny*(off+wob);
+    pxr(ctx,x,y,size*(.6+u*.8),c[u<.3?0:u<.7?1:2],1-u*.5);}
+}
+function fxBeam(ctx,A,B,t,c,w){
+  var k=seg(t,.15,.45),f=1-seg(t,.75,1);if(k<=0||f<=0)return;
+  var x=lerp(A.x,B.x,k),y=lerp(A.y,B.y,k),pulse=1+Math.sin(t*60)*.12;
+  ctx.lineCap='round';
+  [[c[2],w*2.2,.45],[c[1],w*1.3,.9],[c[0],w*.55,1]].forEach(function(L){ctx.globalAlpha=L[2]*f;ctx.strokeStyle=L[0];ctx.lineWidth=L[1]*pulse;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(x,y);ctx.stroke();});
+  for(var i=0;i<10;i++){var u=hsh2(i,7),p=(u+t*3)%1;if(p>k)continue;pxr(ctx,lerp(A.x,B.x,p)+(hsh2(i,8)-.5)*w*2,lerp(A.y,B.y,p)+(hsh2(i,9)-.5)*w*2,6,c[0],f);}
+}
+function fxOrb(ctx,A,B,t,c,r){
+  var k=seg(t,.2,.55);if(t<.2){var g=t/.2;fxRingIn(ctx,A,g,c[1],r);pxr(ctx,A.x,A.y,r*g,c[1],1);return;}
+  if(k>=1)return;var x=lerp(A.x,B.x,k),y=lerp(A.y,B.y,k)-Math.sin(k*Math.PI)*20;
+  for(var i=1;i<6;i++){var kk=Math.max(0,k-i*.04);pxr(ctx,lerp(A.x,B.x,kk),lerp(A.y,B.y,kk)-Math.sin(kk*Math.PI)*20,r*(1-i*.15),c[2],.5-i*.08);}
+  ctx.globalAlpha=1;ctx.fillStyle=c[2];ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();
+  ctx.fillStyle=c[1];ctx.beginPath();ctx.arc(x,y,r*.72,0,6.283);ctx.fill();
+  ctx.fillStyle=c[0];ctx.beginPath();ctx.arc(x-r*.25,y-r*.25,r*.3,0,6.283);ctx.fill();
+}
+function fxRingIn(ctx,P,t,c,r){ctx.globalAlpha=t;ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();ctx.arc(P.x,P.y,r*2.4*(1-t)+r*.5,0,6.283);ctx.stroke();}
+function fxBolt(ctx,A,B,t,c,seed){
+  if(t<=0||t>=1)return;var steps=9,pts=[],fl=Math.floor(t*30);
+  for(var i=0;i<=steps;i++){var u=i/steps,j=(i===0||i===steps)?0:(hsh2(i,fl+seed)-.5)*36;pts.push([lerp(A.x,B.x,u)+j,lerp(A.y,B.y,u)+j*.6]);}
+  ctx.lineJoin='miter';[[c[2],10,.5],[c[1],6,1],[c[0],2.5,1]].forEach(function(L){ctx.globalAlpha=L[2]*(fl%3?1:.55);ctx.strokeStyle=L[0];ctx.lineWidth=L[1];ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.stroke();});
+}
+function fxRings(ctx,A,B,t,c,n,shape){
+  for(var i=0;i<n;i++){var u=seg(t,i*.08,i*.08+.5);if(u<=0||u>=1)continue;
+    var x=lerp(A.x,B.x,u),y=lerp(A.y,B.y,u),r=10+u*34;ctx.globalAlpha=1-u*.6;ctx.strokeStyle=c[i%2?1:2];ctx.lineWidth=5;ctx.beginPath();
+    var ang=Math.atan2(B.y-A.y,B.x-A.x);
+    if(shape==='arc')ctx.arc(x,y,r,ang-1.1,ang+1.1);else ctx.arc(x,y,r,0,6.283);ctx.stroke();}
+}
+function fxFall(ctx,B,t,c,n,kind,seed){
+  for(var i=0;i<n;i++){var st=hsh2(i,seed)*.35,u=seg(t,st,st+.35);if(u<=0)continue;var x=B.x+(hsh2(i,seed+1)-.5)*110,gy=B.y+20+(hsh2(i,seed+2)-.5)*30,y=lerp(B.y-170,gy,Math.min(u,1)),s=10+hsh2(i,seed+3)*12;
+    var fade=u>=1?1-seg(t,st+.35,st+.6):1;if(fade<=0)continue;
+    if(kind==='rock'){pxr(ctx,x,y,s,c[2],fade);pxr(ctx,x-2,y-2,s*.7,c[1],fade);pxr(ctx,x-4,y-4,s*.3,c[0],fade);}
+    else if(kind==='leaf'){ctx.globalAlpha=fade;ctx.fillStyle=c[1];ctx.save();ctx.translate(x,y);ctx.rotate(t*10+i);ctx.fillRect(-7,-3,14,6);ctx.fillStyle=c[0];ctx.fillRect(-5,-1,10,2);ctx.restore();}
+    else pxr(ctx,x,y,s*.6,c[i%2],fade);}
+}
+function fxPillars(ctx,B,t,c,n){
+  for(var i=0;i<n;i++){var x=B.x+(i-(n-1)/2)*30,st=i*.06+.15,u=seg(t,st,st+.25),f=1-seg(t,.7,1);if(u<=0||f<=0)continue;var h=70*Math.sin(Math.min(u,1)*Math.PI/2)*(1+hsh2(i,5)*.5),gy=B.y+44;
+    ctx.globalAlpha=f;ctx.fillStyle=c[2];ctx.fillRect(Math.round(x-10),gy-h,20,h);ctx.fillStyle=c[1];ctx.fillRect(Math.round(x-6),gy-h,12,h);ctx.fillStyle=c[0];ctx.fillRect(Math.round(x-2),gy-h,4,h);
+    pxr(ctx,x,gy-h-6,10,c[0],f);}
+}
+function fxSparkles(ctx,P,t,c,n,seed,rad){
+  for(var i=0;i<n;i++){var an=hsh2(i,seed)*6.283+t*3,r=(rad||50)*(.4+hsh2(i,seed+1)*.6),tw=Math.abs(Math.sin(t*12+i));
+    var x=P.x+Math.cos(an)*r,y=P.y+Math.sin(an)*r*.8,s=4+tw*8;ctx.globalAlpha=tw*(1-seg(t,.8,1));ctx.fillStyle=c[i%3];ctx.fillRect(x-s/2,y-1,s,2);ctx.fillRect(x-1,y-s/2,2,s);}
+}
+function fxAura(ctx,P,t,c,r){var f=Math.sin(clamp01(t)*Math.PI);if(f<=0)return;var g=ctx.createRadialGradient(P.x,P.y,r*.2,P.x,P.y,r);g.addColorStop(0,c[0]);g.addColorStop(.5,c[1]);g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=.55*f;ctx.fillStyle=g;ctx.beginPath();ctx.arc(P.x,P.y,r,0,6.283);ctx.fill();}
+/* each move: draw(ctx,A,B,t) for t from 0 to 1, plus when the hit lands (fraction of the run) */
+function btMoveFx(m){
+  var c=m.c,k=m.kind;
+  var hitP=.3,draw;
+  switch(k){
+    case 'slam':draw=function(x,A,B,t){fxStar(x,B,seg(t,.28,.75),c[0],46);fxRing(x,B,seg(t,.28,.8),c[1],70,10);fxBurst(x,B,seg(t,.3,.9),c,16,70,1);};break;
+    case 'combo':draw=function(x,A,B,t){for(var i=0;i<4;i++){var P={x:B.x+(hsh2(i,2)-.5)*60,y:B.y+(hsh2(i,3)-.5)*50};fxStar(x,P,seg(t,.25+i*.12,.55+i*.12),i%2?c[0]:c[1],26);}fxBurst(x,B,seg(t,.6,1),c,14,70,4);};hitP=.28;break;
+    case 'punch':draw=function(x,A,B,t){fxStar(x,B,seg(t,.28,.7),c[0],40);fxRing(x,B,seg(t,.28,.75),c[1],60,8);
+        if(m.type==='electric')fxBolt(x,{x:B.x-30,y:B.y-60},{x:B.x+10,y:B.y+20},seg(t,.32,.8),c,5);
+        else if(m.type==='ice')fxBurst(x,B,seg(t,.3,1),['#ffffff','#aef0ff','#7ad8ff'],18,80,9);
+        else fxStream(x,{x:B.x,y:B.y+30},{x:B.x,y:B.y-60},seg(t,.28,1),c,40,50,10);};break;
+    case 'bravebird':draw=function(x,A,B,t){fxAura(x,{x:lerp(A.x,B.x,seg(t,0,.3)),y:lerp(A.y,B.y,seg(t,0,.3))},seg(t,0,.45),c,70);fxStar(x,B,seg(t,.3,.75),c[0],44);fxBurst(x,B,seg(t,.3,.95),c,18,80,6);};break;
+    case 'jab':draw=function(x,A,B,t){fxSlash(x,B,seg(t,.26,.6),c,Math.atan2(B.y-A.y,B.x-A.x),90,6);fxBurst(x,B,seg(t,.32,1),c,14,60,7);for(var i=0;i<6;i++){var u=seg(t,.4+i*.05,.9+i*.02);if(u>0&&u<1)pxr(x,B.x+(hsh2(i,8)-.5)*70,B.y+20-u*60,8,c[1],1-u);}};break;
+    case 'quake':draw=function(x,A,B,t){var g=B.y+46;for(var i=0;i<22;i++){var u=seg(t,.1+hsh2(i,9)*.3,.6+hsh2(i,9)*.3);if(u>0&&u<1)pxr(x,B.x+(hsh2(i,10)-.5)*180,g-Math.sin(u*Math.PI)*40*hsh2(i,11),6+hsh2(i,12)*8,c[i%3],1-u*.6);}fxRing(x,{x:B.x,y:g},seg(t,.1,.8),c[1],120,10);};hitP=.25;break;
+    case 'rockslide':draw=function(x,A,B,t){fxFall(x,B,t,c,9,'rock',13);fxBurst(x,{x:B.x,y:B.y+30},seg(t,.5,1),c,14,70,14);};hitP=.45;break;
+    case 'xscissor':draw=function(x,A,B,t){fxSlash(x,B,seg(t,.28,.75),c,.78,120,6);fxSlash(x,B,seg(t,.34,.8),c,-.78,120,6);fxBurst(x,B,seg(t,.4,1),c,10,60,15);};break;
+    case 'claw':draw=function(x,A,B,t){for(var i=0;i<3;i++)fxSlash(x,{x:B.x+(i-1)*18,y:B.y},seg(t,.28+i*.05,.75+i*.05),c,1.15,110,5);fxBurst(x,B,seg(t,.4,1),c,10,60,16);};break;
+    case 'ironhead':draw=function(x,A,B,t){fxAura(x,A,seg(t,0,.3),['#ffffff',c[1],c[2]],60);fxStar(x,B,seg(t,.28,.72),c[0],46);fxRing(x,B,seg(t,.28,.8),c[2],70,10);fxSparkles(x,B,seg(t,.3,1),c,10,17,60);};break;
+    case 'waterfall':draw=function(x,A,B,t){fxStream(x,{x:B.x,y:B.y-120},{x:B.x,y:B.y+40},seg(t,.1,.9),c,70,60,12);fxBurst(x,{x:B.x,y:B.y+30},seg(t,.4,1),c,16,80,18);};hitP=.35;break;
+    case 'leafblade':draw=function(x,A,B,t){fxSlash(x,B,seg(t,.28,.75),['#f4ffb8','#6ad048'],.9,130,8);fxFall(x,{x:B.x,y:B.y+20},seg(t,.3,1)*.9+.1*seg(t,.3,1),c,8,'leaf',19);};break;
+    case 'zen':draw=function(x,A,B,t){fxAura(x,A,seg(t,0,.35),c,70);fxRing(x,B,seg(t,.28,.8),c[1],80,10);fxRing(x,B,seg(t,.36,.9),c[2],60,8);fxStar(x,B,seg(t,.28,.7),c[0],38);};break;
+    case 'crunch':draw=function(x,A,B,t){var u=seg(t,.25,.55),f=1-seg(t,.6,.9),gap=40*(1-u);if(u>0&&f>0){x.globalAlpha=f;x.fillStyle='#ffffff';for(var i=0;i<4;i++){var fx=B.x-36+i*24;x.beginPath();x.moveTo(fx,B.y-60+(-gap));x.lineTo(fx+12,B.y-60-gap);x.lineTo(fx+6,B.y-24-gap);x.fill();x.beginPath();x.moveTo(fx,B.y+50+gap);x.lineTo(fx+12,B.y+50+gap);x.lineTo(fx+6,B.y+14+gap);x.fill();}}fxBurst(x,B,seg(t,.5,1),c,12,60,20);};break;
+    case 'playrough':draw=function(x,A,B,t){for(var i=0;i<7;i++){var P={x:B.x+(hsh2(i,21)-.5)*80,y:B.y+(hsh2(i,22)-.5)*70};fxStar(x,P,seg(t,.25+i*.07,.5+i*.07),i%2?c[0]:c[1],18);}fxSparkles(x,B,seg(t,.3,1),c,12,23,70);};break;
+    case 'hyperbeam':draw=function(x,A,B,t){fxBeam(x,A,B,t,['#ffffff','#ffd0a0','#ff8a40'],22);fxBurst(x,B,seg(t,.45,1),['#ffffff','#ffd0a0','#ff8a40'],22,90,24);fxRing(x,B,seg(t,.45,.95),'#ffb070',90,12);};hitP=.45;break;
+    case 'aura':draw=function(x,A,B,t){fxOrb(x,A,B,t,['#ffffff','#7ac8ff','#2a6ad8'],20);fxBurst(x,B,seg(t,.55,1),['#ffffff','#7ac8ff','#2a6ad8'],16,70,25);};hitP=.55;break;
+    case 'airslash':draw=function(x,A,B,t){var ang=Math.atan2(B.y-A.y,B.x-A.x);for(var i=0;i<3;i++){var u=seg(t,.1+i*.1,.5+i*.1);if(u<=0||u>=1)continue;var P={x:lerp(A.x,B.x,u),y:lerp(A.y,B.y,u)+(i-1)*18};x.globalAlpha=1;x.strokeStyle=c[0];x.lineWidth=5;x.beginPath();x.arc(P.x,P.y,22,ang-1.2,ang+1.2);x.stroke();x.strokeStyle=c[1];x.lineWidth=10;x.globalAlpha=.4;x.stroke();}fxBurst(x,B,seg(t,.55,1),c,12,60,26);};hitP=.55;break;
+    case 'sludge':draw=function(x,A,B,t){fxOrb(x,A,B,t,c,18);var s=seg(t,.55,1);for(var i=0;i<12;i++){if(s<=0||s>=1)break;var an=hsh2(i,27)*Math.PI+Math.PI,d=s*70;pxr(x,B.x+Math.cos(an)*d,B.y+Math.sin(an)*d*.6+s*s*60,10,c[i%2?1:2],1-s);}};hitP=.55;break;
+    case 'earthpower':draw=function(x,A,B,t){fxPillars(x,B,t,['#ffe090','#ff8a30',c[2]],4);fxBurst(x,{x:B.x,y:B.y+40},seg(t,.3,.9),c,14,60,28);};hitP=.35;break;
+    case 'powergem':draw=function(x,A,B,t){for(var i=0;i<5;i++){var u=seg(t,.1+i*.06,.5+i*.06);if(u<=0||u>=1)continue;var P={x:lerp(A.x,B.x,u)+(hsh2(i,29)-.5)*30,y:lerp(A.y,B.y,u)+(hsh2(i,30)-.5)*30};x.globalAlpha=1;x.fillStyle=['#ff7ad0','#7af0ff','#ffe44a','#9aff7a','#ffffff'][i];x.save();x.translate(P.x,P.y);x.rotate(.785);x.fillRect(-8,-8,16,16);x.restore();pxr(x,P.x,P.y,4,'#ffffff');}fxSparkles(x,B,seg(t,.5,1),['#ffffff','#ff7ad0','#7af0ff'],12,31,60);};hitP=.55;break;
+    case 'buzz':draw=function(x,A,B,t){fxRings(x,A,B,seg(t,.05,.9),c,6,'arc');};hitP=.45;break;
+    case 'orb':draw=function(x,A,B,t){fxOrb(x,A,B,t,c,22);fxBurst(x,B,seg(t,.55,1),c,16,70,32);fxRing(x,B,seg(t,.55,1),c[1],70,10);};hitP=.55;break;
+    case 'beam':draw=function(x,A,B,t){fxBeam(x,A,B,t,c,14);fxBurst(x,B,seg(t,.45,1),c,16,70,33);};hitP=.45;break;
+    case 'stream':draw=function(x,A,B,t){fxStream(x,A,B,seg(t,.05,1),c,120,m.type==='water'?26:40,m.type==='water'?12:14);fxBurst(x,B,seg(t,.4,1),c,14,60,34);};hitP=.4;break;
+    case 'solar':draw=function(x,A,B,t){fxAura(x,A,seg(t,0,.35),['#ffffff','#f4ff8a','#9ae040'],60);if(t>.3)fxBeam(x,A,B,(t-.3)/.7*.9+.1,['#ffffff','#f4ff8a','#7ad040'],24);fxBurst(x,B,seg(t,.6,1),c,16,80,35);};hitP=.6;break;
+    case 'bolt':draw=function(x,A,B,t){var u=seg(t,.15,.85);fxBolt(x,A,B,u,c,36);if(u>.1&&u<.9&&Math.floor(t*30)%4===0){x.globalAlpha=.25;x.fillStyle='#ffffff';x.fillRect(0,0,x.canvas.width,x.canvas.height);}fxBurst(x,B,seg(t,.4,1),c,14,70,37);};hitP=.35;break;
+    case 'psychic':draw=function(x,A,B,t){for(var i=0;i<4;i++)fxRing(x,B,seg(t,.15+i*.12,.55+i*.12),c[i%2?1:2],90-i*10,10);fxSparkles(x,B,seg(t,.1,1),c,10,38,60);};hitP=.35;break;
+    case 'pulse':draw=function(x,A,B,t){fxRings(x,A,B,seg(t,.05,.85),['#ffffff','#8a6af8','#4a2ac8'],6,'circle');fxBurst(x,B,seg(t,.5,1),c,14,70,39);};hitP=.5;break;
+    case 'darkpulse':draw=function(x,A,B,t){fxRings(x,A,B,seg(t,.05,.85),['#3a2a40','#6a3a8a','#1a1018'],6,'circle');fxBurst(x,B,seg(t,.5,1),['#c090ff','#6a3a8a','#1a1018'],14,70,40);};hitP=.5;break;
+    case 'moonblast':draw=function(x,A,B,t){var m2=seg(t,0,.3);fxAura(x,{x:A.x,y:A.y-50},m2,['#ffffff','#ffd0f0','#ff90d0'],50);fxOrb(x,{x:A.x,y:A.y-50},B,Math.max(.2,t),c,20);fxSparkles(x,B,seg(t,.55,1),c,14,41,70);};hitP=.55;break;
+    default:draw=function(x,A,B,t){fxStar(x,B,seg(t,.28,.75),c[0],40);fxBurst(x,B,seg(t,.3,1),c,14,60,42);};
+  }
+  return {hit:hitP,draw:draw};
+}
+/* plays one attack: the attacker moves, the effect runs, the defender flinches at the hit */
+function btStrike(side,atkId,onHit,onDone){
+  var mv=btMove(atkId),fx=btMoveFx(mv),atk=$(side==='me'?'bt-me':'bt-op'),def=$(side==='me'?'bt-op':'bt-me'),cv=$('bt-fx'),field=$('bt-field');
+  $('bt-msg').textContent=btName(atkId)+' used '+mv.name+'!';
+  var D=mv.phys?1000:1150,hitAt=D*fx.hit;
+  if(REDUCED){onHit&&onHit();setTimeout(onDone,200);return;}
+  if(mv.phys)btAnim(atk,side==='me'?'lunge-m':'lunge-o',520);else btAnim(atk,'cast',500);
+  var fr=field.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(fr.width*dpr);cv.height=Math.round(fr.height*dpr);
+  var ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;
+  function ctr(e,dy){var r=e.getBoundingClientRect();return {x:r.left-fr.left+r.width/2,y:r.top-fr.top+r.height*(dy||.55)};}
+  var A=ctr(atk,side==='me'?.5:.55),B=ctr(def,side==='me'?.55:.5),t0=0,hit=false;
+  function frame(ts){
+    if(!t0)t0=ts;var t=(ts-t0)/D;
+    ctx.globalAlpha=1;ctx.clearRect(0,0,fr.width,fr.height);
+    if(t<1)fx.draw(ctx,A,B,t);
+    if(!hit&&ts-t0>=hitAt){hit=true;btAnim(def,'hit',500);if(mv.kind==='quake'||mv.kind==='earthpower'||mv.kind==='rockslide'||mv.kind==='hyperbeam')btAnim(field,'shake',450);onHit&&onHit();}
+    if(t<1)requestAnimationFrame(frame);else{ctx.clearRect(0,0,fr.width,fr.height);onDone&&onDone();}
+  }
+  requestAnimationFrame(frame);
+}
+/* a Poke Ball is thrown in before each new Pokemon appears */
+function btThrow(side,cb){
+  var b=$('bt-ball');if(REDUCED){cb&&cb();return;}
+  b.className='pball tball '+(side==='me'?'tme':'top');void b.offsetWidth;b.classList.add('go');
+  setTimeout(function(){b.className='pball tball';cb&&cb();},520);
+}
+
 function btPickUsed(){var q=btQ(),o=[];for(var i=0;i<6;i++)if(btSt(q.me,i)!==btSt(q.op,i))o.push(i);return o.length?o[Math.floor(Math.random()*o.length)]:0;}
 /* evolving mid-battle: only in the daily, only once per Pokemon per battle, and it sticks even if you lose */
 function btMaybeEvolve(){

@@ -1,7 +1,7 @@
 /* DailyDex service worker: keeps the game shell available offline.
    The page itself is fetched fresh whenever there is a connection (network first),
    so new versions show up right away. Other sites (sprites, Firebase, fonts) are left alone. */
-var CACHE = 'pokedive-shell-v13';
+var CACHE = 'pokedive-shell-v14';
 var SHELL = ['./', 'manifest.webmanifest', 'fb/firebase-app-compat.js', 'fb/firebase-auth-compat.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.png'];
 
