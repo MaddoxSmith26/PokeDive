@@ -1065,7 +1065,7 @@ body.lab #scene,body.lab #fx{display:none}
         <details class="hq"><summary><span>PARTY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>2 to 4 players take turns on one device, each diving the same 7 prompts. If two or more players give the same answer, each of them drops one tier for it, so go for answers nobody else will think of.</p></div></details>
         <details class="hq"><summary><span>MAX RAID</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Guess the day&#39;s Dynamax Pokémon in 6 tries. Each guess compares type, evolution stage, color, habitats and generation.</p><p>Green is a match, yellow is partly right, red is no match, and the arrows show whether the answer&#39;s stage or generation is higher or lower. A Max Potion adds a 7th guess and a Silph Scope reveals one clue. Pick a raid partner from your PC before your first guess. Winning gives it +2 wins toward evolving or its shiny.</p></div></details>
         <details class="hq"><summary><span>PROFESSOR&#39;S GROUPS</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Sort 16 Pokémon into 4 groups of 4 that share something. Pick 4 and tap Submit. You can make 4 mistakes.</p><p>Groups go from easiest to hardest: Poké Ball, Great Ball, Ultra Ball, Master Ball. Watch for Pokémon that look like they fit more than one group. Solving earns a lab gift item, research EXP and the day&#39;s professor stamp.</p></div></details>
-        <details class="hq"><summary><span>RIVAL BATTLE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>A rival challenges you with 6 Pokémon. Pick 3 from your PC and set their order. Only one Legendary or Mythical Pokémon is allowed per team. Each round asks if your Pokémon&#39;s base stat is higher or lower than the rival&#39;s, using each of HP, Attack, Defense, Sp. Atk, Sp. Def and Speed once.</p><p>Right answers knock out their Pokémon. A wrong answer knocks out yours and the next one takes the same question. A tie blocks the attack and that stat moves to their next Pokémon. If both sides send out the same Pokémon, you guess if its stat is over or under 100.</p><p>Only the daily battle earns wins. 6 wins evolve a Pokémon one stage, and once its line is fully evolved, 6 more unlock the final form&#39;s shiny. Lose and nobody keeps progress, except an evolution that already happened mid-battle. If you have a Revive, you&#39;re offered it whenever one of your Pokémon faints, so you can save it for later in the battle. One Revive per battle. Everyone starts with Pikachu, Bidoof and Caterpie, and raid catches and egg hatches join your PC.</p></div></details>
+        <details class="hq"><summary><span>RIVAL BATTLE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>A rival challenges you with 6 Pokémon. Pick 3 from your PC and set their order. Only one Legendary or Mythical Pokémon is allowed per team. Each round asks if your Pokémon&#39;s base stat is higher or lower than the rival&#39;s, using each of HP, Attack, Defense, Sp. Atk, Sp. Def and Speed once.</p><p>Right answers knock out their Pokémon. A wrong answer knocks out yours and the next one takes the same question. A tie blocks the attack and that stat moves to their next Pokémon. If both sides send out the same Pokémon, you guess if its stat is over or under 100.</p><p>Only the daily battle earns wins. Wins evolve a Pokémon one stage: 3 from a first stage or baby, 4 from a middle stage. Once its line is fully evolved, 6 more unlock the final form&#39;s shiny. Lose and nobody keeps progress, except an evolution that already happened mid-battle. If you have a Revive, you&#39;re offered it whenever one of your Pokémon faints, so you can save it for later in the battle. One Revive per battle. Everyone starts with Pikachu, Bidoof and Caterpie, and raid catches and egg hatches join your PC.</p></div></details>
       </div>
     </details>
     <p class="fine brandfine">Unofficial fan-made trivia. Pokémon names and sprites belong to their owners.</p>
@@ -5249,15 +5249,17 @@ function btLeg(id){return (parseInt(SPD.flag.charAt(id-1),32)&6)!==0;}
 function btLegRoot(r,by){var e=by[r];return !!(e&&e.forms.some(btLeg));}
 function btShinyOK(id){return !!store.bt.sh[id]||store.eggCaught[id]===2;}
 /* where a form's wins go: evolving itself, evolving a later stage you can already play, the final form's shiny, or just its total */
+/* wins needed to evolve: 3 from a first stage or baby, 4 from a middle stage; shinies always take 6 */
+function btNeed(id){return btDepth(id)===0?3:4;}
 function btMode(F,P){
   P=P||btPlayable();
   var lk=(KIDS[F]||[]).filter(function(k){return !P[k];});
-  if(lk.length)return {k:'evo',key:F,self:true,have:store.bt.ev[F]||0,locked:lk};
+  if(lk.length)return {k:'evo',key:F,self:true,have:store.bt.ev[F]||0,need:btNeed(F),locked:lk};
   var q=(KIDS[F]||[]).slice().sort(function(a,b){return a-b;}),fin=[];
   if(!q.length)fin.push(F);
   while(q.length){
     var x=q.shift(),ks=KIDS[x]||[],l2=ks.filter(function(k){return !P[k];});
-    if(l2.length)return {k:'evo',key:x,self:false,have:store.bt.ev[x]||0,locked:l2};
+    if(l2.length)return {k:'evo',key:x,self:false,have:store.bt.ev[x]||0,need:btNeed(x),locked:l2};
     if(!ks.length)fin.push(x);
     ks.slice().sort(function(a,b){return a-b;}).forEach(function(k){q.push(k);});
   }
@@ -5266,7 +5268,7 @@ function btMode(F,P){
   return {k:'tot',key:F,have:store.bt.tot[F]||0};
 }
 function btModeText(m,id){
-  if(m.k==='evo')return m.self?'Evolve '+m.have+'/6':btName(m.key)+' '+m.have+'/6';
+  if(m.k==='evo')return m.self?'Evolve '+Math.min(m.have,m.need)+'/'+m.need:btName(m.key)+' '+Math.min(m.have,m.need)+'/'+m.need;
   if(m.k==='sh')return (m.key===id?'Shiny ':btName(m.key)+' shiny ')+m.have+'/6';
   return m.have+(m.have===1?' win':' wins');
 }
@@ -5412,7 +5414,7 @@ function renderPC(){
     c.appendChild(el('b','',btName(id)));
     if(e.forms.length>1){var dots=el('div','dots');e.forms.forEach(function(f){var d=el('button',f===id?'a':'');d.type='button';d.setAttribute('aria-label',btName(f));
       d.addEventListener('click',function(ev){ev.stopPropagation();store.bt.sel[e.root]=f;save();renderPC();});dots.appendChild(d);});c.appendChild(dots);}
-    var m=btMode(id,P),bar=el('div','bxp'+(m.k==='sh'?' sh':m.k==='tot'?' tot':''));var fill=el('i');fill.style.width=(m.k==='tot'?100:Math.min(100,m.have/6*100))+'%';bar.appendChild(fill);c.appendChild(bar);
+    var m=btMode(id,P),bar=el('div','bxp'+(m.k==='sh'?' sh':m.k==='tot'?' tot':''));var fill=el('i');fill.style.width=(m.k==='tot'?100:Math.min(100,m.have/(m.need||6)*100))+'%';bar.appendChild(fill);c.appendChild(bar);
     c.appendChild(el('div','tg',btModeText(m,id)));
     }
     if(btRaidPick)c.addEventListener('click',function(){store.raidPart=e.root;save();btRaidPick=false;btBrowse=false;renderRaid();});
@@ -5463,8 +5465,8 @@ function btBoxes(){
   var me=btMe(),P=btPlayable(),m=btMode(me.id,P);
   $('bt-men').textContent=btName(me.id).toUpperCase();
   var seg=me.segs[me.segs.length-1],have=m.have+seg.w;
-  $('bt-mep').textContent=B.kind==='daily'?(m.k==='evo'?(m.self?'Evolve ':btName(m.key)+' ')+Math.min(have,6)+'/6':m.k==='sh'?'Shiny '+Math.min(have,6)+'/6':have+(have===1?' win':' wins')):'Practice battle';
-  var f=$('bt-mebar');f.className=m.k==='sh'?'sh':'';f.style.width=(B.kind==='daily'&&m.k!=='tot'?Math.min(100,have/6*100):0)+'%';
+  $('bt-mep').textContent=B.kind==='daily'?(m.k==='evo'?(m.self?'Evolve ':btName(m.key)+' ')+Math.min(have,m.need)+'/'+m.need:m.k==='sh'?'Shiny '+Math.min(have,6)+'/6':have+(have===1?' win':' wins')):'Practice battle';
+  var f=$('bt-mebar');f.className=m.k==='sh'?'sh':'';f.style.width=(B.kind==='daily'&&m.k!=='tot'?Math.min(100,have/(m.need||6)*100):0)+'%';
   var mb=$('bt-meballs');mb.textContent='';for(var j=0;j<3;j++)mb.appendChild(el('i','pball'+(B.team[j].faint?' f':'')));
   var ch=$('bt-chips');ch.textContent='';
   var used={};B.log.forEach(function(l){if(l.ok)used[l.s]=1;});
@@ -5736,7 +5738,7 @@ function btMaybeEvolve(){
   if(B.kind!=='daily')return null;
   var me=btMe();if(me.evo||me.faint)return null;
   var seg=me.segs[me.segs.length-1],m=btMode(me.id);
-  if(m.k!=='evo'||!m.self||m.have+seg.w<6)return null;
+  if(m.k!=='evo'||!m.self||m.have+seg.w<m.need)return null;
   var to=m.locked[Math.floor(Math.random()*m.locked.length)],from=me.id;
   store.bt.own[to]=1;store.bt.ev[from]=0;seg.used=true;
   if(!store.dex[to])store.dex[to]=1;
@@ -5770,8 +5772,8 @@ function btGain(id,w){
   store.bt.tot[id]=(store.bt.tot[id]||0)+w;
   if(m.k==='evo'){
     var n=(store.bt.ev[m.key]||0)+w;
-    if(n>=6){var to=m.locked[Math.floor(Math.random()*m.locked.length)];store.bt.own[to]=1;if(!store.dex[to])store.dex[to]=1;store.bt.ev[m.key]=0;return {note:btName(m.key)+' evolved into '+btName(to)+'!',evo:to};}
-    store.bt.ev[m.key]=n;return {note:(m.self?'Evolve ':btName(m.key)+' ')+n+'/6'};
+    if(n>=m.need){var to=m.locked[Math.floor(Math.random()*m.locked.length)];store.bt.own[to]=1;if(!store.dex[to])store.dex[to]=1;store.bt.ev[m.key]=0;return {note:btName(m.key)+' evolved into '+btName(to)+'!',evo:to};}
+    store.bt.ev[m.key]=n;return {note:(m.self?'Evolve ':btName(m.key)+' ')+n+'/'+m.need};
   }
   if(m.k==='sh'){
     var s=(store.bt.sp[m.key]||0)+w;
