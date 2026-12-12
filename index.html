@@ -4890,18 +4890,37 @@ function movePoint(elm,fx,fy){
   return {x:(r.left-d.left+r.width*fx)/MV.S,y:(r.top-d.top+r.height*fy)/MV.S};
 }
 /* power: 0 to 1 for a normal guess, 1.6 for the finishing move */
+/* the raid partner attacks with a move of its primary type (the same moves as Rival Battle);
+   the winning blow is that type's Max move */
+var MAXMOVE={normal:'Max Strike',fighting:'Max Knuckle',flying:'Max Airstream',poison:'Max Ooze',ground:'Max Quake',rock:'Max Rockfall',bug:'Max Flutterby',ghost:'Max Phantasm',steel:'Max Steelspike',
+  fire:'Max Flare',water:'Max Geyser',grass:'Max Overgrowth',electric:'Max Lightning',psychic:'Max Mindstorm',ice:'Max Hailstorm',dragon:'Max Wyrmwind',dark:'Max Darkness',fairy:'Max Starfall'};
 function raidMove(power,onHit){
-  var kind=moveKind(),M=RAID_MOVES[kind],name=power>1.2?M.x:power>=0.4?M.s:M.w;
-  var who=DEX[EVO[store.avatar][myForm(store.avatar)]-1];
-  var lab=$('den-move');lab.textContent=who+' used '+name+'!';lab.className='den-move';void lab.offsetWidth;lab.className='den-move on';
-  var pt=$('raid-partner');pt.className='partner';void pt.offsetWidth;pt.className='partner cast';
+  var r=raidState(raidDate||today()),p=r.partner||raidPartnerPick(),mv=btMove(p.id),big=power>1.2,weak=power<0.4,fx=btMoveFx(mv);
+  var lab=$('den-move');lab.textContent=btName(p.id)+' used '+(big?MAXMOVE[mv.type]:mv.name)+'!';lab.className='den-move';void lab.offsetWidth;lab.className='den-move on';
+  var pt=$('raid-partner');pt.className='partner';void pt.offsetWidth;pt.className='partner '+(mv.phys?'attack':'cast');
   if(calm){setTimeout(onHit,300);return;}
-  var c=$('den-fx'),den=$('den');
-  MV.S=Math.max(2,Math.round(den.clientWidth/150));
-  c.width=Math.ceil(den.clientWidth/MV.S);c.height=Math.ceil(den.clientHeight/MV.S);
-  MV.ctx=c.getContext('2d');MV.c=c;MV.parts=[];MV.hitT=0;MV.kind=kind;MV.pw=power;MV.hit=false;MV.onHit=onHit;
-  MV.P=movePoint($('raid-partner'),0.7,0.35);MV.B=movePoint($('raid-boss'),0.5,0.52);
-  MV.t0=performance.now();cancelAnimationFrame(MV.raf);MV.raf=requestAnimationFrame(moveFrame);
+  var c=$('den-fx'),den=$('den'),dpr=Math.min(2,window.devicePixelRatio||1),W=den.clientWidth,H=den.clientHeight;
+  c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);
+  var ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;
+  var dr=den.getBoundingClientRect();
+  function ctr(e,fx2,fy){var q=e.getBoundingClientRect();return {x:q.left-dr.left+q.width*fx2,y:q.top-dr.top+q.height*fy};}
+  var A=ctr(pt,.6,.42),B=ctr($('raid-boss'),.5,.52),D=(mv.phys?1000:1150)*(big?1.25:1),hitAt=D*fx.hit,t0=0,hit=false;
+  cancelAnimationFrame(MV.raf);
+  function frame(ts){
+    if(!t0)t0=ts;var t=(ts-t0)/D;
+    ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
+    if(t<1){
+      if(big){var g=seg(t,0,.25)*(1-seg(t,.8,1));ctx.globalAlpha=.35*g;ctx.fillStyle='#ff2e63';ctx.fillRect(0,0,W,H);fxAura(ctx,A,seg(t,0,.4),['#ffd0e0','#ff4f8b','#7a0e2e'],70);}
+      ctx.globalAlpha=1;
+      if(weak){ctx.save();ctx.globalAlpha=.7;}
+      fx.draw(ctx,A,B,t);
+      if(weak)ctx.restore();
+      if(big){fxRing(ctx,B,seg(t,fx.hit,fx.hit+.4),'#ff3b6b',120,14);fxRing(ctx,B,seg(t,fx.hit+.1,fx.hit+.55),'#ffa3c6',90,8);fxBurst(ctx,B,seg(t,fx.hit,fx.hit+.5),['#ffffff','#ff4f8b','#b8124a'],22,110,77);}
+    }
+    if(!hit&&ts-t0>=hitAt){hit=true;onHit&&onHit();}
+    if(t<1)MV.raf=requestAnimationFrame(frame);else ctx.clearRect(0,0,W,H);
+  }
+  MV.raf=requestAnimationFrame(frame);
 }
 function px(ctx,x,y,s,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x-s/2),Math.round(y-s/2),Math.max(1,Math.round(s)),Math.max(1,Math.round(s)));}
 function moveFrame(now){
