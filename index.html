@@ -191,8 +191,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 #bt-go:disabled{opacity:.55}
 #boxadd[hidden]{display:none!important}
 .seg.many{grid-template-columns:repeat(6,1fr);gap:6px}
-.seg.many button{padding:6px 1px 5px;font-size:9px;border-radius:10px;overflow:hidden}
-.seg.many button .ticon{width:26px;height:26px;margin-bottom:3px}
+.seg.many button{padding:5px;border-radius:12px;display:grid;place-items:center}
+.seg.many button .ticon{width:36px;height:36px;margin:0}
+.seg.many .segcap{grid-column:1/-1;font-family:var(--display);font-size:9px;color:var(--accent);text-align:center;padding-top:2px}
 :root[data-gen] .divewrap{--tab:var(--gtab);--tabso:var(--gso)}
 :root[data-gen] .divewrap.l{--tab:var(--gtabl)}
 :root[data-gen] #btn-daily.scene{--sky:var(--gsky);--so:var(--gso)}
@@ -2300,7 +2301,22 @@ var ANI='versions/generation-v/black-white/animated/';
 var TICON={
   ocean:['.....##.....','....####....','....####....','...######...','..########..','..########..','.##########.','.#######.##.','.#######.##.','..######.#..','...######...','....####....'],
   lava:['.....#......','....##......','....###..#..','...####..##.','..#####.###.','..#########.','.##########.','.####..####.','.###....###.','.###....###.','..##....##..','...######...'],
-  forest:['.........###','......######','....########','...#####.###','..#####.####','..####.#####','.####.######','.###.######.','.##.######..','.#.######...','#.#####.....','#...........']
+  forest:['.........###','......######','....########','...#####.###','..#####.####','..####.#####','.####.######','.###.######.','.##.######..','.#.######...','#.#####.....','#...........'],
+  normal:['....####....', '..########..', '.###....###.', '.##......##.', '##........##', '##........##', '##........##', '##........##', '.##......##.', '.###....###.', '..########..', '....####....'],
+  fighting:['............', '..##.##.##..', '..##.##.##..', '.###.##.###.', '.##########.', '.##########.', '###########.', '###########.', '.##########.', '..########..', '...######...', '............'],
+  flying:['............', '.......####.', '.....######.', '...########.', '..#########.', '.#########..', '.....#####..', '...######...', '.....###....', '...####.....', '.....#......', '............'],
+  poison:['....####....', '..########..', '.##########.', '.##..##..##.', '.##..##..##.', '.##########.', '..###..###..', '...######...', '...#.##.#...', '...#.##.#...', '............', '............'],
+  ground:['............', '.....##.....', '....####....', '...######...', '..########..', '............', '.##########.', '............', '############', '............', '############', '............'],
+  rock:['............', '...######...', '..########..', '.####..####.', '.###..#####.', '####.######.', '###########.', '############', '.###########', '..#########.', '...######...', '............'],
+  bug:['..#......#..', '...#....#...', '....####....', '...######...', '#.########.#', '.##########.', '..########..', '.##########.', '#.########.#', '...######...', '..#.####.#..', '.#........#.'],
+  ghost:['....####....', '..########..', '.##########.', '.##..##..##.', '.##..##..##.', '.##########.', '.##########.', '.##########.', '.##########.', '.##########.', '.##.####.##.', '.#...##...#.'],
+  steel:['...######...', '..########..', '.##########.', '####....####', '###......###', '###......###', '###......###', '###......###', '####....####', '.##########.', '..########..', '...######...'],
+  electric:['......####..', '.....####...', '....####....', '...####.....', '..########..', '.########...', '.....####...', '....####....', '...####.....', '..####......', '..###.......', '..#.........'],
+  psychic:['............', '............', '...######...', '.###....###.', '###..##..###', '##..####..##', '##..####..##', '###..##..###', '.###....###.', '...######...', '............', '............'],
+  ice:['.....##.....', '..#..##..#..', '...#.##.#...', '....####....', '.....##.....', '############', '############', '.....##.....', '....####....', '...#.##.#...', '..#..##..#..', '.....##.....'],
+  dragon:['#..........#', '##........##', '###......###', '####....####', '############', '.##########.', '.###.##.###.', '..##.##.##..', '..##.##.##..', '...#.##.#...', '...#....#...', '............'],
+  dark:['....#####...', '..#####.....', '.#####......', '.####.......', '#####.......', '#####.......', '#####.......', '######......', '.######....#', '.##########.', '..########..', '....#####...'],
+  fairy:['.....##.....', '.....##.....', '....####....', '....####....', '..########..', '############', '############', '..########..', '....####....', '....####....', '.....##.....', '.....##.....']
 };
 function typeIcon(k){
   if(!TICON[k])return '<svg class="ticon" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="8" fill="'+SKINS[k].tc+'" stroke="rgba(255,255,255,.9)" stroke-width="1"/><text x="9" y="12" text-anchor="middle" font-size="6.5" font-weight="700" font-family="Rubik,sans-serif" fill="#fff">'+SKINS[k].n.slice(0,3).toUpperCase()+'</text></svg>';
@@ -2434,6 +2450,12 @@ if(V2)(function(){
     fairy:{sky:['#f0a8d8','#fff0f8'],bg:['#e8a0d0','#3a1040'],wall:'#f0a8d8',edge:'#ffffff',style:'crystal',deco:'gems',dc:'#ffffff',pd:1,
       z:['Flower Field','Pixie Grove','Moonlit Glade','Crystal Spring','Fairy Ring','Starfall']}
   };
+  /* back wall, ledge prop, skyline, glowing core, wall style override, surface color */
+  var GX={normal:['strata','mushroom','hills',0,'sand','#6ab848'],fighting:['bricks','torch','city',0],flying:['clouds','','clouds',0],
+    poison:['bubbles','pool','trees',1],ground:['strata','crystal','dunes',0,'sand'],rock:['strata','crystal','peaks',0,'','#e8eef4'],
+    bug:['hex','mushroom','trees',0,'','#6ab848'],ghost:['bricks','torch','towers',0],steel:['panels','torch','city',1],
+    electric:['panels','torch','towers',1],psychic:['facets','crystal','hills',1],ice:['streaks','crystal','peaks',0,'','#ffffff'],
+    dragon:['scales','torch','peaks',1],dark:['bricks','torch','city',0],fairy:['facets','mushroom','trees',0,'','#ffffff']};
   var ZD=[0,500,1500,3000,4500,6000],LU={"L":{"normal":[[52,53],[446,143],[427,428],[263,264],[506,507,508],[915,916]],"fighting":[[66,67,68],[447,448],[296,297],[56,57,979],[532,533,534],[619,620]],"flying":[[16,17,18],[163,164],[333,334],[396,397,398],[661,662,663],[821,822,823]],"poison":[[23,24],[29,30,31],[32,33,34],[41,42,169],[88,89],[568,569]],"ground":[[50,51],[27,28],[104,105],[231,232],[449,450],[529,530]],"rock":[[74,75,76],[95,208],[246,247,248],[299,476],[744,745],[837,838,839]],"bug":[[13,14,15],[123,212],[290,291],[415,416],[636,637],[736,737,738]],"ghost":[[92,93,94],[200,429],[353,354],[355,356,477],[708,709],[854,855]],"steel":[[81,82,462],[304,305,306],[374,375,376],[599,600,601],[679,680,681],[957,958,959]],"electric":[[179,180,181],[239,125,466],[403,404,405],[595,596],[694,695],[921,922,923]],"psychic":[[63,64,65],[177,178],[280,281,282],[517,518],[677,678],[856,857,858]],"ice":[[220,221,473],[361,362],[363,364,365],[459,460],[613,614],[872,873]],"dragon":[[147,148,149],[371,372,373],[443,444,445],[610,611,612],[704,705,706],[996,997,998]],"dark":[[198,430],[228,229],[215,461],[261,262],[570,571],[633,634,635]],"fairy":[[35,36],[175,176,468],[209,210],[669,670,671],[684,685],[859,860,861]]},"X":{"ocean":[[501,502,503],[912,913,914]],"lava":[[498,499,500],[813,814,815]],"forest":[[650,651,652]]}};
   Object.keys(NEW).forEach(function(k){
     var o=NEW[k],ti=TYPEKEYS.indexOf(k),bgr=rampc(o.bg[0],o.bg[1],8);
@@ -2443,6 +2465,8 @@ if(V2)(function(){
       edge:[0,.3,.55].map(function(d){return rgb0(mixc(o.edge,'#000000',d*.7));}),
       deco:rgb0(o.dc),deco2:rgb0(mixc(o.dc,'#ffffff',.55)),hor:rgb0(mixc(o.sky[1],'#000000',o.night?.75:.5)),cloud:rgb0(mixc(o.sky[1],'#ffffff',.6)),
       style:o.style,dk:o.deco,night:!!o.night};
+    var X=GX[k];g.bk=X[0];g.pr=X[1];g.hz=X[2];g.core=X[3];if(X[4])g.style=X[4];
+    g.sun=rgb0('#fff6c0');g.cloudSh=rgb0(mixc(o.sky[1],'#8090a8',.35));g.cap=rgb0(X[5]||o.edge);g.moss=rgb0(mixc(o.wall,X[5]||o.dc,.45));g.coreLo=rgb0(mixc(o.dc,o.bg[1],.6));
     var dark=mixc(o.bg[1],o.bg[0],.22),pd=hx(mixc(dark,'#000000',.25));
     SKINS[k]={n:TYPENAMES[ti],tc:TYPECOL[ti],type:ti,part:'mote',pcol:hx(o.dc),pdir:o.pd,gen:g,
       swatch:'linear-gradient(180deg,'+o.bg[0]+','+mixc(o.bg[0],o.bg[1],.6)+' 55%,'+o.bg[1]+')',
@@ -2787,10 +2811,11 @@ function renderThemes(){
   Object.keys(SKINS).forEach(function(k){
     var b=el('button');b.type='button';b.setAttribute('aria-pressed',String(store.theme===k));
     var sw=el('span');sw.innerHTML=typeIcon(k);b.appendChild(sw.firstChild);
-    b.appendChild(document.createTextNode(SKINS[k].n));
+    if(host.classList.contains('many')){b.setAttribute('aria-label',SKINS[k].n);b.title=SKINS[k].n;}else b.appendChild(document.createTextNode(SKINS[k].n));
     b.addEventListener('click',function(){setSkin(k);if(run){store.themesUsed[k]=1;save();}});
     host.appendChild(b);
   });
+  if(host.classList.contains('many')){var cap=el('small','segcap',SKINS[store.theme].n+' scenery');host.appendChild(cap);}
   });
 }
 (function ticks(){
@@ -3186,53 +3211,110 @@ function drawWater(t){
   sctx.putImageData(SC.img,0,0);
 }
 
-/* ---------- the shared renderer for the 15 newer sceneries: a shaft cross-section with a sky above ---------- */
+/* ---------- the shared renderer for the 15 newer sceneries: a shaft cross-section with a sky above.
+   Each scenery picks a wall style, a back-wall pattern, ledge props, a skyline and (for some) a glowing core at the bottom. ---------- */
 function drawGen(t,g){
   var PW=SC.PW,PH=SC.PH,buf=SC.buf,cxm=Math.round(PW*0.46),K=0.24;
-  var camY=Math.round(disp*K-PH*0.3),tf=Math.floor(t*14),t3=Math.floor(t*3);
+  var camY=Math.round(disp*K-PH*0.3),tf=Math.floor(t*14),t3=Math.floor(t*3),sunX=Math.round(PW*0.74);
   for(var r=0;r<PH;r++){
     var wy=camY+r,m=wy/K,row=r*PW,by=(r&3)*4;
     var hw=16+14*sm(2000,3000,m)+16*sm(4500,5500,m);
     var xL=Math.round(cxm-hw-vn1(wy/11,1)*7-vn1(wy/3.5,2)*2.5),xR=Math.round(cxm+hw+vn1(wy/11,3)*7+vn1(wy/3.5,4)*2.5);
+    /* ledges with a prop standing on them */
+    var pX=-99,pHW=0,pTip=false,pool=0,poolA=0,poolB=0;
+    if(g.pr&&m>150){
+      var lc=Math.floor(wy/70);
+      if(hsh(lc,11)<0.6){
+        var ly=lc*70+18+Math.floor(hsh(lc,12)*24),ext=Math.round(7+hsh(lc,14)*9),left=hsh(lc,13)<0.5,d=wy-ly,xL0=xL,xR0=xR;
+        if(d>=0&&d<6){var e=Math.round(ext*(1-(d/6)*(d/6)));if(left)xL+=e;else xR-=e;}
+        if(d<0&&d>=-7){
+          var ph=3+Math.floor(hsh(lc,15)*4),up=-d,mid=left?xL0+Math.max(3,ext>>1):xR0-Math.max(3,ext>>1);
+          if(g.pr==='pool'){if(up===1){pool=1;if(left){poolA=xL0+1;poolB=xL0+ext-1;}else{poolA=xR0-ext+1;poolB=xR0-1;}}}
+          else if(up<=ph){pX=mid;pTip=up===ph;
+            pHW=g.pr==='crystal'?Math.floor((ph-up)/2):g.pr==='mushroom'?(pTip?2:up===ph-1?2:0):pTip?1:0;}
+        }
+      }
+    }
     var bseg=Math.floor(wy/60),bolt=g.dk==='bolts'&&wy>0&&hsh(bseg,t3)<0.1?cxm+(vn1(wy/4,bseg+t3*7)-0.5)*hw*1.7:-999;
+    var coreK=g.core?sm(6100,7000,m):0;
     for(var x=0;x<PW;x++){
       var b=BAYER[by+(x&3)],c;
       if(wy<0){
-        var hh=g.style==='brick'||g.style==='metal'?6+Math.floor(hsh(Math.floor(x/7),3)*20):8+vn1(x/9,5)*14;
-        if(wy>=-hh){c=g.hor;if(g.night&&(g.style==='brick'||g.style==='metal')&&((x%7)===3)&&((-wy)%4===2)&&hsh(x,wy)<0.5)c=g.deco;}
+        var hh;
+        switch(g.hz){
+          case 'city':hh=6+Math.floor(hsh(Math.floor(x/7),3)*20);break;
+          case 'towers':var tc=Math.floor(x/11),tx=((x%11)+11)%11;hh=hsh(tc,3)<0.45?12+hsh(tc,4)*18-Math.abs(tx-5)*2.2:5+hsh(tc,6)*4;break;
+          case 'peaks':var pc2=Math.floor(x/26),pxx=((x%26)+26)%26;hh=5+(13-Math.abs(pxx-13))*(0.7+hsh(pc2,4)*1.3)+vn1(x/5,6)*3;break;
+          case 'trees':var tr=Math.floor(x/9),tx2=((x%9)+9)%9;hh=7+(8-Math.abs(tx2-4)*2)*(0.6+hsh(tr,7)*0.9);break;
+          case 'dunes':hh=6+vn1(x/22,8)*13;break;
+          case 'clouds':hh=7+vn1(x/7+t*0.05,5)*10+vn1(x/3,9)*3;break;
+          default:hh=8+vn1(x/9,5)*14;
+        }
+        if(wy>=-hh){c=g.hz==='clouds'?(wy>=-hh+3?g.wall[0][1]:g.wall[0][0]):g.hor;
+          if(g.night&&(g.hz==='city'||g.hz==='towers')&&((x%7)===3)&&((-wy)%4===2)&&hsh(x,wy)<0.5)c=g.deco;
+          if(g.hz==='peaks'&&wy<-hh+3&&hh>22)c=g.cloud;}
         else{
           c=g.sky[Math.max(0,Math.min(5,Math.floor((wy+120)/120*6+b-0.5)))];
-          if(g.night){if(hsh(x,wy)<0.006)c=g.deco2;}
-          else if(vn2(x/16+t*0.08,wy/6,10)>0.76)c=g.cloud;
+          var sdx=x-sunX,sdy=wy+72,sd=sdx*sdx+sdy*sdy;
+          if(sd<50){c=g.night?g.deco2:g.sun;if(g.night&&(sdx-3)*(sdx-3)+(sdy+2)*(sdy+2)<36)c=g.sky[1];}
+          else if(g.night){if(hsh(x,wy)<0.008)c=((hsh(wy,x)*8+t*1.5)%2<1.4)?g.deco2:g.sky[3];}
+          else if(vn2(x/16+t*0.08,wy/6,10)>0.76)c=vn2(x/16+t*0.08,(wy+2)/6,10)>0.76?g.cloud:g.cloudSh;
         }
       }else if(x<=xL||x>=xR){
         var z=zoneOf(m,[2500,5000],b),W3=g.wall[z],v;
         switch(g.style){
           case 'brick':var ri=Math.floor(wy/5),xo=x+(ri&1)*4,ci=Math.floor(xo/8);c=W3[hsh(ci,ri)<0.3?0:1];
-            if(xo%8===0||((wy%5)+5)%5===0)c=W3[2];else if(hsh(ci,ri)<0.035)c=((tf>>3)+ci)&1?g.deco:g.deco2;break;
-          case 'ice':v=vn2((x+wy)/9,(wy-x)/22,7)+b*0.1;c=W3[v<0.4?2:v<0.8?1:0];if(hsh(x,wy)<0.012)c=g.deco2;break;
-          case 'cloud':v=vn2(x/9,wy/7+t*0.05,7)+b*0.15;c=W3[v<0.45?2:v<0.8?1:0];break;
+            if(xo%8===0||((wy%5)+5)%5===0)c=W3[2];else if(hsh(ci,ri)<0.035)c=((tf>>3)+ci)&1?g.deco:g.deco2;
+            else if(hsh(ci,ri+50)<0.08&&vn2(x/9,wy/9,12)>0.6)c=g.moss;break;
+          case 'ice':v=vn2((x+wy)/9,(wy-x)/22,7)+b*0.1;c=W3[v<0.4?2:v<0.8?1:0];if(hsh(x,wy)<0.012)c=g.deco2;
+            if(((x+wy*2)%31+31)%31===0&&vn1(wy/9,x)>0.5)c=W3[0];break;
+          case 'cloud':v=vn2(x/9,wy/7+t*0.05,7)+b*0.15;c=v<0.45?W3[2]:v<0.8?W3[1]:W3[0];break;
           case 'crystal':var u=Math.floor(x*0.5+wy*0.87),w=Math.floor(x*0.5-wy*0.87),f=hsh(Math.floor(u/9),Math.floor(w/9));c=W3[f<0.33?0:f<0.66?1:2];
-            if(((u%9)+9)%9===0||((w%9)+9)%9===0)c=g.deco2;break;
+            if(((u%9)+9)%9===0||((w%9)+9)%9===0)c=g.deco2;else if(f>0.9&&((u+w+(tf>>2))&7)===0)c=g.deco2;break;
           case 'metal':var px=((x%12)+12)%12,py=((wy%10)+10)%10;c=W3[1];if(px===0||py===0)c=W3[2];else if(px===1||py===1)c=W3[0];
-            if(px===3&&py===3)c=g.deco2;else if(px>5&&px<9&&py>3&&py<7&&hsh(Math.floor(x/12),Math.floor(wy/10))<0.09)c=((tf>>2)+x)&8?g.deco:g.deco2;break;
+            if(px===3&&py===3)c=g.deco2;else if(px>5&&px<9&&py>3&&py<7&&hsh(Math.floor(x/12),Math.floor(wy/10))<0.09)c=((tf>>2)+x)&8?g.deco:g.deco2;
+            else if(hsh(Math.floor(x/12),Math.floor(wy/10)+7)<0.12&&py===5&&px>2)c=W3[2];break;
           case 'hive':var rr=Math.floor(wy/7),xx=x+(rr&1)*5,cc=Math.floor(xx/10);c=W3[hsh(cc,rr)<0.25?0:1];
             if(((xx%10)+10)%10===0||((wy%7)+7)%7===0)c=W3[2];else if(hsh(cc,rr+99)<0.1)c=g.deco;break;
+          case 'sand':var band=Math.floor((wy+vn1(x/25,3)*9)/5),hb=hsh(band,1);c=W3[hb<0.33?0:hb<0.7?1:2];
+            if(hsh(x,wy)<0.03)c=W3[2];else if(hsh(band,2)<0.15&&hsh(Math.floor(x/5),band)<0.3)c=g.edge[Math.min(2,z+1)];break;
           default:v=vn2(x/10,wy/10,7)+b*0.12;c=W3[v<0.5?2:v<0.85?1:0];if(Math.abs(vn2(x/14,wy/14,8)-0.5)<0.02)c=g.edge[Math.min(2,z+1)];
+            if(hsh(x,wy)<0.01&&g.dk==='gems')c=g.deco;
         }
+        if(wy<3)c=g.cap;
         if(x===xL||x===xR||(x===xL-1||x===xR+1)&&b<0.4)c=g.edge[z];
       }else{
-        c=g.bg[Math.max(0,Math.min(7,Math.floor(m/7600*8+b-0.5)))];
+        var bi=Math.floor(m/7600*8+b-0.5),pv;
+        if(x-xL<4||xR-x<4)bi++;
+        switch(g.bk){
+          case 'strata':if((((wy+Math.floor(vn1(x/20,9)*7))%17)+17)%17<2)bi++;break;
+          case 'bricks':var br=Math.floor(wy/7);if(((wy%7)+7)%7===0||(((x+(br&1)*6)%12)+12)%12===0)bi++;break;
+          case 'panels':if(((x%16)+16)%16===0||((wy%20)+20)%20===0)bi++;else if(((x%16)+16)%16===8&&((wy%20)+20)%20===10)bi--;break;
+          case 'clouds':if(vn2(x/18+t*0.1,wy/10,21)>0.62)bi--;break;
+          case 'bubbles':var yy=wy+t*8,bx=Math.floor(x/16),byy=Math.floor(yy/22),ox=x-bx*16-8,oy=yy-byy*22-11,rd=3+hsh(bx,byy)*3.5;pv=Math.sqrt(ox*ox+oy*oy);if(hsh(bx,byy+5)<0.5&&Math.abs(pv-rd)<0.7)bi--;break;
+          case 'hex':var hr=Math.floor(wy/9),hxx=x+(hr&1)*6;if(((hxx%12)+12)%12===0||((wy%9)+9)%9===0)bi++;break;
+          case 'facets':if((((x+wy)%14)+14)%14===0||(((x-wy)%22)+22)%22===0)bi--;break;
+          case 'streaks':if(vn2(x/3,wy/40,22)>0.72)bi--;break;
+          case 'scales':var sr=Math.floor(wy/8),sxx=((x+(sr&1)*5)%10+10)%10-5,syy=((wy%8)+8)%8-8;pv=sxx*sxx+syy*syy;if(pv>20&&pv<30)bi++;break;
+        }
+        c=g.bg[Math.max(0,Math.min(7,bi))];
         switch(g.dk){
           case 'stars':if(hsh(x,wy)<0.008)c=((hsh(wy,x)*8+t*2)%2<1)?g.deco2:g.deco;break;
           case 'fog':if(vn2(x/14,wy/9+t*0.3,3)>0.72&&b<0.7)c=g.deco;break;
           case 'bolts':if(Math.abs(x-bolt)<1)c=g.deco2;else if(Math.abs(x-bolt)<2&&b<0.5)c=g.deco;break;
-          case 'rings':var dy=((wy%90)+90)%90-45,d=Math.sqrt((x-cxm)*(x-cxm)+dy*dy);if(d<hw&&(((d-t*6)%14)+14)%14<1)c=g.deco;break;
-          case 'drip':var sp=1+Math.floor(hsh(x,5)*2),ph=(((wy-tf*sp)%44)+44)%44;if(hsh(x,3)<0.14&&ph<7)c=ph<1?g.deco2:g.deco;break;
+          case 'rings':var dy=((wy%90)+90)%90-45,dd=Math.sqrt((x-cxm)*(x-cxm)+dy*dy);if(dd<hw&&(((dd-t*6)%14)+14)%14<1)c=g.deco;break;
+          case 'drip':var sp=1+Math.floor(hsh(x,5)*2),ph2=(((wy-tf*sp)%44)+44)%44;if(hsh(x,3)<0.14&&ph2<7)c=ph2<1?g.deco2:g.deco;break;
           case 'gems':if(hsh(Math.floor(x/3),Math.floor(wy/3))<0.014)c=((x+wy+(tf>>1))&3)?g.deco:g.deco2;break;
           case 'wind':if(((wy+(x>>3))%23+23)%23===0&&vn1((x+t*40)/20,wy)>0.55)c=g.deco;break;
           default:if(hsh(x,Math.floor(wy-tf*0.5))<0.004)c=g.deco;
         }
+        if(coreK>0){var mv=vn2(x/9,wy*0.7/9+t*0.25,3)+0.3*vn2(x/4,wy/4-t*0.5,4)+b*0.08;if(mv>1.05-coreK*0.2)c=mv>1.2-coreK*0.1?g.deco2:mv>1.14-coreK*0.14?g.deco:g.coreLo;}
+        if(pool&&x>=poolA&&x<=poolB)c=((x+tf)&3)?g.deco:g.deco2;
+        else if(pX>-99&&Math.abs(x-pX)<=pHW){
+          if(g.pr==='torch')c=pTip?(((tf+x)&1)?g.deco2:g.deco):g.wall[0][2];
+          else if(g.pr==='mushroom')c=pHW?(pTip||x===pX?g.deco:g.deco2):g.cloud;
+          else c=(x===pX||pTip)?g.deco2:g.deco;
+        }else if(g.pr==='torch'&&pX>-99&&pTip===false&&0){}
       }
       buf[row+x]=c;
     }
@@ -5110,7 +5192,7 @@ function raidFinal(r,a){
   var card=el('div','ans'),tile=el('div','tile');tile.appendChild(monImg(a,76));card.appendChild(tile);
   var info=el('div');info.appendChild(el('b','','#'+('000'+a.id).slice(-4)+' '+a.name));
   info.appendChild(el('small','',cap(a.t1)+(a.t2?' / '+cap(a.t2):'')+' type. Stage '+a.stage+', '+(a.full?'fully evolved':'not fully evolved')+'. '+cap(a.color)+'. '+a.habs.map(function(h){return HABS[h];}).join(' and ')+'. Gen '+a.gen+'.'));
-  info.appendChild(el('small','',r.won?'Added to your Pokédex as a Raid catch.':'Not added to your Pokédex.'));
+  info.appendChild(el('small','',r.won?(r.dup?'You already had '+a.name+', so it gained '+fmt(DUPXP)+' EXP. '+r.dup.note:'Added to your Pokédex as a Raid catch.'):'Not added to your Pokédex.'));
   card.appendChild(info);end.appendChild(card);
   if(r.won&&r.partner&&r.pgain){var pg=el('div','pgain'),pim=el('img','px');pim.alt='';btFront(pim,r.pgain.evo||r.partner.id,!r.pgain.evo&&r.partner.sh);pg.appendChild(pim);var pt=el('div');pt.appendChild(el('b','',btName(r.partner.id)+' '+RAIDTXT));pt.appendChild(el('span','',r.pgain.note));pg.appendChild(pt);end.appendChild(pg);}
   var cd=el('p','fine');cd.style.marginTop='12px';end.appendChild(cd);
@@ -5147,6 +5229,7 @@ function raidGuess(m){
       if(!st.last||st.last<r.date)st.last=r.date;
       if(st.streak>st.best)st.best=st.streak;
       if(r.g.length<=2)st.perfect=1;
+      if(V2&&btPlayable()[a.id])r.dup=btGain2(a.id,DUPXP);
       store.dex[a.id]=1;store.raidCaught[a.id]=1;
     }else st.streak=0;
   }
@@ -5572,7 +5655,7 @@ function btLegRoot(r,by){var e=by[r];return !!(e&&e.forms.some(btLeg));}
 function btShinyOK(id){if(V2)return !!store.bt.shl[btRoot(id)];return !!store.bt.sh[id]||store.eggCaught[id]===2;}
 /* where a form's wins go: evolving itself, evolving a later stage you can already play, the final form's shiny, or just its total */
 /* wins needed to evolve: 3 from a first stage or baby, 4 from a middle stage; shinies always take 6 */
-var KOXP=V2?500:1,SHN=V2?7000:6,RAIDXP=V2?1000:2,RAIDTXT=V2?'+1,000 EXP':'+2 wins';
+var DUPXP=1000,KOXP=V2?500:1,SHN=V2?7000:6,RAIDXP=V2?1000:2,RAIDTXT=V2?'+1,000 EXP':'+2 wins';
 function btNeed(id){return V2?2500:btDepth(id)===0?3:4;}
 function pf(have,need){return V2?fmt(Math.min(have,need))+'/'+fmt(need):Math.min(have,need)+'/'+need;}
 function btMode(F,P){
@@ -6670,7 +6753,9 @@ function checkEggs(){
   var t=today(),due=store.eggs.filter(function(e){return e.got<t;});
   if(!due.length)return;
   store.eggs=store.eggs.filter(function(e){return due.indexOf(e)<0;});
-  due.forEach(function(e){store.dex[e.id]=1;store.eggCaught[e.id]=Math.max(store.eggCaught[e.id]||0,e.shiny?2:1);});
+  due.forEach(function(e){
+    if(V2){if(btPlayable()[e.id])e.dup=btGain2(e.id,DUPXP);if(e.shiny)store.bt.shl[btRoot(e.id)]=1;}
+    store.dex[e.id]=1;store.eggCaught[e.id]=Math.max(store.eggCaught[e.id]||0,e.shiny?2:1);});
   save();
   hatchQ=hatchQ.concat(due);
   if($('hatch').hidden)hatchNext();
@@ -6695,7 +6780,7 @@ function hatchNext(){
     var h=$('hatch-h');h.textContent=DEX[e.id-1].toUpperCase()+' HATCHED!';
     if(e.shiny){h.appendChild(el('span','shy','SHINY'));
       [[12,18],[78,10],[86,62],[8,70],[48,2]].forEach(function(p,i){var s=el('span','hspark','✦');s.style.left=p[0]+'%';s.style.top=p[1]+'%';s.style.animationDelay=(i*0.22)+'s';stg.appendChild(s);});}
-    $('hatch-p').textContent='#'+('000'+e.id).slice(-4)+' '+DEX[e.id-1]+' was added to your Pokédex'+(e.shiny?' as a shiny Egg hatch.':' as an Egg hatch.');
+    $('hatch-p').textContent='#'+('000'+e.id).slice(-4)+' '+DEX[e.id-1]+' was added to your Pokédex'+(e.shiny?' as a shiny Egg hatch.':' as an Egg hatch.')+(e.dup?' You already had it, so it gained '+fmt(DUPXP)+' EXP. '+e.dup.note:'');
     var ok=$('hatch-ok');ok.hidden=false;ok.textContent=hatchQ.length?'Next egg':'Nice!';try{ok.focus();}catch(err){}
   });
 }
