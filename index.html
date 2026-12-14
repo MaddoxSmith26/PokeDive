@@ -1031,6 +1031,11 @@ body.lab #scene,body.lab #fx{display:none}
       </div>
       <button class="sq" id="btn-set" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
     </header>
+    <div class="panel" id="beta-bar" hidden style="padding:12px 14px;border:2px dashed #ffd84d">
+      <b style="font-family:var(--display);font-size:10px;color:#ffd84d;display:block;margin-bottom:6px">BETA TEST COPY</b>
+      <span class="fine">This is a copy of your save. Nothing here changes your real game.</span>
+      <button class="btn ghost" id="beta-recopy" type="button" style="margin-top:8px;padding:10px">Copy my real save again</button>
+    </div>
     <button class="panel trainer" id="btn-trainer" aria-label="Trainer level and rewards">
       <span class="tl"><b id="tr-lv">LV 1</b><i id="tr-title">Rookie Diver</i></span>
       <span class="tb"><span class="meter"><i id="tr-bar" style="width:0"></i></span><small id="tr-next"></small></span>
@@ -2339,12 +2344,15 @@ function badgeSVG(b){
 }
 
 /* ================= STORAGE ================= */
-var KEY='pokedive.v1';
+/* ?beta=1 opens a test copy: it plays on its own copy of the save, never syncs, and runs the next save format (V2) */
+var BETA=/[?&]beta=1(&|$)/.test(location.search),V2=BETA;
+var KEY=BETA?'pokedive.beta':'pokedive.v1';
+if(BETA){try{if(!localStorage.getItem(KEY)){var live0=localStorage.getItem('pokedive.v1');if(live0)localStorage.setItem(KEY,live0);}}catch(e){}}
 var store={avatar:'ocean:7',avatarBy:{},shinyOn:{},theme:'ocean',played:0,best:0,streak:0,longest:0,lastDaily:'',dailies:{},mode:'normal',regions:null,
   bestBy:{},regionsDived:{},exp:0,title:'rookie',trail:'none',badges:{},unlocked:{},dex:{},shinyCount:{},tc:{},cat:{},rarest:null,mpPlayed:0,themesUsed:{},party:null,formsOpen:{},formSel:{},
   raid:null,raidCaught:{},raidStats:{played:0,wins:0,streak:0,best:0,last:'',perfect:0,dist:[0,0,0,0,0,0,0]},
   items:{lucky:0,candy:0,scope:0,potion:0,revive:0},eggs:[],stamps:{},eggCaught:{},gift1:'',bt:{},raidPart:0,
-  groups:null,groupsStats:{played:0,wins:0,streak:0,best:0,last:'',perfect:0,masterFirst:0},updatedAt:0,ver:0};
+  groups:null,groupsStats:{played:0,wins:0,streak:0,best:0,last:'',perfect:0,masterFirst:0},updatedAt:0,ver:0,boxXp:{}};
 /* the save exactly as it was on disk when the game opened, before anything changes it (used for backups) */
 var RAW_SAVE=null;try{RAW_SAVE=localStorage.getItem(KEY);}catch(e){}
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object'){for(var k0 in saved){if(saved[k0]!==undefined&&saved[k0]!==null)store[k0]=saved[k0];}}}catch(e){}
@@ -2393,7 +2401,7 @@ if(store.longest<store.streak)store.longest=store.streak;
 function save(){store.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}acctTouched();}
 function count(o){var n=0;for(var k in o){if(o[k])n++;}return n;}
 function isOpen(id){return FREE.indexOf(id)>=0||!!store.unlocked[id]||(!!DLV[id]&&trainerLv()>=DLV[id]);}
-function shinyReady(id){return (store.shinyCount[id]||0)>=3;}
+function shinyReady(id){if(V2&&store.bt.shl&&store.bt.shl[btRoot(EVO[id][0])])return true;return (store.shinyCount[id]||0)>=3;}
 
 function dstr(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function today(){return dstr(new Date());}
@@ -2450,7 +2458,37 @@ function buildGrid(host,selected,onPick,shinyFor,formFor){
 }
 function mineShiny(id){return !!store.shinyOn[id]&&shinyReady(id);}
 /* evolved forms: unlocked only by evolving that diver during a solo dive */
-function formOpen(k){return Math.min(store.formsOpen[k]||0,EVO[k].length-1);}
+function formOpen(k){
+  if(V2&&store.bt&&store.bt.own){var P=btPlayable(),line=EVO[k],o=0;for(var i=0;i<line.length;i++)if(P[line[i]])o=i;return o;}
+  return Math.min(store.formsOpen[k]||0,EVO[k].length-1);
+}
+/* V2: every diver you can use is in the PC with the forms it reached, and a diver's shiny is its whole line's shiny */
+function btSyncDivers(){
+  if(!V2)return;
+  var b=store.bt,ch=false;
+  AVATARS.forEach(function(av){
+    var k=av[0],line=EVO[k];
+    if(isOpen(k)){var fo=Math.min(store.formsOpen[k]||0,line.length-1);for(var i=0;i<=fo;i++)if(!b.own[line[i]]){b.own[line[i]]=1;ch=true;}}
+    if((store.shinyCount[k]||0)>=3){var r=btRoot(line[0]);if(!b.shl[r]){b.shl[r]=1;ch=true;}}
+  });
+  return ch;
+}
+function runLv(r,depth){
+  if(V2&&r.mode==='daily')return Math.min(2,Math.floor(((r.xp0||0)+depth)/2500));
+  return levelFor(depth);
+}
+function evoAt(r){return V2&&r.mode==='daily'?Math.max(0,r.level*2500-(r.xp0||0)):(r.level===1?2500:5000);}
+/* V2: a finished daily dive gives the diver 1 EXP per meter */
+function diveExp(r,depth){
+  if(!V2||r.mode!=='daily'||!depth)return;
+  var b=store.bt,line=EVO[r.av],last=line.length-1,st=Math.min(r.start,last),n=Math.min(r.level,last-st),cur=st+n,rem=(r.xp0||0)+depth-2500*n,note='';
+  b.tot[line[st]]=(b.tot[line[st]]||0)+depth;
+  var bth=avatar(r.av)[3];store.boxXp[bth]=(store.boxXp[bth]||0)+depth;
+  if(n>0){for(var i=st;i<cur;i++)b.ev[line[i]]=0;for(var j=0;j<=cur;j++)b.own[line[j]]=1;}
+  if(cur<last){b.ev[line[cur]]=n>0?(b.ev[line[cur]]||0)+rem:rem;note='Evolve '+fmt(Math.min(b.ev[line[cur]],2500))+'/2,500';}
+  else{var m=btMode(line[cur]);if(m.k==='sh'){var g=btGain2(line[cur],Math.max(0,st===last?depth:rem),true);note=g.note;}else note='Fully evolved, shiny unlocked';}
+  toast('DIVER EXP','+'+fmt(depth)+' EXP',DEX[line[cur]-1]+': '+note);
+}
 function myForm(k){return Math.min(store.formSel[k]||0,formOpen(k));}
 /* '2026-12-07' -> '12/7/2026' */
 function mdy(t){var a=t.split('-');return (+a[1])+'/'+(+a[2])+'/'+a[0];}
@@ -3003,13 +3041,14 @@ function react(t){
 }
 function evolveCheck(mine){
   if(run!==mine)return;
-  var want=levelFor(total(run.res)*10);
+  var want=runLv(run,total(run.res)*10);
   if(want<=run.level)return;
   var line=EVO[run.av],oldSt=Math.min(run.start+run.level,line.length-1);
   run.level++;
   var newSt=Math.min(run.start+run.level,line.length-1),base=avatar(run.av)[1];
-  if(newSt>oldSt&&run.mode!=='mp'&&newSt>formOpen(run.av)){
-    store.formsOpen[run.av]=newSt;save();
+  if(newSt>oldSt&&(V2?run.mode==='daily':run.mode!=='mp')&&newSt>formOpen(run.av)){
+    if(V2){store.bt.own[line[newSt]]=1;if(!store.dex[line[newSt]])store.dex[line[newSt]]=1;}
+    store.formsOpen[run.av]=Math.max(store.formsOpen[run.av]||0,newSt);save();
     var nm=DEX[line[newSt]-1];
     setTimeout(function(){toast('NEW DIVER FORM',nm.toUpperCase(),'Pick '+nm+' in the diver picker to start dives as it');},calm?0:400);
   }
@@ -3019,10 +3058,10 @@ function evolveCheck(mine){
     setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);},950);
     setTimeout(function(){if(run===mine)refreshDiver();},calm?0:640);
     setTimeout(function(){evo.className='evo';},1200);
-    toast('EVOLUTION',DEX[line[newSt]-1].toUpperCase(),DEX[line[oldSt]-1]+' evolved at '+fmt(run.level===1?2500:5000)+' m');
+    toast('EVOLUTION',DEX[line[newSt]-1].toUpperCase(),DEX[line[oldSt]-1]+' evolved at '+fmt(evoAt(run))+' m');
   }else{
     refreshDiver();
-    toast('POWER SURGE',DEX[line[newSt]-1].toUpperCase(),'Aura '+(run.start+run.level-newSt)+' at '+fmt(run.level===1?2500:5000)+' m');
+    toast('POWER SURGE',DEX[line[newSt]-1].toUpperCase(),'Aura '+(run.start+run.level-newSt)+' at '+fmt(evoAt(run))+' m');
   }
 }
 
@@ -3049,6 +3088,7 @@ function dailyOf(diff,date){
   return store.dailies[diff]={date:t,res:[],cur:-1,done:false};
 }
 function renderStart(){
+  btSyncDivers();
   run=null;mp=null;state='idle';clearTimeout(nextT);
   renderPickers();renderDiff();renderRegions();renderThemes();
   var diff=store.mode,d=store.dailies[diff],t=today(),btn=$('btn-daily'),label=DIFFS[diff]+' Daily Dive',sub=mdy(t);
@@ -3137,7 +3177,8 @@ function beginRun(r){
     if(dd0){if(r.candy)dd0.candy=1;if(r.lucky)dd0.lucky=1;if(dd0.candy)r.candy=1;if(dd0.lucky)r.lucky=1;}
     r.start=startStage(r);
   }
-  r.level=levelFor(disp);
+  if(V2&&r.mode==='daily'){var ln0=EVO[r.av],s0=Math.min(r.start,ln0.length-1);r.xp0=s0<ln0.length-1?(store.bt.ev[ln0[s0]]||0):0;}
+  r.level=runLv(r,disp);
   store.themesUsed[store.theme]=1;
   var dl=r.diff==='legend'?'LEGENDARY':'NORMAL';
   $('hud-mode').textContent=r.mode==='daily'?dl+' DAILY':r.mode==='mp'?r.name.toUpperCase():dl;
@@ -3283,6 +3324,8 @@ function endRun(){
     var before=store.shinyCount[r.av]||0;store.shinyCount[r.av]=before+shinies;
     if(before<3&&before+shinies>=3)toast('SHINY UNLOCKED','SHINY '+avatar(r.av)[1].toUpperCase(),'Toggle it in the diver picker');
   }
+  if(r.mode==='daily'&&!(dailyOf(r.diff,r.date)||{}).done)diveExp(r,depth);
+  btSyncDivers();
   if(r.mode==='daily'){
     var t=r.date;
     if(!store.lastDaily||store.lastDaily<t){store.streak=(store.lastDaily===dayBefore(t))?store.streak+1:1;store.lastDaily=t;}
@@ -4728,9 +4771,9 @@ function raidPartner(){
   var img=$('raid-partner-img'),r=raidState(raidDate||today()),p=r.partner||raidPartnerPick();
   img.alt=btName(p.id);btBack(img,p.id,p.sh);
   var n=$('raid-pnote');if(n){
-    if(r.done&&r.won&&r.pgain)n.textContent=btName(p.id)+' +2 wins. '+r.pgain.note;
+    if(r.done&&r.won&&r.pgain)n.textContent=btName(p.id)+' '+RAIDTXT+'. '+r.pgain.note;
     else if(r.done)n.textContent=r.partner?btName(p.id)+' gets no wins when the Pokémon flees.':'';
-    else n.textContent='Raid partner: '+btName(p.id)+' ('+btModeText(btMode(p.id),p.id)+'). A win gives it +2 wins.';
+    else n.textContent='Raid partner: '+btName(p.id)+' ('+btModeText(btMode(p.id),p.id)+'). A win gives it '+RAIDTXT+'.';
   }
 }
 function raidPips(left,breaking){
@@ -4843,7 +4886,7 @@ function raidFinal(r,a){
   info.appendChild(el('small','',cap(a.t1)+(a.t2?' / '+cap(a.t2):'')+' type. Stage '+a.stage+', '+(a.full?'fully evolved':'not fully evolved')+'. '+cap(a.color)+'. '+a.habs.map(function(h){return HABS[h];}).join(' and ')+'. Gen '+a.gen+'.'));
   info.appendChild(el('small','',r.won?'Added to your Pokédex as a Raid catch.':'Not added to your Pokédex.'));
   card.appendChild(info);end.appendChild(card);
-  if(r.won&&r.partner&&r.pgain){var pg=el('div','pgain'),pim=el('img','px');pim.alt='';btFront(pim,r.pgain.evo||r.partner.id,!r.pgain.evo&&r.partner.sh);pg.appendChild(pim);var pt=el('div');pt.appendChild(el('b','',btName(r.partner.id)+' +2 wins'));pt.appendChild(el('span','',r.pgain.note));pg.appendChild(pt);end.appendChild(pg);}
+  if(r.won&&r.partner&&r.pgain){var pg=el('div','pgain'),pim=el('img','px');pim.alt='';btFront(pim,r.pgain.evo||r.partner.id,!r.pgain.evo&&r.partner.sh);pg.appendChild(pim);var pt=el('div');pt.appendChild(el('b','',btName(r.partner.id)+' '+RAIDTXT));pt.appendChild(el('span','',r.pgain.note));pg.appendChild(pt);end.appendChild(pg);}
   var cd=el('p','fine');cd.style.marginTop='12px';end.appendChild(cd);
   function tick(){
     if($('s-raid').hidden){clearInterval(raidTimer);return;}
@@ -4872,7 +4915,7 @@ function raidGuess(m){
   if(over){
     r.done=true;r.won=won;st.played++;
     if(won){
-      if(r.partner&&!r.pgain){r.pgain=btGain(r.partner.id,2);}
+      if(r.partner&&!r.pgain){r.pgain=btGain(r.partner.id,RAIDXP);}
       st.wins++;st.dist[r.g.length-1]++;
       st.streak=(st.last===dayBefore(r.date)||st.last===r.date)?st.streak+1:1;
       if(!st.last||st.last<r.date)st.last=r.date;
@@ -5280,7 +5323,7 @@ var RIVALS=[['blue','Blue'],['silver','Silver'],['brendan','Brendan'],['may','Ma
   ['nemona','Nemona'],['arven','Arven'],['penny','Penny'],['kieran','Kieran'],['carmine','Carmine']];
 var RIVAL_SIL='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><g fill="#1a0610"><ellipse cx="40" cy="22" rx="12" ry="13"/><path d="M24 18q16-16 32 0l4 3q-20-7-40 0z"/><path d="M20 80l5-38q3-7 15-8 12 1 15 8l5 38z"/></g></svg>');
 if(!store.bt||typeof store.bt!=='object')store.bt={};
-['own','ev','sp','sh','tot','sel','use'].forEach(function(k){if(!store.bt[k]||typeof store.bt[k]!=='object'||Array.isArray(store.bt[k]))store.bt[k]={};});
+['own','ev','sp','sh','tot','sel','use','sx','shl'].forEach(function(k){if(!store.bt[k]||typeof store.bt[k]!=='object'||Array.isArray(store.bt[k]))store.bt[k]={};});
 if(!Array.isArray(store.bt.team))store.bt.team=[];
 (function(){var s=store.bt.stats,d={played:0,wins:0,streak:0,best:0,last:''};if(!s||typeof s!=='object')s=store.bt.stats={};for(var k in d){if(typeof s[k]!==typeof d[k])s[k]=d[k];}})();
 
@@ -5300,10 +5343,12 @@ function btPlayable(){var own=btOwned(),p={};for(var k in own){var id=+k;while(i
 /* only one Legendary or Mythical Pokemon per team */
 function btLeg(id){return (parseInt(SPD.flag.charAt(id-1),32)&6)!==0;}
 function btLegRoot(r,by){var e=by[r];return !!(e&&e.forms.some(btLeg));}
-function btShinyOK(id){return !!store.bt.sh[id]||store.eggCaught[id]===2;}
+function btShinyOK(id){if(V2)return !!store.bt.shl[btRoot(id)];return !!store.bt.sh[id]||store.eggCaught[id]===2;}
 /* where a form's wins go: evolving itself, evolving a later stage you can already play, the final form's shiny, or just its total */
 /* wins needed to evolve: 3 from a first stage or baby, 4 from a middle stage; shinies always take 6 */
-function btNeed(id){return btDepth(id)===0?3:4;}
+var KOXP=V2?500:1,SHN=V2?7000:6,RAIDXP=V2?1000:2,RAIDTXT=V2?'+1,000 EXP':'+2 wins';
+function btNeed(id){return V2?2500:btDepth(id)===0?3:4;}
+function pf(have,need){return V2?fmt(Math.min(have,need))+'/'+fmt(need):Math.min(have,need)+'/'+need;}
 function btMode(F,P){
   P=P||btPlayable();
   var lk=(KIDS[F]||[]).filter(function(k){return !P[k];});
@@ -5317,13 +5362,14 @@ function btMode(F,P){
     ks.slice().sort(function(a,b){return a-b;}).forEach(function(k){q.push(k);});
   }
   fin.sort(function(a,b){return a-b;});
-  for(var i=0;i<fin.length;i++)if(!btShinyOK(fin[i]))return {k:'sh',key:fin[i],have:store.bt.sp[fin[i]]||0};
+  if(V2){var rt=btRoot(F);if(!store.bt.shl[rt])return {k:'sh',key:rt,line:true,have:store.bt.sx[rt]||0,need:SHN};return {k:'tot',key:F,have:store.bt.tot[F]||0};}
+  for(var i=0;i<fin.length;i++)if(!btShinyOK(fin[i]))return {k:'sh',key:fin[i],have:store.bt.sp[fin[i]]||0,need:6};
   return {k:'tot',key:F,have:store.bt.tot[F]||0};
 }
 function btModeText(m,id){
-  if(m.k==='evo')return m.self?'Evolve '+Math.min(m.have,m.need)+'/'+m.need:btName(m.key)+' '+Math.min(m.have,m.need)+'/'+m.need;
-  if(m.k==='sh')return (m.key===id?'Shiny ':btName(m.key)+' shiny ')+m.have+'/6';
-  return m.have+(m.have===1?' win':' wins');
+  if(m.k==='evo')return (m.self?'Evolve ':btName(m.key)+' ')+pf(m.have,m.need);
+  if(m.k==='sh')return (m.line||m.key===id?'Shiny ':btName(m.key)+' shiny ')+pf(m.have,m.need||6);
+  return V2?fmt(m.have)+' EXP':m.have+(m.have===1?' win':' wins');
 }
 /* PC: one entry per evolution family, in Pokedex order */
 function btPC(){
@@ -5449,7 +5495,7 @@ function renderPC(){
   var pc=btPC(),P=btPlayable(),by={};pc.forEach(function(e){by[e.root]=e;});
   $('bt-slots').hidden=btBrowse;$('bt-go').hidden=btBrowse;
   $('bt-pchint').classList.remove('warn');
-  $('bt-pchint').textContent=btRaidPick?'Pick your Max Raid partner. Winning today\'s raid gives it +2 wins toward evolving or its shiny.':btBrowse?'Every Pokémon you own, in Pokédex order. Tap the dots to switch forms and the star to use a shiny. Wins come from daily Rival Battles.':BT_PICKHINT;
+  $('bt-pchint').textContent=btRaidPick?'Pick your Max Raid partner. Winning today\'s raid gives it '+RAIDTXT+' toward evolving or its shiny.':btBrowse?'Every Pokémon you own, in Pokédex order. Tap the dots to switch forms and the star to use a shiny. Wins come from daily Rival Battles.':BT_PICKHINT;
   var sl=$('bt-slots');sl.textContent='';
   for(var s=0;s<3;s++){
     var r=btPick[s],box=el('div','slot'+(r?'':' empty'));box.appendChild(el('span','n',String(s+1)));
@@ -5541,8 +5587,8 @@ function btBoxes(){
     $('bt-opeff').className=e>1?'se':e===1?'':'nve';}
   var me=btMe(),P=btPlayable(),m=btMode(me.id,P);
   $('bt-men').textContent=btName(me.id).toUpperCase();
-  var seg=me.segs[me.segs.length-1],have=m.have+seg.w;
-  $('bt-mep').textContent=B.kind==='daily'?(m.k==='evo'?(m.self?'Evolve ':btName(m.key)+' ')+Math.min(have,m.need)+'/'+m.need:m.k==='sh'?'Shiny '+Math.min(have,6)+'/6':have+(have===1?' win':' wins')):'Practice battle';
+  var seg=me.segs[me.segs.length-1],have=m.have+seg.w*KOXP;
+  $('bt-mep').textContent=B.kind==='daily'?(m.k==='evo'?(m.self?'Evolve ':btName(m.key)+' ')+pf(have,m.need):m.k==='sh'?'Shiny '+pf(have,m.need||6):V2?fmt(have)+' EXP':have+(have===1?' win':' wins')):'Practice battle';
   var f=$('bt-mebar');f.className=m.k==='sh'?'sh':'';f.style.width=(B.kind==='daily'&&m.k!=='tot'?Math.min(100,have/(m.need||6)*100):0)+'%';
   var mb=$('bt-meballs');mb.textContent='';for(var j=0;j<3;j++)mb.appendChild(el('i','pball'+(B.team[j].faint?' f':'')));
   var ch=$('bt-chips');ch.textContent='';
@@ -5831,7 +5877,7 @@ function btMaybeEvolve(){
   if(B.kind!=='daily')return null;
   var me=btMe();if(me.evo||me.faint)return null;
   var seg=me.segs[me.segs.length-1],m=btMode(me.id);
-  if(m.k!=='evo'||!m.self||m.have+seg.w<m.need)return null;
+  if(m.k!=='evo'||!m.self||m.have+seg.w*KOXP<m.need)return null;
   var to=m.locked[Math.floor(Math.random()*m.locked.length)],from=me.id;
   store.bt.own[to]=1;store.bt.ev[from]=0;seg.used=true;
   if(!store.dex[to])store.dex[to]=1;
@@ -5860,7 +5906,27 @@ function btEnd(won){
 }
 /* a won daily: each Pokemon keeps the wins it earned (even if it fainted later); a loss keeps nothing but in-battle evolutions */
 /* adds wins to a form and returns what happened: evolving, a shiny unlock, or the new progress */
+/* V2: EXP for a form. Extra EXP after an evolution carries into the next stage; a fully evolved line earns its shiny. */
+function btGain2(id,amt,quiet){
+  var b=store.bt,notes=[],res={},cur=id,left=amt,guard=0;
+  if(!quiet)b.tot[id]=(b.tot[id]||0)+amt;
+  while(left>0&&guard++<4){
+    var m=btMode(cur);
+    if(m.k==='evo'){
+      var n=(b.ev[m.key]||0)+left;
+      if(n>=m.need){var to=m.locked[Math.floor(Math.random()*m.locked.length)];b.own[to]=1;if(!store.dex[to])store.dex[to]=1;b.ev[m.key]=0;left=n-m.need;
+        notes.push(btName(m.key)+' evolved into '+btName(to)+'!');res.evo=to;if(m.self)cur=to;continue;}
+      b.ev[m.key]=n;notes.push((m.self?'Evolve ':btName(m.key)+' ')+pf(n,m.need));left=0;
+    }else if(m.k==='sh'){
+      var x=(b.sx[m.key]||0)+left;left=0;
+      if(x>=SHN){b.shl[m.key]=1;b.sx[m.key]=0;notes.push('Shiny '+btName(cur)+' line unlocked!');res.shiny=cur;}
+      else{b.sx[m.key]=x;notes.push('Shiny '+pf(x,SHN));}
+    }else{left=0;notes.push(fmt(b.tot[cur]||0)+' total EXP');}
+  }
+  res.note=notes.join(' ');return res;
+}
 function btGain(id,w){
+  if(V2)return btGain2(id,w);
   var P=btPlayable(),m=btMode(id,P);
   store.bt.tot[id]=(store.bt.tot[id]||0)+w;
   if(m.k==='evo'){
@@ -5880,8 +5946,8 @@ function btApply(){
   B.team.forEach(function(t){
     t.segs.forEach(function(sg){
       if(!sg.w)return;
-      if(sg.used){store.bt.tot[sg.id]=(store.bt.tot[sg.id]||0)+sg.w;return;}
-      var g=btGain(sg.id,sg.w);g.id=sg.id;g.w=sg.w;out.push(g);
+      if(sg.used){store.bt.tot[sg.id]=(store.bt.tot[sg.id]||0)+sg.w*KOXP;return;}
+      var g=btGain(sg.id,sg.w*KOXP);g.id=sg.id;g.w=sg.w;out.push(g);
     });
   });
   return out;
@@ -5916,7 +5982,7 @@ function btResults(fresh){
     var row=el('div','xr'),im=el('img','px');im.alt='';btFront(im,t.id,t.sh);row.appendChild(im);
     var w=t.segs.reduce(function(s,g){return s+g.w;},0),g=(B.gained||[]).filter(function(z){return z.id===t.id||t.segs.some(function(sg){return sg.id===z.id;});});
     var tx=el('div','bar2');
-    tx.appendChild(el('b','',btName(t.id)+(B.won?' +'+w:'')));
+    tx.appendChild(el('b','',btName(t.id)+(B.won?' +'+(V2?fmt(w*KOXP)+' EXP':w):'')));
     var parts=[];
     if(t.evo)parts.push('Evolved mid-battle!');
     if(t.revived)parts.push('Revived once.');
@@ -6269,9 +6335,19 @@ var confirmNoCb=null;
 /* ---------- save safety: save versions, automatic backups, download and restore ----------
    Every day the save is copied as it was when the game first opened (the last 3 days are kept on this device,
    and one per day goes to the account when signed in). Before any save upgrade runs, another copy is taken. */
-var SAVE_VER=1,BAKKEY='pokedive.bak';
+var SAVE_VER=V2?2:1,BAKKEY=BETA?'pokedive.betabak':'pokedive.bak';
 /* upgrades to the save, oldest first: {v:2,label:'...',run:function(s){...}}. They only ever add data. */
 var MIGRATIONS=[];
+/* v2: one collection. Wins become EXP (2,500 per evolution, 7,000 for a shiny), shinies cover a whole line,
+   and every unlocked diver joins the PC (btSyncDivers keeps that true from then on). Old fields are left in place. */
+if(V2)MIGRATIONS.push({v:2,label:'One collection',run:function(s){
+  var b=s.bt=s.bt||{};['own','ev','sp','sh','tot','sx','shl'].forEach(function(k){if(!b[k]||typeof b[k]!=='object')b[k]={};});
+  for(var k in b.ev){var id=+k,old=btDepth(id)===0?3:4;b.ev[k]=Math.min(2499,Math.round((b.ev[k]||0)*2500/old));}
+  for(var f in b.sp){var r=btRoot(+f);b.sx[r]=Math.max(b.sx[r]||0,Math.min(6999,Math.round((b.sp[f]||0)*7000/6)));}
+  for(var h in b.sh)if(b.sh[h])b.shl[btRoot(+h)]=1;
+  for(var e in (s.eggCaught||{}))if(s.eggCaught[e]===2)b.shl[btRoot(+e)]=1;
+  for(var t in b.tot)b.tot[t]=(b.tot[t]||0)*500;
+}});
 function bakList(){try{var b=JSON.parse(localStorage.getItem(BAKKEY)||'[]');return Array.isArray(b)?b:[];}catch(e){return [];}}
 function bakPut(label,data,kind){
   if(!data)return;
@@ -6406,7 +6482,8 @@ function hatchNext(){
    exactly as before. FBCONFIG stays null until the Firebase project exists. */
 var FBCONFIG={apiKey:'AIzaSyAxFA8CJ44Sd0ePkEVtoN-BhQ18iSXyT4c',authDomain:'pokedive-22e95.firebaseapp.com',projectId:'pokedive-22e95',
   storageBucket:'pokedive-22e95.firebasestorage.app',messagingSenderId:'760904670019',appId:'1:760904670019:web:d77a59e04bb5402ef82df6'};
-var ACCTKEY='pokedive.acct',FB=null,fbUser=null,cloudT=0,cloudBusy=false,cloudTok='',localRev=0,acctStatus='',acctMode='in',lastSync=0;
+if(BETA)FBCONFIG=null;
+var ACCTKEY=BETA?'pokedive.betaacct':'pokedive.acct',FB=null,fbUser=null,cloudT=0,cloudBusy=false,cloudTok='',localRev=0,acctStatus='',acctMode='in',lastSync=0;
 var ACCT=(function(){try{var a=JSON.parse(localStorage.getItem(ACCTKEY)||'null');if(a&&typeof a==='object'&&typeof a.uid==='string')return a;}catch(e){}return {uid:'',syncedAt:0,dirty:false};})();
 function acctSave(){try{localStorage.setItem(ACCTKEY,JSON.stringify(ACCT));}catch(e){}}
 function signedIn(){return !!(fbUser&&ACCT.uid===fbUser.uid);}
@@ -6649,6 +6726,8 @@ $('btn-stats').addEventListener('click',function(){fromProf=true;renderStats();$
 $('btn-badges').addEventListener('click',function(){fromProf=true;renderStats();var h=$('st-bh');if(h)h.parentNode.scrollIntoView({block:'start'});});
 $('prof-back').addEventListener('click',renderStart);
 $('btn-acct2').addEventListener('click',openAcct);
+$('beta-bar').hidden=!BETA;
+$('beta-recopy').addEventListener('click',function(){confirmBox('COPY YOUR REAL SAVE AGAIN?','The test copy is replaced with your real save as it is right now, and the update runs on it again.','Cancel','Copy',function(){try{var l=localStorage.getItem('pokedive.v1');if(l)localStorage.setItem(KEY,l);else localStorage.removeItem(KEY);}catch(e){}location.reload();});});
 $('bak-dl').addEventListener('click',bakDownload);
 $('bak-up').addEventListener('click',function(){$('bak-file').value='';$('bak-file').click();});
 $('bak-file').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){bakRestore(String(rd.result),'the file '+f.name);};rd.readAsText(f);});
@@ -6710,7 +6789,7 @@ $('btn-install').addEventListener('click',function(){
 $('install-hide').addEventListener('click',function(){try{localStorage.setItem('pokedive.noinstall','1');}catch(e){}renderInstall();});
 $('acct-addpw').addEventListener('click',acctAddPw);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
-bakDaily();runMigrations();
+bakDaily();runMigrations();if(btSyncDivers())save();
 /* one-time thank-you: one of every item so everyone can try them all */
 if(!store.gift1){
   store.gift1=today();['lucky','candy','scope','potion','revive'].forEach(function(k){store.items[k]=(store.items[k]||0)+1;});
