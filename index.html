@@ -685,6 +685,15 @@ form{display:flex;gap:8px;margin-top:14px}
 .bdg span{display:block;margin-top:3px;font-size:10.5px;color:var(--ink-dim);line-height:1.3}
 .bdg.off svg{filter:grayscale(1) brightness(.55)}
 .bdg.off b{color:var(--ink-dim)}
+.bdg{position:relative;border:0;color:inherit;font:inherit;width:100%}
+button.bdg{cursor:pointer}
+.bdg.pfp{outline:2px solid #ffd84d;background:rgba(255,216,77,.12)}
+.bdg.pfp::after{content:'PROFILE PICTURE';position:absolute;top:-7px;left:50%;transform:translateX(-50%);background:#ffd84d;color:#1a1400;font:700 8px/1 system-ui,sans-serif;padding:3px 6px;border-radius:6px;white-space:nowrap}
+.trainer .tpf{flex:none;width:40px;height:40px;margin-right:-4px}
+.trainer .tpf[hidden]{display:none}
+.trainer .tpf svg{width:40px;height:40px;display:block}
+.acctchip .av.pf{background:none}
+.acctchip .av.pf svg{width:100%!important;height:100%!important}
 
 /* ---------- max raid ---------- */
 .raidbtn{background:linear-gradient(180deg,#3a0f2a,#1c0714);border:2px solid #ff4f8b;color:#fff;box-shadow:0 5px 0 #7a1238}
@@ -1055,7 +1064,7 @@ body.lab #scene,body.lab #fx{display:none}
       <button class="btn ghost" id="beta-recopy" type="button" style="margin-top:8px;padding:10px">Copy my real save again</button>
     </div>
     <button class="panel trainer" id="btn-trainer" aria-label="Trainer level and rewards">
-      <span class="tl"><b id="tr-lv">LV 1</b><i id="tr-title">Rookie Diver</i></span>
+      <span class="tpf" id="tr-pf" hidden></span><span class="tl"><b id="tr-lv">LV 1</b><i id="tr-title">Rookie Diver</i></span>
       <span class="tb"><span class="meter"><i id="tr-bar" style="width:0"></i></span><small id="tr-next"></small></span>
     </button>
     <div class="panel sect">
@@ -1395,7 +1404,7 @@ body.lab #scene,body.lab #fx{display:none}
     <div class="panel sect"><h2>Average points by category</h2><div class="bars" id="st-cats"></div></div>
     <div class="panel sect"><h2>Rarest answer ever</h2><div class="rare" id="st-rare"></div></div>
     <div class="panel sect"><h2>Best depth by difficulty</h2><div class="bars" id="st-packs"></div></div>
-    <div class="panel sect"><h2 id="st-bh">Badges</h2><div class="badges" id="st-badges"></div></div>
+    <div class="panel sect"><h2 id="st-bh">Badges</h2><p class="fine" style="margin:-4px 0 12px">Tap a badge you have earned to use it as your profile picture. Tap it again to remove it.</p><div class="badges" id="st-badges"></div></div>
   </section>
 </div>
 
@@ -2400,7 +2409,7 @@ if(V2){
 }
 if(BETA){try{if(!localStorage.getItem(KEY)){var live0=localStorage.getItem('pokedive.v1');if(live0)localStorage.setItem(KEY,live0);}}catch(e){}}
 var store={avatar:'ocean:7',avatarBy:{},shinyOn:{},theme:'ocean',played:0,best:0,streak:0,longest:0,lastDaily:'',dailies:{},mode:'normal',regions:null,
-  bestBy:{},regionsDived:{},exp:0,title:'rookie',trail:'none',badges:{},unlocked:{},dex:{},shinyCount:{},tc:{},cat:{},rarest:null,mpPlayed:0,themesUsed:{},party:null,formsOpen:{},formSel:{},
+  bestBy:{},regionsDived:{},exp:0,title:'rookie',trail:'none',pfp:'',badges:{},unlocked:{},dex:{},shinyCount:{},tc:{},cat:{},rarest:null,mpPlayed:0,themesUsed:{},party:null,formsOpen:{},formSel:{},
   raid:null,raidCaught:{},raidStats:{played:0,wins:0,streak:0,best:0,last:'',perfect:0,dist:[0,0,0,0,0,0,0]},
   items:{lucky:0,candy:0,scope:0,potion:0,revive:0},eggs:[],stamps:{},eggCaught:{},gift1:'',bt:{},raidPart:0,
   groups:null,groupsStats:{played:0,wins:0,streak:0,best:0,last:'',perfect:0,masterFirst:0},updatedAt:0,ver:0,boxXp:{}};
@@ -4693,8 +4702,11 @@ function addExp(gain){
   }
 }
 function nextReward(lv){for(var i=0;i<REWARDS.length;i++){if(REWARDS[i].lv>lv)return REWARDS[i];}return null;}
+/* a badge you have earned can be worn as your profile picture */
+function pfpBadge(){if(!store.pfp||!store.badges[store.pfp])return null;for(var i=0;i<BADGES.length;i++)if(BADGES[i].id===store.pfp)return BADGES[i];return null;}
 function renderTrainer(){
   var L=levelInfo(store.exp),nx=nextReward(L.lv);
+  var pb=pfpBadge(),pf=$('tr-pf');if(pf){pf.hidden=!pb;pf.innerHTML=pb?badgeSVG(pb):'';}
   $('tr-lv').textContent='LV '+L.lv;$('tr-title').textContent=titleName();
   $('tr-bar').style.width=(L.need?L.into/L.need*100:100)+'%';
   $('tr-next').textContent=L.need?fmt(L.into)+' / '+fmt(L.need)+' EXP'+(nx?'. Next: '+nx.n+' at Lv '+nx.lv:''):'Max level';
@@ -5176,8 +5188,11 @@ function renderStats(){
   $('st-bh').textContent='Badges  '+count(store.badges)+'/'+BADGES.length;
   var bh=$('st-badges');bh.textContent='';
   BADGES.forEach(function(b){
-    var d=el('div','bdg'+(store.badges[b.id]?'':' off'));d.innerHTML=badgeSVG(b);
-    d.appendChild(el('b','',b.n));d.appendChild(el('span','',b.d));bh.appendChild(d);
+    var got=!!store.badges[b.id],on=got&&store.pfp===b.id,d=el(got?'button':'div','bdg'+(got?'':' off')+(on?' pfp':''));d.innerHTML=badgeSVG(b);
+    d.appendChild(el('b','',b.n));d.appendChild(el('span','',b.d));
+    if(got){d.type='button';d.setAttribute('aria-pressed',String(on));d.setAttribute('aria-label',b.n+(on?', your profile picture. Tap to remove':'. Tap to use as your profile picture'));
+      d.addEventListener('click',function(){var y=$('s-stats').scrollTop;store.pfp=on?'':b.id;save();renderTrainer();renderAcctChip();renderStats();$('s-stats').scrollTop=y;});}
+    bh.appendChild(d);
   });
   show('stats');$('s-stats').scrollTop=0;
 }
@@ -8177,13 +8192,13 @@ function renderAcctChip(){
   var dot=$('acct-dot'),av=$('acct-av');
   if(fbUser){
     b.className='panel acctchip';
-    av.textContent=(acctName().charAt(0)||'?').toUpperCase();
+    var pb=pfpBadge();av.classList.toggle('pf',!!pb);if(pb)av.innerHTML=badgeSVG(pb);else av.textContent=(acctName().charAt(0)||'?').toUpperCase();
     $('acct-t').textContent=acctName().toUpperCase();
     $('acct-s').textContent=acctStatus==='err'?'Offline. Saving on this device for now.':acctStatus==='busy'?'Saving...':'Progress saved to your account';
     dot.hidden=false;dot.className='dot'+(acctStatus==='busy'?' busy':acctStatus==='err'?' err':'');
   }else{
-    b.className='panel acctchip guest';
-    av.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+    b.className='panel acctchip guest';var pg=pfpBadge();av.classList.toggle('pf',!!pg);
+    av.innerHTML=pg?badgeSVG(pg):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
     $('acct-t').textContent='SAVE YOUR PROGRESS';
     $('acct-s').textContent=FB?'Sign in so it\'s never lost':'Loading sign-in...';
     dot.hidden=true;
