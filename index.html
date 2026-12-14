@@ -3739,7 +3739,7 @@ var DG=null;
 function dgInit(){
   var P={p:'#c8c0a8',a:'#a8a08c',g:'#6ac85a',G:'#4aa848',e:'#6a5a6a',E:'#4e4252',b:'#7ad8f8',k:'#1a2a3a',y:'#e8c050',t:'#2a6a7a',T:'#1e4e5e',r:'#c8382a',w:'#f0e8d8'};
   DG={sky:pal('#f4b070','#e08868','#b06080','#6a4a7a','#3a3458','#2a2a44','#30385c','#3a6a9a','#58a0c8','#4a78b8','#3a4a98','#2a2a70','#160c40','#0a0424'),
-    rock:pal('#6a5a6a','#56485a','#423648','#30283a'),snow:rgb0('#f4f0f8'),st:pal('#5a5670','#44405a','#302c44','#221e34'),stLit:rgb0('#c8c4f0'),bolt:rgb0('#fff8d0'),rain:rgb0('#8a90b8'),
+    rock:pal('#6a5a6a','#56485a','#423648','#30283a'),snow:rgb0('#f4f0f8'),st:pal('#5a5670','#44405a','#302c44','#221e34'),rim:pal('#a8a4c8','#7c789c'),stLit:rgb0('#c8c4f0'),bolt:rgb0('#fff8d0'),rain:rgb0('#8a90b8'),
     cf:pal('#fff4d8','#f0d8b8','#d8b0a0'),star:pal('#ffffff','#ffe8a8','#a8c0ff'),gold:pal('#ffe890','#e8b840','#b88020'),orb:pal('#ffffff','#a8f0ff','#5ac8f0'),water:pal('#bff0ff','#7ad8f8'),
     isl:[mkStamp(['......p.....p........','......p.....pp.......','.....ppp....p........','......p..a..p........','......p.aaa.p....p...','......paa.aap....p...','..g...pa...ap...ppp..','.gggggggggggggggggb..','ggGgggGggggGgggGgg~..','.eeeeeeeeeeeeeeeee~..','.eEeeeEeeeeeEeeeeE~..','..eeeeeeEeeeeeee..~..','...eEeeeeeeeEeee..~..','....eeeeeEeeeee...~..','.....eEeeeeeee....~..','......eeeeEee.....~..','.......eeee.......~..','........eEe.......~..','.........e........~..','...................~.','...................~.'],P),
          mkStamp(['....p......','...ppp.....','....p...g..','.ggggggggg.','gGgggGgggGg','.eeeEeeeee.','..eEeeeEe..','...eeeEe...','....eEe....','.....e.....'],P),
@@ -3769,8 +3769,10 @@ function drawDragon(t){
       else if(gd<15&&b<0.5-gd/34+pu*0.12)c=G.orb[2];
       else if(gd>=18.5&&b<0.3-(gd-18.5)/26)c=G.gold[0];}
     if(storm>0){
-      var sv=vn2(x/15+t*0.08,h/9,51),sth=0.74-storm*0.42;
-      if(sv>sth){c=flash&&b<0.55?G.stLit:G.st[sv<sth+0.05?0:sv<sth+0.14?1:sv<sth+0.26?2:3];}
+      var sx0=x/21+t*0.07,sv=vn2(sx0,h/10,51)*0.65+vn2(x/8+t*0.11,h/5,53)*0.35,sth=0.6-storm*0.2;
+      if(b<storm*1.15)c=G.st[vn2(x/30+t*0.03,h/16,54)<0.5?2:3];
+      if(sv>sth){var lit=sv-(vn2(sx0,(h+4)/10,51)*0.65+vn2(x/8+t*0.11,(h+4)/5,53)*0.35);
+        c=lit>0.07?G.rim[flash?0:1]:lit>0.02?G.st[0]:lit>-0.03?G.st[1]:G.st[3];if(flash&&lit>0.02&&b<0.6)c=G.stLit;}
       else{if(((x+Math.floor(h*0.5)+tf*3)%9)===0&&hsh(x,h>>2)<0.4)c=G.rain;
         if(flash){var lx=PW*0.2+hsh(fseed,2)*PW*0.6+(vn1(h/5,fseed)-0.5)*40;if(Math.abs(x-lx)<1)c=G.bolt;}}
     }
@@ -3794,7 +3796,8 @@ function pzInit(){
   PZ={sky:pal('#3a2a4a','#5a3a62','#7a5070','#9a7a6a','#b8a860'),fac:pal('#1c1622','#2a2230','#3a3040'),win:pal('#d8f04a','#8ab020'),smoke:pal('#6a5a70','#544860'),
     w:pal('#7ab83a','#5a9a34','#3e7c38','#2c6040','#22484a','#1e3450','#221e4a','#1c1238','#120a26','#0a0616'),
     slud:pal('#d8ff5a','#a8e03a','#6ab020'),foam:pal('#e8ffb0','#b8f04a'),con:pal('#6a7068','#565c58','#444a48','#343a3a'),stain:rgb0('#5a8a2a'),
-    pipe:pal('#8a8478','#6a6458','#4a463e'),bub:pal('#d8ffb0','#8ad040'),glow:pal('#ff5ae0','#b8ff4a','#5affd0'),bed:pal('#f0ffa0','#d8ff5a','#a8e03a','#6ab020','#3a7a18'),
+    pipe:pal('#8a8478','#6a6458','#4a463e'),bub:pal('#d8ffb0','#8ad040'),glow:pal('#ff5ae0','#b8ff4a','#5affd0'),bed:pal('#f0ffa0','#d8ff5a','#a8e03a','#6ab020','#3a7a18'),glowD:pal('#a83a98','#7ab030','#3aa890'),
+    blob:mkStamp(['.***.','**~**','*~***','*****','.***.','..*..'],{}),grow:mkStamp(['*.*.*','*.*.*','*****','.***.'],{}),
     barrel:mkStamp(['.ooooo.','oyyyyyo','ooooooo','oyykyyo','oykkkyo','oyykyyo','ooooooo','oyyyyyo','.ooooo.'],P),
     bones:mkStamp(['w...w.w.w..','.wwwwwwwwww','w...w.w.wkw'],P),tire:mkStamp(['.kkkkk.','kkKKKkk','kK...Kk','kK...Kk','kK...Kk','kkKKKkk','.kkkkk.'],P)};
 }
@@ -3826,9 +3829,13 @@ function drawPoison(t){
     if((s=cst(G.bones,x,wy,34,38,3,0.18)))c=s;
     if(dump&&(s=cst(G.tire,x,wy,30,34,4,0.3)))c=s;
     /* glowing growths in the deep */
-    if(m>3800){var gv=vn2(x/5,wy/5,12);if(gv>0.9-sm(3800,6500,m)*0.12&&hsh(x,wy)<0.5)c=G.glow[Math.floor(hsh(x>>3,wy>>3)*3)];}
+    if(m>3600){var gk=sm(3600,5600,m),bg=((Math.floor(x/52)+Math.floor(wy/56))&1),bx=bg?x>>1:x,by2=(bg?wy>>1:wy)+Math.round(Math.sin(t*0.7+x*0.03)*1.5),cw=26,chh=28,
+        gcx=Math.floor(bx/cw),gcy=Math.floor(by2/chh),gi=Math.floor(hsh(gcx*3,gcy*7)*3),pul=((t*1.2+hsh(gcx,gcy)*6)%3)<2;
+      s=cst(G.blob,bx,by2,cw,chh,12,gk*0.55);if(s===2)c=rgb0('#ffffff');else if(s)c=pul?G.glow[gi]:G.glowD[gi];
+      if(hsh(x,wy)<0.003&&(hsh(wy,x)*7+t*1.3)%3<1)c=G.glow[Math.floor(hsh(x+3,wy)*3)];}
     if(hsh(x,wy+Math.floor(t*11))<0.005)c=G.bub[b<0.5?0:1];
     /* the plant's foundation wall with leaking pipes */
+    if(m>3000&&x>=wl-1&&x<wl+5&&cst(G.grow,x-Math.floor(wl)+60,wy,5,9,13,0.6))c=G.glow[Math.floor(wy/9)%3];
     if(x<wl){var cv=vn2(x/5,wy/7,13);c=G.con[cv<0.3?3:cv<0.6?2:cv<0.85?1:0];if(vn2(x/3,wy/16,14)>0.7)c=G.stain;if(x>wl-1.5)c=G.con[0];}
     var pi=Math.floor(wy/88),py=wy-pi*88-20;
     if(hsh(pi,15)<0.7){
@@ -3955,6 +3962,7 @@ function elInit(){
     coil:mkStamp(['..yyy..','.yyyyy.','.yyyyy.','..yyy..','...k...','..ccc..','...k...','..ccc..','...k...','..ccc..','...k...','..ccc..','...k...','.ggggg.','ggggggg','ggggggg'],P),
     trans:mkStamp(['.k..k..k..k..','.c..c..c..c..','.c..c..c..c..','ggggggggggggg','gGGGGGGGGGGGg','gG*GG~GG*GGGg','gGGGGGGGGGGGg','gGkkkGGkkkGGg','gGkkkGGkkkGGg','gGGGGGGGGGGGg','ggggggggggggg','.k.........k.'],P),
     panel:mkStamp(['ggggggggggggggg','gkkkkkkkkkkkkkg','gk*k~k*k*k~k*kg','gkkkkkkkkkkkkkg','gk~k*k~k~k*k~kg','gkkkkkkkkkkkkkg','ggggggggggggggg','gGGGGGGGGGGGGGg','gGGGGGGGGGGGGGg','g.............g'],P),
+    sign:mkStamp(['...y...','..yyy..','..yky..','.yykyy.','.yykyy.','yyyyyyy','yyykyyy','yyyyyyy'],P),lampc:pal('#fff4b0','#8a8660','#55563e'),
     pylon:mkStamp(['.....k.....','....kkk....','.kkkkkkkkk.','.k..kkk..k.','....k.k....','...kk.kk...','.kkkkkkkkk.','.k.k.k.k.k.','...k.k.k...','...kk.kk...','...k.k.k...','..kk.k.kk..','..k.k.k.k..','..kk...kk..','.kk.k.k.kk.','.k..kkk..k.','.kkk...kkk.','kk..k.k..kk','k..k...k..k','kkk.....kkk'],P)};
 }
 function drawElectric(t){
@@ -3997,6 +4005,21 @@ function drawElectric(t){
     if(zone>=1){var ca=zone===3?14:PW-78,cb=zone===3?PW-52:PW-46;
       if(x>=ca&&fy>=FH-32&&(s=sst(G.coil,(x-ca)>>1,(fy-FH+32)>>1,0,0)))c=s;if(x>=cb&&fy>=FH-32&&(s=sst(G.coil,(x-cb)>>1,(fy-FH+32)>>1,0,0)))c=s;
       if(x>ca+11&&x<cb+3&&((tf+fi)%3)!==0){var ay=FH-29+Math.round((vn1(x/3,tf*7+fi)-0.5)*(zone===3?16:9));if(fy===ay)c=G.arc[0];else if(Math.abs(fy-ay)===1&&b<0.5)c=G.arc[1];}}
+    /* hanging lamp with a cone of light */
+    var lx=Math.round(mid)+((fi&1)?-6:8),ldx=Math.abs(x-lx);
+    if(fy>=3&&fy<9&&ldx<1)c=G.haz[1];else if(fy>=9&&fy<12&&ldx<=4-(11-fy))c=fy===11?G.lampc[0]:G.frame[1];
+    else if(fy>=12&&fy<52&&ldx<3+(fy-11)*0.42&&b<0.34-(fy-12)/150)c=G.lampc[fy<20?1:2];
+    /* cable trunk on the left wall and warning signs */
+    if(x>=2&&x<7)c=(wy%10)<2?G.frame[0]:G.haz[x===3||x===5?0:1];
+    if(zone>=1&&(s=sst(G.sign,(x-40)>>1,(fy-18)>>1,0,0))&&x>=40&&fy>=18)c=s;
+    if(zone===2&&(s=sst(G.trans,(x-((fi&1)?12:PW-62))>>1,(fy-FH+24)>>1,0,0))&&x>=((fi&1)?12:PW-62)&&fy>=FH-24)c=s<3?led(s,x>>1,fi):s;
+    if(zone===3){
+      /* wall electrodes with a long arc across, and a capacitor bank */
+      if(fy>=26&&fy<36&&(x<12||(x>PW-34&&x<PW-22)))c=(fy===26||fy===35)?G.frame[0]:(x===11||x===PW-33)?G.haz[0]:G.frame[1];
+      if(x>=12&&x<=PW-34&&((tf+fi*2)%4)!==0){var ay2=31+Math.round((vn1(x/4,tf*5+fi*3)-0.5)*18);if(fy===ay2)c=G.arc[0];else if(Math.abs(fy-ay2)===1&&b<0.6)c=G.arc[2];}
+      if((s=sst(G.trans,(x-Math.round(mid)+13)>>1,(fy-FH+24)>>1,0,0))&&x>=Math.round(mid)-13&&fy>=FH-24)c=s<3?led(s,x>>1,fi):s;
+    }
+    if(zone>=1&&hsh(x,wy+Math.floor(t*9))<0.004)c=G.arc[2];
     if(fy<3)c=fy===0?G.haz[(x>>2)&1]:G.grate[(x+fy)&1];
     /* the reactor core */
     var dx=x-CX,dy=wy-CY,d=Math.sqrt(dx*dx+dy*dy);
