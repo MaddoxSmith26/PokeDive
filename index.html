@@ -190,6 +190,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 #bt-opeff.se{color:#2a8a3a}#bt-opeff.nve{color:#b04040}
 #bt-go:disabled{opacity:.55}
 #boxadd[hidden]{display:none!important}
+:root:not([data-v2]) .v2only{display:none!important}
+:root[data-v2] .v1only{display:none!important}
+#btn-daily .scn canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#btn-daily.thumb{background:#05060c}
+#btn-daily.thumb .scn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.15) 55%,transparent 80%)}
+#btn-daily.thumb{--so:#05060c}
+#btn-daily.thumb .fx{display:none}
 :root[data-up] #lane .fill{top:auto;bottom:0}
 .seg.many{grid-template-columns:repeat(6,1fr);gap:6px}
 .seg.many button{padding:5px;border-radius:12px;display:grid;place-items:center}
@@ -1090,12 +1097,14 @@ body.lab #scene,body.lab #fx{display:none}
     <details class="panel sect dd" id="help-dd">
       <summary><h2>Help</h2><span class="sum">How each game works</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="ddb">
-        <details class="hq" open><summary><span>DAILY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Seven prompts a day, the same for everyone. Name a Pokémon that fits each prompt before the 25-second timer runs out.</p><div class="tiers" id="tier-legend"></div><p>The rarer your answer, the deeper you sink. Every point is 10 meters, and a perfect run reaches 7,000 m. Wrong answers bounce back, so keep guessing until time runs out.</p><p>Legendary adds game questions (moves, abilities, items) and doubles your EXP. Your diver evolves at 2,500 m and 5,000 m. Once the first prompt appears, leaving counts it as a miss.</p></div></details>
-        <details class="hq"><summary><span>UNLIMITED</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Random prompts with no daily limit, scored the same way as the Daily Dive. Pick which regions the prompts come from in the Regions dropdown.</p></div></details>
-        <details class="hq"><summary><span>PARTY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>2 to 4 players take turns on one device, each diving the same 7 prompts. If two or more players give the same answer, each of them drops one tier for it, so go for answers nobody else will think of.</p></div></details>
-        <details class="hq"><summary><span>MAX RAID</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Guess the day&#39;s Dynamax Pokémon in 6 tries. Each guess compares type, evolution stage, color, habitats and generation.</p><p>Green is a match, yellow is partly right, red is no match, and the arrows show whether the answer&#39;s stage or generation is higher or lower. A Max Potion adds a 7th guess and a Silph Scope reveals one clue. Pick a raid partner from your PC before your first guess. Winning gives it +2 wins toward evolving or its shiny.</p></div></details>
+        <details class="hq" open><summary><span>DAILY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Seven prompts a day, the same for everyone. Name a Pokémon that fits each prompt before the 25-second timer runs out.</p><div class="tiers" id="tier-legend"></div><p>The rarer your answer, the deeper you sink. Every point is 10 meters, and a perfect run reaches 7,000 m. Wrong answers bounce back, so keep guessing until time runs out.</p><p>Legendary adds game questions (moves, abilities, items) and doubles your EXP. <span class="v1only">Your diver evolves at 2,500 m and 5,000 m.</span><span class="v2only">Your diver earns 1 EXP for every meter of a Daily Dive and evolves each time it reaches 2,500 EXP, even in the middle of a dive. EXP carries over from day to day.</span> Once the first prompt appears, leaving counts it as a miss.</p></div></details>
+<details class="hq v2only"><summary><span>SCENERIES AND DIVER BOXES</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>There are 18 sceneries, one for each type. Pick one with the type symbols above your divers. Only Pokémon of that type can dive there, and a dual-type Pokémon can dive in both of its sceneries.</p><p>Every meter of a Daily Dive also counts as EXP for that scenery&#39;s diver box. The box levels up at 2,000, 5,000, 10,000, 17,500 and 27,500 EXP, then every 12,500, and each level unlocks its next diver. You can also add any Pokémon of the right type from your PC with the button under the box.</p></div></details>
+        <details class="hq v2only"><summary><span>PC AND EXP</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Your divers and everything you catch or hatch live in one PC, so progress is shared between dives, raids and battles.</p><p>A Pokémon evolves every 2,500 EXP. Once its line is fully evolved, 7,000 more EXP unlocks the shiny for the whole line. Three Shiny-tier answers with a diver also unlock its shiny.</p><p>EXP comes from Daily Dives (1 per meter), Rival Battle wins (500 per knockout), Max Raid wins (1,000 to your partner) and duplicate catches or hatches (1,000).</p></div></details>
+                <details class="hq"><summary><span>UNLIMITED</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Random prompts with no daily limit, scored the same way as the Daily Dive. Pick which regions the prompts come from in the Regions dropdown.<span class="v2only"> Unlimited dives give no EXP.</span></p></div></details>
+        <details class="hq"><summary><span>PARTY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>2 to 4 players take turns on one device, each diving the same 7 prompts. If two or more players give the same answer, each of them drops one tier for it, so go for answers nobody else will think of.<span class="v2only"> Each player picks a diver from the current scenery&#39;s box. Party Dives give no EXP.</span></p></div></details>
+        <details class="hq"><summary><span>MAX RAID</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Guess the day&#39;s Dynamax Pokémon in 6 tries. Each guess compares type, evolution stage, color, habitats and generation.</p><p>Green is a match, yellow is partly right, red is no match, and the arrows show whether the answer&#39;s stage or generation is higher or lower. A Max Potion adds a 7th guess and a Silph Scope reveals one clue. Pick a raid partner from your PC before your first guess. <span class="v1only">Winning gives it +2 wins toward evolving or its shiny.</span><span class="v2only">Winning gives it 1,000 EXP. Catching a Pokémon you already own gives that Pokémon 1,000 EXP instead.</span></p></div></details>
         <details class="hq"><summary><span>PROFESSOR&#39;S GROUPS</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Sort 16 Pokémon into 4 groups of 4 that share something. Pick 4 and tap Submit. You can make 4 mistakes.</p><p>Groups go from easiest to hardest: Poké Ball, Great Ball, Ultra Ball, Master Ball. Watch for Pokémon that look like they fit more than one group. Solving earns a lab gift item, research EXP and the day&#39;s professor stamp.</p></div></details>
-        <details class="hq"><summary><span>RIVAL BATTLE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>A rival challenges you with 6 Pokémon. Pick 3 from your PC and set their order. Only one Legendary or Mythical Pokémon is allowed per team. Each round asks if your Pokémon&#39;s base stat is higher or lower than the rival&#39;s, using each of HP, Attack, Defense, Sp. Atk, Sp. Def and Speed once.</p><p>Each rival Pokémon has an HP bar. With your Pokémon&#39;s type, a right answer knocks it out in 1 hit if it&#39;s super effective, 2 if neutral, and 3 if it&#39;s not very effective or has no effect. A stat isn&#39;t asked twice against the same Pokémon. A wrong answer knocks out yours and the next one takes the same question. A tie blocks the attack and that stat moves to their next Pokémon. If both sides send out the same Pokémon, you guess if its stat is over or under 100.</p><p>Only the daily battle earns wins. Wins evolve a Pokémon one stage: 3 from a first stage or baby, 4 from a middle stage. Once its line is fully evolved, 6 more unlock the final form&#39;s shiny. Lose and nobody keeps progress, except an evolution that already happened mid-battle. If you have a Revive, you&#39;re offered it whenever one of your Pokémon faints, so you can save it for later in the battle. One Revive per battle. Everyone starts with Pikachu, Bidoof and Caterpie, and raid catches and egg hatches join your PC.</p></div></details>
+        <details class="hq"><summary><span>RIVAL BATTLE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>A rival challenges you with 6 Pokémon. Pick 3 from your PC and set their order. Only one Legendary or Mythical Pokémon is allowed per team. Each round asks if your Pokémon&#39;s base stat is higher or lower than the rival&#39;s, using each of HP, Attack, Defense, Sp. Atk, Sp. Def and Speed once.</p><p>Each rival Pokémon has an HP bar. With your Pokémon&#39;s type, a right answer knocks it out in 1 hit if it&#39;s super effective, 2 if neutral, and 3 if it&#39;s not very effective or has no effect. A stat isn&#39;t asked twice against the same Pokémon. A wrong answer knocks out yours and the next one takes the same question. A tie blocks the attack and that stat moves to their next Pokémon. If both sides send out the same Pokémon, you guess if its stat is over or under 100.</p><p><span class="v1only">Only the daily battle earns wins. Wins evolve a Pokémon one stage: 3 from a first stage or baby, 4 from a middle stage. Once its line is fully evolved, 6 more unlock the final form&#39;s shiny.</span><span class="v2only">Only the daily battle earns EXP, and only if you win: 500 EXP for each rival Pokémon a team member knocked out.</span> Lose and nobody keeps progress, except an evolution that already happened mid-battle. If you have a Revive, you&#39;re offered it whenever one of your Pokémon faints, so you can save it for later in the battle. One Revive per battle. Everyone starts with Pikachu, Bidoof and Caterpie, and raid catches and egg hatches join your PC.</p></div></details>
       </div>
     </details>
     <p class="fine brandfine">Unofficial fan-made trivia. Pokémon names and sprites belong to their owners.</p>
@@ -2354,7 +2363,7 @@ var BADGES=[
  {id:'trench',n:'Trench Diver',d:'Reach the Trench (6,000 m)',s:'shield',c:'#3b3f9c',g:gl('M12 20c4-5 8-5 12 0s8 5 12 0M17 29l7 6 7-6'),ok:function(){return store.best>=6000;}},
  {id:'perfect',n:'Perfect Dive',d:'Score all 700 points',s:'burst',c:'#d99a0b',g:gt('700',9),ok:function(c){return c&&c.pts===700;}},
  {id:'shiny1',n:'First Shiny',d:'Give a Shiny-tier answer',s:'diamond',c:'#c9a100',g:gl(STAR4,1),ok:function(){return (store.tc.S||0)>=1;}},
- {id:'hunter',n:'Shiny Hunter',d:'Unlock a shiny diver',s:'hex',c:'#d6529c',g:gl('M18 12l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM31 23l1.6 4.6L37 29l-4.4 1.4L31 35l-1.6-4.6L25 29l4.4-1.4z',1),ok:function(){for(var k in store.shinyCount){if(store.shinyCount[k]>=3)return true;}return false;}},
+ {id:'hunter',n:'Shiny Hunter',d:'Unlock a shiny diver',s:'hex',c:'#d6529c',g:gl('M18 12l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM31 23l1.6 4.6L37 29l-4.4 1.4L31 35l-1.6-4.6L25 29l4.4-1.4z',1),ok:function(){for(var k in store.shinyCount){if(store.shinyCount[k]>=3)return true;}if(V2&&store.bt&&store.bt.shl)for(var r in store.bt.shl){if(store.bt.shl[r])return true;}return false;}},
  {id:'clean',n:'Clean Tank',d:'Finish a dive with no misses',s:'shield',c:'#1f9d6b',g:gl('M14 24l7 7 13-15'),ok:function(c){return c&&c.noMiss;}},
  {id:'deep',n:'Deep Reader',d:'3 Deep Cut or Shiny answers in one dive',s:'hex',c:'#7b55d6',g:gl('M15 14l9 7 9-7M15 22l9 7 9-7M15 30l9 7 9-7'),ok:function(c){return c&&c.deep>=3;}},
  {id:'streak3',n:'Three Tides',d:'3-day streak',s:'circle',c:'#e2702b',g:gt('3',16),ok:function(){return store.longest>=3;}},
@@ -2384,6 +2393,11 @@ function badgeSVG(b){
 /* ?beta=1 opens a test copy: it plays on its own copy of the save, never syncs, and runs the next save format (V2) */
 var BETA=/[?&]beta=1(&|$)/.test(location.search),V2=BETA;
 var KEY=BETA?'pokedive.beta':'pokedive.v1';
+if(V2){
+  document.documentElement.setAttribute('data-v2','1');
+  BADGES.push({id:'traveler',n:'World Traveler',d:'Dive in all 18 sceneries',s:'hex',c:'#2aa88a',g:gt('18',13),ok:function(){return Object.keys(SKINS).every(function(t){return store.themesUsed[t];});}});
+  BADGES.push({id:'boxlv5',n:'Box Master',d:'Raise any diver box to Lv 5',s:'shield',c:'#c8822a',g:gt('5',16),ok:function(){return Object.keys(SKINS).some(function(t){return boxLv(t)>=5;});}});
+}
 if(BETA){try{if(!localStorage.getItem(KEY)){var live0=localStorage.getItem('pokedive.v1');if(live0)localStorage.setItem(KEY,live0);}}catch(e){}}
 var store={avatar:'ocean:7',avatarBy:{},shinyOn:{},theme:'ocean',played:0,best:0,streak:0,longest:0,lastDaily:'',dailies:{},mode:'normal',regions:null,
   bestBy:{},regionsDived:{},exp:0,title:'rookie',trail:'none',badges:{},unlocked:{},dex:{},shinyCount:{},tc:{},cat:{},rarest:null,mpPlayed:0,themesUsed:{},party:null,formsOpen:{},formSel:{},
@@ -2661,12 +2675,33 @@ function myForm(k){return Math.min(store.formSel[k]||0,formOpen(k));}
 function mdy(t){var a=t.split('-');return (+a[1])+'/'+(+a[2])+'/'+a[0];}
 /* the Daily Dive button's scene: follows the scenery, goes stormy on Legendary, and shows your diver until today's dive is done */
 var dailyScnKey='';
+/* V2: the button shows the real scenery: where the journey starts on Normal, its far end on Legendary */
+var TH={cv:null,ctx:null,sc:null,timer:0};
+var THDEEP={ghost:6900,bug:6800,normal:6600,fighting:7175,poison:7100,ground:7100,steel:7100,ice:7100,ocean:7090,electric:6965,psychic:7045,dark:7025,lava:7045,forest:7025,fairy:7020,flying:7120,rock:7230,dragon:7120};
+function thumbDraw(){
+  var btn=$('btn-daily'),cv=TH.cv;if(!cv||!cv.isConnected||!btn.offsetParent||document.hidden)return;
+  var sk=SKINS[store.theme];if(!sk||!sk.draw)return;
+  var W=Math.max(60,Math.ceil(btn.clientWidth/3)),H=Math.max(20,Math.ceil(btn.clientHeight/3));
+  if(!TH.sc||TH.sc.PW!==W||TH.sc.PH!==H){cv.width=W;cv.height=H;var img=TH.ctx.createImageData(W,H);TH.sc={S:3,PW:W,PH:H,img:img,buf:new Uint32Array(img.data.buffer),tick:0};}
+  var oSC=SC,oC=sctx,oD=disp;
+  SC=TH.sc;sctx=TH.ctx;disp=store.mode==='legend'?(THDEEP[store.theme]||7000):(sk.up?0:-55);
+  try{sk.draw(performance.now()/1000);}catch(e){}
+  SC=oSC;sctx=oC;disp=oD;
+}
 function renderDailyBtn(){
   var btn=$('btn-daily');if(!btn)return;
   var lg=store.mode==='legend',d=store.dailies[store.mode],done=!!(d&&d.date===today()&&d.done);
   btn.classList.toggle('lgd',lg);btn.classList.toggle('nodv',done);
-  var key=store.theme+'|'+lg;
-  if(key!==dailyScnKey){
+  var key=store.theme+'|'+lg,th=V2&&!!SKINS[store.theme].draw;
+  btn.classList.toggle('thumb',th);
+  if(th&&key!==dailyScnKey){
+    dailyScnKey=key;
+    $('daily-scn').innerHTML='<canvas></canvas>'+(lg?'<div class="fx a"></div><div class="fx z"></div>':'');
+    TH.cv=$('daily-scn').firstChild;TH.ctx=TH.cv.getContext('2d');TH.sc=null;
+    if(!TH.timer)TH.timer=setInterval(thumbDraw,125);
+    thumbDraw();
+  }
+  if(!th&&key!==dailyScnKey){
     dailyScnKey=key;
     var P=[[8,70,0],[22,60,1.6],[38,75,3.1],[55,65,.8],[72,72,2.3],[88,62,3.8]],fall=store.theme==='forest'&&!lg,h=lg?'<div class="fx a"></div><div class="fx z"></div>':'';
     h+='<i class="b"></i><i class="f"></i>';
@@ -4954,6 +4989,8 @@ var party=store.party&&store.party.players&&store.party.players.length===4?store
 party.players.forEach(function(p,i){if(!EVO[p.av]||!isOpen(p.av))p.av=lineup(store.theme)[i%6][0];});
 if(!(party.n>=2&&party.n<=4))party.n=2;
 function renderParty(){
+  if(V2){var opens=lineup(store.theme).filter(function(a){return isOpen(a[0]);});
+    party.players.forEach(function(p,i){var a=EVO[p.av]&&avatar(p.av);if(opens.length&&(!a||a[3]!==store.theme||!isOpen(p.av)))p.av=opens[i%opens.length][0];});}
   var seg=$('party-n');seg.textContent='';
   [2,3,4].forEach(function(n){
     var b=el('button','',n+' players');b.type='button';b.setAttribute('aria-pressed',String(party.n===n));
