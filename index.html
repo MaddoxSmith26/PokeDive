@@ -2156,9 +2156,18 @@ function schedDay(S){
   });
 }
 var DAILY_EPOCH3='2026-12-05',DSCHED3={};
+var DAILY_EPOCH4='2026-12-15',DSCHED4={};
+function set4(p){return (p.g3==='dex'&&/^dx/.test(p.id))?'L':p.set3;}
 var DWEIGHT3={type:2,matchup:2,names:2,stats:2,ability:2};
 function dailyPrompts(date,diff){
   if(date<DAILY_EPOCH)return pickRun(diff,ALLF,rng('pokedive|'+diff+'|'+date),true);
+  if(date>=DAILY_EPOCH4){
+    /* from Dec 15, 2026: the Pokédex number-range prompts are Legendary only */
+    var code4=diff==='legend'?'L':'N',i4=Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(DAILY_EPOCH4+'T00:00:00Z'))/864e5),s4=DSCHED4[diff];
+    if(!s4)s4=DSCHED4[diff]={upTo:-1,days:[],S:makeSched(NORMALP.concat(GAMEP).filter(function(p){return set4(p)===code4&&(set4(p)!==p.set3?available(p,ALLF):avail3(p,ALLF));}),7,'pd4|'+diff,true)};
+    while(s4.upTo<i4){s4.upTo++;s4.days[s4.upTo]=schedDay(s4.S);}
+    return shuffle(s4.days[i4].slice(),rng('pokedive4|'+diff+'|'+date));
+  }
   if(date>=DAILY_EPOCH3){
     var code=diff==='legend'?'L':'N',i3=Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(DAILY_EPOCH3+'T00:00:00Z'))/864e5),s3=DSCHED3[diff];
     if(!s3)s3=DSCHED3[diff]={upTo:-1,days:[],S:makeSched(NORMALP.concat(GAMEP).filter(function(p){return p.set3===code&&avail3(p,ALLF);}),7,'pd3|'+diff,true)};
