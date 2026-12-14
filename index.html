@@ -189,6 +189,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 #bt-opeff{display:block;font-size:10.5px;font-weight:700;color:#506070;margin-top:4px}
 #bt-opeff.se{color:#2a8a3a}#bt-opeff.nve{color:#b04040}
 #bt-go:disabled{opacity:.55}
+#boxadd[hidden]{display:none!important}
+.seg.many{grid-template-columns:repeat(6,1fr);gap:6px}
+.seg.many button{padding:6px 1px 5px;font-size:9px;border-radius:10px;overflow:hidden}
+.seg.many button .ticon{width:26px;height:26px;margin-bottom:3px}
+:root[data-gen] .divewrap{--tab:var(--gtab);--tabso:var(--gso)}
+:root[data-gen] .divewrap.l{--tab:var(--gtabl)}
+:root[data-gen] #btn-daily.scene{--sky:var(--gsky);--so:var(--gso)}
+:root[data-gen] #btn-daily.scene.lgd{--sky:var(--gskyl)}
+:root[data-gen] #btn-daily .scn .p{background:var(--gpc);border-radius:2px;width:6px;height:6px;animation-name:dvrise;box-shadow:0 0 6px var(--gpc)}
 .bakrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .bakrow:first-child{border-top:0}
 .bakrow>div{flex:1;min-width:0}
@@ -1044,6 +1053,7 @@ body.lab #scene,body.lab #fx{display:none}
       <h2>Scenery and diver</h2>
       <div class="seg" id="theme-seg2" style="margin-bottom:12px"></div>
       <div class="grid" id="grid-start"></div>
+      <div id="box-line" hidden style="margin-top:10px"><p class="fine" id="box-lv"></p><button class="btn ghost" id="box-add" type="button" style="margin-top:8px;padding:11px">+ Add a diver from your PC</button></div>
       <div class="forms" data-forms></div>
       <div class="shinyline" data-shiny></div>
     </div>
@@ -1415,6 +1425,15 @@ body.lab #scene,body.lab #fx{display:none}
 <div id="hatch" hidden role="dialog" aria-modal="true" aria-labelledby="hatch-h"><div class="hcard"><div class="hstage" id="hatch-stage"><img id="hatch-egg" alt=""><img id="hatch-mon" alt=""><div class="hflash" id="hatch-flash"></div></div><b id="hatch-h"></b><p id="hatch-p"></p><button class="btn primary" id="hatch-ok" type="button" hidden>Nice!</button></div></div>
 <div class="panel" id="toast" aria-live="polite"></div>
 
+<div id="boxadd" hidden style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center">
+  <div class="panel" style="width:100%;max-width:480px;max-height:82vh;overflow:auto;padding:16px;border-radius:20px 20px 0 0;background:var(--panel-solid)">
+    <h2 id="boxadd-h" style="font-family:var(--display);font-size:11px;font-weight:400;line-height:1.6;margin-bottom:8px"></h2>
+    <p class="fine" id="boxadd-p" style="margin-bottom:10px"></p>
+    <div class="grid" id="boxadd-grid"></div>
+    <div id="boxadd-mine" style="margin-top:12px"></div>
+    <button class="btn ghost" id="boxadd-x" type="button" style="margin-top:12px">Close</button>
+  </div>
+</div>
 <div id="modal" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-h">
     <div id="modal-theme">
@@ -2284,6 +2303,7 @@ var TICON={
   forest:['.........###','......######','....########','...#####.###','..#####.####','..####.#####','.####.######','.###.######.','.##.######..','.#.######...','#.#####.....','#...........']
 };
 function typeIcon(k){
+  if(!TICON[k])return '<svg class="ticon" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="8" fill="'+SKINS[k].tc+'" stroke="rgba(255,255,255,.9)" stroke-width="1"/><text x="9" y="12" text-anchor="middle" font-size="6.5" font-weight="700" font-family="Rubik,sans-serif" fill="#fff">'+SKINS[k].n.slice(0,3).toUpperCase()+'</text></svg>';
   var g=TICON[k],r='';
   g.forEach(function(row,y){for(var x=0;x<row.length;x++)if(row[x]==='#')r+='<rect x="'+(x+3)+'" y="'+(y+3)+'" width="1" height="1"/>';});
   return '<svg class="ticon" viewBox="0 0 18 18" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="8" fill="'+SKINS[k].tc+'" stroke="rgba(255,255,255,.9)" stroke-width="1"/><g fill="#fff">'+r+'</g></svg>';
@@ -2356,6 +2376,90 @@ var store={avatar:'ocean:7',avatarBy:{},shinyOn:{},theme:'ocean',played:0,best:0
 /* the save exactly as it was on disk when the game opened, before anything changes it (used for backups) */
 var RAW_SAVE=null;try{RAW_SAVE=localStorage.getItem(KEY);}catch(e){}
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object'){for(var k0 in saved){if(saved[k0]!==undefined&&saved[k0]!==null)store[k0]=saved[k0];}}}catch(e){}
+
+/* ================= V2: a scenery for every type =================
+   The 15 new sceneries share one renderer (drawGen) and are described by a few colors, a wall style and a decoration.
+   Each has a lineup of six divers: the first is free, the rest unlock as that scenery's box levels up from daily dives there.
+   Players can also put their own PC Pokemon of the scenery's type in its box (store.box). */
+var THEMETYPE={ocean:10,lava:9,forest:11};
+var BOXSTEPS=[2000,5000,10000,17500,27500];
+function boxLv(th){var x=(store.boxXp&&store.boxXp[th])||0,lv=0;while(x>=boxNeed(lv))lv++;return lv;}
+function boxNeed(lv){return lv<BOXSTEPS.length?BOXSTEPS[lv]:BOXSTEPS[BOXSTEPS.length-1]+(lv-BOXSTEPS.length+1)*12500;}
+function hx(c){var n=parseInt(c.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255];}
+function mixc(a,b,t){var A=hx(a),B=hx(b);return '#'+[0,1,2].map(function(i){return ('0'+Math.round(A[i]+(B[i]-A[i])*t).toString(16)).slice(-2);}).join('');}
+function rampc(a,b,n){var o=[];for(var i=0;i<n;i++)o.push(mixc(a,b,i/(n-1)));return o;}
+function regDiver(th,line,name,lockLv){
+  var k=th+':'+line[0];if(EVO[k])return k;
+  var a=[k,name||DEX[line[0]-1],TYPECOL[THEMETYPE[th]],th];
+  LINEUPS[th].push(a);AVATARS.push(a);EVO[k]=line;DLV[k]=0;
+  if(lockLv){(function(lv){LOCKS[k]={t:SKINS[th].n+' box Lv '+lv,ok:function(){return boxLv(th)>=lv;}};})(lockLv);}
+  else FREE.push(k);
+  return k;
+}
+function regCustom(e){
+  if(!e||!SKINS[e.th]||!Array.isArray(e.line)||EVO[e.k])return;
+  var a=[e.k,e.n,TYPECOL[THEMETYPE[e.th]],e.th];a.custom=true;
+  LINEUPS[e.th].push(a);AVATARS.push(a);EVO[e.k]=e.line;DLV[e.k]=0;FREE.push(e.k);
+}
+if(V2)(function(){
+  var NEW={
+    normal:{sky:['#7ec8f0','#d8f0c0'],bg:['#b89a6a','#1c1208'],wall:'#8a6a48',edge:'#d0aa70',style:'rock',deco:'dust',dc:'#f0e0b8',pd:1,
+      z:['Meadow','Burrow','Old Tunnel','Deep Den','Hollow','Bedrock']},
+    fighting:{sky:['#f0a050','#f8d890'],bg:['#7a3a24','#140604'],wall:'#8e3c2a',edge:'#e0803a',style:'brick',deco:'dust',dc:'#ffc878',pd:1,
+      z:['Dojo Roof','Training Hall','Sparring Pit','Iron Gym','Champion\'s Path','Hall of Fists']},
+    flying:{sky:['#4a9ae8','#bfe6ff'],bg:['#8fd0ff','#1a2a6a'],wall:'#e8f2ff',edge:'#ffffff',style:'cloud',deco:'wind',dc:'#ffffff',pd:1,
+      z:['Open Sky','Cloud Sea','Jet Stream','Storm Front','High Winds','Stratosphere']},
+    poison:{sky:['#4a2a6a','#a878c8'],bg:['#6a3a8a','#12041a'],wall:'#5a3a6a',edge:'#b8f04a',style:'rock',deco:'drip',dc:'#b8f04a',pd:1,
+      z:['Marsh','Sludge Pipe','Toxic Pool','Venom Cavern','Miasma','Blight Pit']},
+    ground:{sky:['#f0c070','#f8e8b0'],bg:['#c89a5a','#2a1808'],wall:'#b08a4a',edge:'#f0d088',style:'rock',deco:'dust',dc:'#f8e0a0',pd:-1,
+      z:['Dunes','Sandstone','Dry Well','Fossil Bed','Deep Burrow','Earth\'s Heart']},
+    rock:{sky:['#8ab0d8','#d8e4f0'],bg:['#5a544a','#0c0a08'],wall:'#7a7468',edge:'#b8b0a0',style:'rock',deco:'gems',dc:'#7af0ff',pd:-1,
+      z:['Cliffside','Quarry','Mine Shaft','Crystal Vein','Deep Cave','Bedrock']},
+    bug:{sky:['#78c8e8','#d0f0a8'],bg:['#6a7a2a','#0c1204'],wall:'#b8862a',edge:'#f0c850',style:'hive',deco:'dust',dc:'#f0f080',pd:1,
+      z:['Meadow','Tall Grass','Hive','Honeycomb','Silk Tunnel','Queen\'s Chamber']},
+    ghost:{sky:['#120a26','#4a3a7a'],bg:['#3a2a5a','#06030c'],wall:'#4a4266',edge:'#9a88d8',style:'brick',deco:'fog',dc:'#7a68b8',pd:1,night:1,
+      z:['Graveyard','Old Tower','Haunted Hall','Crypt','Spirit Well','Distortion']},
+    steel:{sky:['#6a7a8a','#c0c8d0'],bg:['#4a5462','#080a0e'],wall:'#7a8494',edge:'#d0d8e4',style:'metal',deco:'dust',dc:'#ffd060',pd:1,
+      z:['Foundry','Gear Works','Assembly Line','Iron Vault','Core Shaft','Forge Heart']},
+    electric:{sky:['#101830','#3a4a7a'],bg:['#3a3a5a','#05050f'],wall:'#4a4a3c',edge:'#ffe44a',style:'metal',deco:'bolts',dc:'#ffe44a',pd:1,night:1,
+      z:['Power Lines','Substation','Turbine Hall','Static Field','Reactor','Core']},
+    psychic:{sky:['#5a2a7a','#f0a0d0'],bg:['#7a3a8a','#0c0418'],wall:'#b85a9a',edge:'#ffb0e0',style:'crystal',deco:'rings',dc:'#ff9ad8',pd:1,
+      z:['Dream Mist','Mind Garden','Mirror Hall','Astral Plane','Deep Trance','Void']},
+    ice:{sky:['#a8d8f0','#f0faff'],bg:['#7ac8e8','#041428'],wall:'#9ad8f0',edge:'#ffffff',style:'ice',deco:'dust',dc:'#ffffff',pd:-1,
+      z:['Snowfield','Glacier','Crevasse','Frozen Lake','Ice Cavern','Permafrost']},
+    dragon:{sky:['#1a1040','#7a4ab0'],bg:['#3a2a6a','#07041a'],wall:'#4a3a7a',edge:'#a88af8',style:'rock',deco:'gems',dc:'#ffd84d',pd:1,night:1,
+      z:['Dragon\'s Peak','Sky Pillar','Ancient Stair','Hoard','Wyrm Den','Elder Lair']},
+    dark:{sky:['#06050c','#2a2440'],bg:['#2a2230','#030204'],wall:'#2e2a36',edge:'#7a6a88',style:'brick',deco:'stars',dc:'#c090ff',pd:1,night:1,
+      z:['Back Alley','Rooftops','Sewer','Hideout','Shadow Market','Pitch Black']},
+    fairy:{sky:['#f0a8d8','#fff0f8'],bg:['#e8a0d0','#3a1040'],wall:'#f0a8d8',edge:'#ffffff',style:'crystal',deco:'gems',dc:'#ffffff',pd:1,
+      z:['Flower Field','Pixie Grove','Moonlit Glade','Crystal Spring','Fairy Ring','Starfall']}
+  };
+  var ZD=[0,500,1500,3000,4500,6000],LU={"L":{"normal":[[52,53],[446,143],[427,428],[263,264],[506,507,508],[915,916]],"fighting":[[66,67,68],[447,448],[296,297],[56,57,979],[532,533,534],[619,620]],"flying":[[16,17,18],[163,164],[333,334],[396,397,398],[661,662,663],[821,822,823]],"poison":[[23,24],[29,30,31],[32,33,34],[41,42,169],[88,89],[568,569]],"ground":[[50,51],[27,28],[104,105],[231,232],[449,450],[529,530]],"rock":[[74,75,76],[95,208],[246,247,248],[299,476],[744,745],[837,838,839]],"bug":[[13,14,15],[123,212],[290,291],[415,416],[636,637],[736,737,738]],"ghost":[[92,93,94],[200,429],[353,354],[355,356,477],[708,709],[854,855]],"steel":[[81,82,462],[304,305,306],[374,375,376],[599,600,601],[679,680,681],[957,958,959]],"electric":[[179,180,181],[239,125,466],[403,404,405],[595,596],[694,695],[921,922,923]],"psychic":[[63,64,65],[177,178],[280,281,282],[517,518],[677,678],[856,857,858]],"ice":[[220,221,473],[361,362],[363,364,365],[459,460],[613,614],[872,873]],"dragon":[[147,148,149],[371,372,373],[443,444,445],[610,611,612],[704,705,706],[996,997,998]],"dark":[[198,430],[228,229],[215,461],[261,262],[570,571],[633,634,635]],"fairy":[[35,36],[175,176,468],[209,210],[669,670,671],[684,685],[859,860,861]]},"X":{"ocean":[[501,502,503],[912,913,914]],"lava":[[498,499,500],[813,814,815]],"forest":[[650,651,652]]}};
+  Object.keys(NEW).forEach(function(k){
+    var o=NEW[k],ti=TYPEKEYS.indexOf(k),bgr=rampc(o.bg[0],o.bg[1],8);
+    THEMETYPE[k]=ti;
+    var g={sky:rampc(o.sky[0],o.sky[1],6).map(rgb0),bg:bgr.map(rgb0),
+      wall:[0,.3,.55].map(function(d){return [mixc(o.wall,'#ffffff',.14),o.wall,mixc(o.wall,'#000000',.32)].map(function(c){return rgb0(mixc(c,'#000000',d));});}),
+      edge:[0,.3,.55].map(function(d){return rgb0(mixc(o.edge,'#000000',d*.7));}),
+      deco:rgb0(o.dc),deco2:rgb0(mixc(o.dc,'#ffffff',.55)),hor:rgb0(mixc(o.sky[1],'#000000',o.night?.75:.5)),cloud:rgb0(mixc(o.sky[1],'#ffffff',.6)),
+      style:o.style,dk:o.deco,night:!!o.night};
+    var dark=mixc(o.bg[1],o.bg[0],.22),pd=hx(mixc(dark,'#000000',.25));
+    SKINS[k]={n:TYPENAMES[ti],tc:TYPECOL[ti],type:ti,part:'mote',pcol:hx(o.dc),pdir:o.pd,gen:g,
+      swatch:'linear-gradient(180deg,'+o.bg[0]+','+mixc(o.bg[0],o.bg[1],.6)+' 55%,'+o.bg[1]+')',
+      stops:[0,1200,2500,4000,5500,7000,8200].map(function(d,i){return [d,hx(bgr[Math.min(7,i+1)])];}),
+      zones:ZD.map(function(d,i){return [d,o.z[i]];}),
+      ui:{'--panel':'rgba('+pd[0]+','+pd[1]+','+pd[2]+',.84)','--panel-solid':mixc(dark,'#000000',.25),'--line':'rgba(255,255,255,.24)','--ink-dim':mixc(o.edge,'#ffffff',.55),
+        '--title-shadow':mixc(o.bg[1],'#000000',.2),'--gsky':'linear-gradient(180deg,'+o.sky[0]+' 0%,'+o.bg[0]+' 45%,'+mixc(o.bg[0],o.bg[1],.6)+' 100%)',
+        '--gskyl':'linear-gradient(180deg,'+mixc(o.sky[0],'#000000',.7)+' 0%,'+mixc(o.bg[0],'#000000',.55)+' 50%,'+o.bg[1]+' 100%)',
+        '--gso':mixc(o.bg[1],'#000000',.3),'--gtab':o.sky[0],'--gtabl':mixc(o.sky[0],'#000000',.7),'--gpc':o.dc}};
+    LINEUPS[k]=[];
+    LU.L[k].forEach(function(line,i){regDiver(k,line,null,i);});
+  });
+  Object.keys(LU.X).forEach(function(th){LU.X[th].forEach(function(line,i){regDiver(th,line,null,i+1);});});
+  if(!store.box||typeof store.box!=='object')store.box={};
+  Object.keys(store.box).forEach(function(th){if(Array.isArray(store.box[th]))store.box[th].forEach(regCustom);else delete store.box[th];});
+})();
+function rgb0(h){var n=parseInt(h.slice(1),16);return (0xff000000|((n&255)<<16)|(n&0xff00)|((n>>16)&255))>>>0;}
 if(!DIFFS[store.mode])store.mode='normal';
 if(typeof store.exp!=='number'||!(store.exp>=0))store.exp=0;
 if(!Array.isArray(store.regions)||store.regions.length!==REGIONS.length||!store.regions.some(Boolean))store.regions=ALLF.slice();
@@ -2512,6 +2616,7 @@ function renderDailyBtn(){
 }
 function renderPickers(){
   buildGrid($('grid-start'),store.avatar,chooseAvatar,mineShiny,myForm);
+  renderBoxLine();
   if(!$('modal').hidden&&!pickCb)buildGrid($('grid-modal'),store.avatar,chooseAvatar,mineShiny,myForm);
   renderDailyBtn();
   var fl=document.querySelectorAll('[data-forms]'),k=store.avatar,line=EVO[k];
@@ -2532,13 +2637,66 @@ function renderPickers(){
   var lines=document.querySelectorAll('[data-shiny]');
   for(var i=0;i<lines.length;i++){
     var host=lines[i],av=avatar(store.avatar),n=store.shinyCount[av[0]]||0;host.textContent='';
-    if(n>=3){
+    if(n>=3||shinyReady(av[0])){
       host.appendChild(el('span','','Shiny '+av[1]+' unlocked'));
       var sw=el('button','switch',myShiny()?'Shiny: on':'Shiny: off');sw.type='button';sw.setAttribute('aria-pressed',String(myShiny()));
       sw.addEventListener('click',function(){store.shinyOn[store.avatar]=!store.shinyOn[store.avatar];save();renderPickers();refreshDiver();});
       host.appendChild(sw);
     }else host.appendChild(el('span','','Shiny '+av[1]+': '+n+' of 3 Shiny-tier answers with this diver'));
   }
+}
+/* V2: this scenery's box level, and the button that adds your own PC Pokemon to its box */
+function renderBoxLine(){
+  var host=$('box-line');if(!host)return;host.hidden=!V2;if(!V2)return;
+  var th=store.theme,lv=boxLv(th),x=store.boxXp[th]||0,locked=lineup(th).some(function(a){return !isOpen(a[0]);});
+  $('box-lv').textContent=SKINS[th].n+' box Lv '+lv+(locked?' · '+fmt(x)+' / '+fmt(boxNeed(lv))+' EXP to the next diver':' · every diver unlocked');
+}
+function boxEligible(th){
+  var ty=THEMETYPE[th],P=btPlayable(),out=[],have={};
+  lineup(th).forEach(function(a){EVO[a[0]].forEach(function(id){have[id]=1;});});
+  Object.keys(P).map(Number).sort(function(a,b){return a-b;}).forEach(function(id){
+    if(have[id])return;if(btTypes(id).indexOf(ty)<0)return;out.push(id);
+  });
+  return out;
+}
+function boxLineFor(id){
+  var P=btPlayable(),line=[id],x=id;
+  while(EVF[x-1]){x=EVF[x-1];line.unshift(x);}
+  x=id;
+  while(KIDS[x]&&line.length<4){var ks=KIDS[x].slice().sort(function(a,b){return a-b;}),own=ks.filter(function(k){return P[k];});x=(own.length?own:ks)[0];line.push(x);}
+  return line;
+}
+function openBoxAdd(){
+  var th=store.theme,host=$('boxadd-grid'),mine=(store.box[th]||[]);
+  $('boxadd-h').textContent='ADD TO YOUR '+SKINS[th].n.toUpperCase()+' BOX';host.textContent='';
+  var el2=boxEligible(th);
+  $('boxadd-p').textContent=el2.length?'Pokémon from your PC that are '+SKINS[th].n+'-type. Tap one to add it as a diver here.':'Nothing in your PC is '+SKINS[th].n+'-type yet (or it\'s already in this box). Catch one in a raid, hatch one, or evolve into one.';
+  el2.forEach(function(id){
+    var b=el('button','pick');b.type='button';var im=el('img');im.alt='';im.width=56;im.height=56;btFront(im,id,btShinyOK(id)&&!!store.bt.use[id]);b.appendChild(im);b.appendChild(el('span','',btName(id)));
+    b.addEventListener('click',function(){
+      var line=boxLineFor(id),e={k:th+':pc'+id,n:btName(id),th:th,line:line};
+      if(!store.box[th])store.box[th]=[];store.box[th].push(e);regCustom(e);
+      store.formSel[e.k]=line.indexOf(id);
+      store.avatar=e.k;store.avatarBy[th]=e.k;save();$('boxadd').hidden=true;renderPickers();refreshDiver();
+    });
+    host.appendChild(b);
+  });
+  var rm=$('boxadd-mine');rm.textContent='';
+  if(mine.length){rm.appendChild(el('p','fine','Added by you (tap to remove from this box, it stays in your PC):'));
+    var g2=el('div','grid');mine.forEach(function(e){
+      var b=el('button','pick');b.type='button';var im=el('img');im.alt='';im.width=56;im.height=56;btFront(im,e.line[Math.min(store.formSel[e.k]||0,e.line.length-1)],false);b.appendChild(im);b.appendChild(el('span','',e.n+' ✕'));
+      b.addEventListener('click',function(){boxRemove(th,e.k);openBoxAdd();});g2.appendChild(b);});
+    rm.appendChild(g2);}
+  $('boxadd').hidden=false;
+}
+function boxRemove(th,k){
+  store.box[th]=(store.box[th]||[]).filter(function(e){return e.k!==k;});
+  LINEUPS[th]=LINEUPS[th].filter(function(a){return a[0]!==k;});
+  for(var i=AVATARS.length-1;i>=0;i--)if(AVATARS[i][0]===k)AVATARS.splice(i,1);
+  delete EVO[k];
+  if(store.avatar===k){store.avatar=lineup(th)[0][0];store.avatarBy[th]=store.avatar;}
+  for(var t in store.avatarBy)if(store.avatarBy[t]===k)store.avatarBy[t]=lineup(t)[0][0];
+  save();renderPickers();refreshDiver();
 }
 function chooseAvatar(id){
   if(!isOpen(id))return;
@@ -2603,6 +2761,12 @@ function paintDepth(){
     lastZone=z[1];
   }
 }
+var GENVARS=['--panel','--panel-solid','--line','--ink-dim','--title-shadow','--gsky','--gskyl','--gso','--gtab','--gtabl','--gpc'];
+function skinVars(){
+  var st=document.documentElement.style,u=skin&&skin.ui;
+  GENVARS.forEach(function(v){if(u)st.setProperty(v,u[v]);else st.removeProperty(v);});
+  if(u)document.documentElement.setAttribute('data-gen','1');else document.documentElement.removeAttribute('data-gen');
+}
 function setSkin(name,quiet){
   if(!SKINS[name])name='ocean';
   if(!quiet&&name!==store.theme){
@@ -2612,14 +2776,14 @@ function setSkin(name,quiet){
     if(run&&run.mode!=='mp'){run.av=nx;run.shiny=myShiny();run.start=startStage(run);}
   }
   store.theme=name;skin=SKINS[name];
-  document.documentElement.setAttribute('data-skin',name);
+  document.documentElement.setAttribute('data-skin',name);skinVars();
   lastZone=zoneAt(disp)[1];
   seedParticles();paintDepth();
   if(!quiet){save();renderThemes();renderPickers();if(run)refreshDiver();}
 }
 function renderThemes(){
   ['theme-seg','theme-seg2'].forEach(function(hid){
-  var host=$(hid);if(!host)return;host.textContent='';
+  var host=$(hid);if(!host)return;host.textContent='';host.classList.toggle('many',Object.keys(SKINS).length>3);
   Object.keys(SKINS).forEach(function(k){
     var b=el('button');b.type='button';b.setAttribute('aria-pressed',String(store.theme===k));
     var sw=el('span');sw.innerHTML=typeIcon(k);b.appendChild(sw.firstChild);
@@ -2640,7 +2804,7 @@ function renderThemes(){
 var cv=$('fx'),cx=cv.getContext('2d'),W=0,H=0,DPR=1,parts=[];
 var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function seedParticles(){
-  var kind=skin.part,base=kind==='leaf'?W*H/14000:kind==='ember'?W*H/11000:W*H/16000;
+  var kind=skin.part,base=kind==='mote'?W*H/15000:kind==='leaf'?W*H/14000:kind==='ember'?W*H/11000:W*H/16000;
   var want=Math.round(Math.min(kind==='leaf'?55:60,base));if(calm)want=Math.round(want/3);
   parts=[];
   for(var i=0;i<want;i++){
@@ -2661,6 +2825,15 @@ function drawParticles(boost){
   var kind=skin.part;
   for(var i=0;i<parts.length;i++){
     var b=parts[i];
+    if(kind==='mote'){
+      var dir=skin.pdir||1,pc=skin.pcol,tw=.4+.5*Math.abs(Math.sin(b.w*2));
+      if(!calm){b.w+=.02;b.y-=(b.s*.8+boost)*dir;b.x+=Math.sin(b.w)*.4;}
+      if(b.y<-10){b.y=H+10;b.x=Math.random()*W;}else if(b.y>H+10){b.y=-10;b.x=Math.random()*W;}
+      var ms=Math.max(2,Math.round(b.r*.7));
+      cx.fillStyle='rgba('+pc[0]+','+pc[1]+','+pc[2]+','+(tw*.25)+')';cx.fillRect(b.x-ms,b.y-ms,ms*2,ms*2);
+      cx.fillStyle='rgba('+pc[0]+','+pc[1]+','+pc[2]+','+tw+')';cx.fillRect(b.x-ms/2,b.y-ms/2,ms,ms);
+      continue;
+    }
     if(!calm){
       b.w+=.02;
       b.y-=b.s+boost;
@@ -3013,9 +3186,62 @@ function drawWater(t){
   sctx.putImageData(SC.img,0,0);
 }
 
+/* ---------- the shared renderer for the 15 newer sceneries: a shaft cross-section with a sky above ---------- */
+function drawGen(t,g){
+  var PW=SC.PW,PH=SC.PH,buf=SC.buf,cxm=Math.round(PW*0.46),K=0.24;
+  var camY=Math.round(disp*K-PH*0.3),tf=Math.floor(t*14),t3=Math.floor(t*3);
+  for(var r=0;r<PH;r++){
+    var wy=camY+r,m=wy/K,row=r*PW,by=(r&3)*4;
+    var hw=16+14*sm(2000,3000,m)+16*sm(4500,5500,m);
+    var xL=Math.round(cxm-hw-vn1(wy/11,1)*7-vn1(wy/3.5,2)*2.5),xR=Math.round(cxm+hw+vn1(wy/11,3)*7+vn1(wy/3.5,4)*2.5);
+    var bseg=Math.floor(wy/60),bolt=g.dk==='bolts'&&wy>0&&hsh(bseg,t3)<0.1?cxm+(vn1(wy/4,bseg+t3*7)-0.5)*hw*1.7:-999;
+    for(var x=0;x<PW;x++){
+      var b=BAYER[by+(x&3)],c;
+      if(wy<0){
+        var hh=g.style==='brick'||g.style==='metal'?6+Math.floor(hsh(Math.floor(x/7),3)*20):8+vn1(x/9,5)*14;
+        if(wy>=-hh){c=g.hor;if(g.night&&(g.style==='brick'||g.style==='metal')&&((x%7)===3)&&((-wy)%4===2)&&hsh(x,wy)<0.5)c=g.deco;}
+        else{
+          c=g.sky[Math.max(0,Math.min(5,Math.floor((wy+120)/120*6+b-0.5)))];
+          if(g.night){if(hsh(x,wy)<0.006)c=g.deco2;}
+          else if(vn2(x/16+t*0.08,wy/6,10)>0.76)c=g.cloud;
+        }
+      }else if(x<=xL||x>=xR){
+        var z=zoneOf(m,[2500,5000],b),W3=g.wall[z],v;
+        switch(g.style){
+          case 'brick':var ri=Math.floor(wy/5),xo=x+(ri&1)*4,ci=Math.floor(xo/8);c=W3[hsh(ci,ri)<0.3?0:1];
+            if(xo%8===0||((wy%5)+5)%5===0)c=W3[2];else if(hsh(ci,ri)<0.035)c=((tf>>3)+ci)&1?g.deco:g.deco2;break;
+          case 'ice':v=vn2((x+wy)/9,(wy-x)/22,7)+b*0.1;c=W3[v<0.4?2:v<0.8?1:0];if(hsh(x,wy)<0.012)c=g.deco2;break;
+          case 'cloud':v=vn2(x/9,wy/7+t*0.05,7)+b*0.15;c=W3[v<0.45?2:v<0.8?1:0];break;
+          case 'crystal':var u=Math.floor(x*0.5+wy*0.87),w=Math.floor(x*0.5-wy*0.87),f=hsh(Math.floor(u/9),Math.floor(w/9));c=W3[f<0.33?0:f<0.66?1:2];
+            if(((u%9)+9)%9===0||((w%9)+9)%9===0)c=g.deco2;break;
+          case 'metal':var px=((x%12)+12)%12,py=((wy%10)+10)%10;c=W3[1];if(px===0||py===0)c=W3[2];else if(px===1||py===1)c=W3[0];
+            if(px===3&&py===3)c=g.deco2;else if(px>5&&px<9&&py>3&&py<7&&hsh(Math.floor(x/12),Math.floor(wy/10))<0.09)c=((tf>>2)+x)&8?g.deco:g.deco2;break;
+          case 'hive':var rr=Math.floor(wy/7),xx=x+(rr&1)*5,cc=Math.floor(xx/10);c=W3[hsh(cc,rr)<0.25?0:1];
+            if(((xx%10)+10)%10===0||((wy%7)+7)%7===0)c=W3[2];else if(hsh(cc,rr+99)<0.1)c=g.deco;break;
+          default:v=vn2(x/10,wy/10,7)+b*0.12;c=W3[v<0.5?2:v<0.85?1:0];if(Math.abs(vn2(x/14,wy/14,8)-0.5)<0.02)c=g.edge[Math.min(2,z+1)];
+        }
+        if(x===xL||x===xR||(x===xL-1||x===xR+1)&&b<0.4)c=g.edge[z];
+      }else{
+        c=g.bg[Math.max(0,Math.min(7,Math.floor(m/7600*8+b-0.5)))];
+        switch(g.dk){
+          case 'stars':if(hsh(x,wy)<0.008)c=((hsh(wy,x)*8+t*2)%2<1)?g.deco2:g.deco;break;
+          case 'fog':if(vn2(x/14,wy/9+t*0.3,3)>0.72&&b<0.7)c=g.deco;break;
+          case 'bolts':if(Math.abs(x-bolt)<1)c=g.deco2;else if(Math.abs(x-bolt)<2&&b<0.5)c=g.deco;break;
+          case 'rings':var dy=((wy%90)+90)%90-45,d=Math.sqrt((x-cxm)*(x-cxm)+dy*dy);if(d<hw&&(((d-t*6)%14)+14)%14<1)c=g.deco;break;
+          case 'drip':var sp=1+Math.floor(hsh(x,5)*2),ph=(((wy-tf*sp)%44)+44)%44;if(hsh(x,3)<0.14&&ph<7)c=ph<1?g.deco2:g.deco;break;
+          case 'gems':if(hsh(Math.floor(x/3),Math.floor(wy/3))<0.014)c=((x+wy+(tf>>1))&3)?g.deco:g.deco2;break;
+          case 'wind':if(((wy+(x>>3))%23+23)%23===0&&vn1((x+t*40)/20,wy)>0.55)c=g.deco;break;
+          default:if(hsh(x,Math.floor(wy-tf*0.5))<0.004)c=g.deco;
+        }
+      }
+      buf[row+x]=c;
+    }
+  }
+  sctx.putImageData(SC.img,0,0);
+}
 function drawScene(t){
   if(!SC.buf)return;
-  if(store.theme==='lava')drawFire(t);else if(store.theme==='forest')drawGrass(t);else drawWater(t);
+  if(skin.gen)drawGen(t,skin.gen);else if(store.theme==='lava')drawFire(t);else if(store.theme==='forest')drawGrass(t);else drawWater(t);
 }
 
 /* ================= DIVER ================= */
@@ -6727,6 +6953,9 @@ $('btn-badges').addEventListener('click',function(){fromProf=true;renderStats();
 $('prof-back').addEventListener('click',renderStart);
 $('btn-acct2').addEventListener('click',openAcct);
 $('beta-bar').hidden=!BETA;
+$('box-add').addEventListener('click',openBoxAdd);
+$('boxadd-x').addEventListener('click',function(){$('boxadd').hidden=true;});
+$('boxadd').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
 $('beta-recopy').addEventListener('click',function(){confirmBox('COPY YOUR REAL SAVE AGAIN?','The test copy is replaced with your real save as it is right now, and the update runs on it again.','Cancel','Copy',function(){try{var l=localStorage.getItem('pokedive.v1');if(l)localStorage.setItem(KEY,l);else localStorage.removeItem(KEY);}catch(e){}location.reload();});});
 $('bak-dl').addEventListener('click',bakDownload);
 $('bak-up').addEventListener('click',function(){$('bak-file').value='';$('bak-file').click();});
@@ -6774,7 +7003,7 @@ for(var hi=0;hi<homes.length;hi++)homes[hi].addEventListener('click',function(){
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('modal').hidden)closeModal();});
 
 ORDER.slice().reverse().forEach(function(t){$('tier-legend').appendChild(chip(t,true));});
-document.documentElement.setAttribute('data-skin',store.theme);
+document.documentElement.setAttribute('data-skin',store.theme);skinVars();
 $('btn-acct').addEventListener('click',openAcct);
 $('acct-close').addEventListener('click',function(){$('acct').hidden=true;});
 $('acct-google').addEventListener('click',acctGoogle);
