@@ -189,6 +189,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 #bt-opeff{display:block;font-size:10.5px;font-weight:700;color:#506070;margin-top:4px}
 #bt-opeff.se{color:#2a8a3a}#bt-opeff.nve{color:#b04040}
 #bt-go:disabled{opacity:.55}
+.bakrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.bakrow:first-child{border-top:0}
+.bakrow>div{flex:1;min-width:0}
+.bakrow b{display:block;font-size:13.5px}
+.bakrow span{display:block;font-size:12px;color:var(--ink-dim)}
+.bakrow .btn{margin:0;padding:8px 12px;font-size:9px;width:auto}
 #raid-partner img.flip{transform:scaleX(-1)}
 .pgain{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(255,216,77,.12);border:1px solid rgba(255,216,77,.5)}
 .pgain img{width:56px;height:56px;image-rendering:pixelated}
@@ -1089,6 +1095,16 @@ body.lab #scene,body.lab #fx{display:none}
       <button class="tile" id="btn-badges"><b>BADGES</b><small id="stats-sub"></small></button>
       <button class="tile" id="btn-pc"><b>PC</b><small id="pc-sub"></small></button>
     </div>
+    <details class="panel sect dd" id="bak-panel">
+      <summary><h2>Backups</h2><span class="sum">Your save is backed up daily</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="ddb">
+        <p class="fine" style="margin-bottom:10px">Each day you open the game, a copy of your save is kept here (the last 3 days). Signed-in saves are also backed up to your account.</p>
+        <div id="bak-list"></div>
+        <button class="btn ghost" id="bak-dl" type="button" style="margin-top:10px">Download my save</button>
+        <button class="btn ghost" id="bak-up" type="button" style="margin-top:8px">Restore from a file</button>
+        <input type="file" id="bak-file" accept=".json,application/json" hidden>
+      </div>
+    </details>
   </section>
 
   <!-- RIVAL BATTLE -->
@@ -2328,7 +2344,9 @@ var store={avatar:'ocean:7',avatarBy:{},shinyOn:{},theme:'ocean',played:0,best:0
   bestBy:{},regionsDived:{},exp:0,title:'rookie',trail:'none',badges:{},unlocked:{},dex:{},shinyCount:{},tc:{},cat:{},rarest:null,mpPlayed:0,themesUsed:{},party:null,formsOpen:{},formSel:{},
   raid:null,raidCaught:{},raidStats:{played:0,wins:0,streak:0,best:0,last:'',perfect:0,dist:[0,0,0,0,0,0,0]},
   items:{lucky:0,candy:0,scope:0,potion:0,revive:0},eggs:[],stamps:{},eggCaught:{},gift1:'',bt:{},raidPart:0,
-  groups:null,groupsStats:{played:0,wins:0,streak:0,best:0,last:'',perfect:0,masterFirst:0},updatedAt:0};
+  groups:null,groupsStats:{played:0,wins:0,streak:0,best:0,last:'',perfect:0,masterFirst:0},updatedAt:0,ver:0};
+/* the save exactly as it was on disk when the game opened, before anything changes it (used for backups) */
+var RAW_SAVE=null;try{RAW_SAVE=localStorage.getItem(KEY);}catch(e){}
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object'){for(var k0 in saved){if(saved[k0]!==undefined&&saved[k0]!==null)store[k0]=saved[k0];}}}catch(e){}
 if(!DIFFS[store.mode])store.mode='normal';
 if(typeof store.exp!=='number'||!(store.exp>=0))store.exp=0;
@@ -6248,6 +6266,66 @@ function lobbyGo(){
 /* ---------- confirm box ---------- */
 var confirmCb=null;
 var confirmNoCb=null;
+/* ---------- save safety: save versions, automatic backups, download and restore ----------
+   Every day the save is copied as it was when the game first opened (the last 3 days are kept on this device,
+   and one per day goes to the account when signed in). Before any save upgrade runs, another copy is taken. */
+var SAVE_VER=1,BAKKEY='pokedive.bak';
+/* upgrades to the save, oldest first: {v:2,label:'...',run:function(s){...}}. They only ever add data. */
+var MIGRATIONS=[];
+function bakList(){try{var b=JSON.parse(localStorage.getItem(BAKKEY)||'[]');return Array.isArray(b)?b:[];}catch(e){return [];}}
+function bakPut(label,data,kind){
+  if(!data)return;
+  var L=bakList();L.unshift({label:label,kind:kind||'auto',at:Date.now(),day:today(),data:data});
+  var d=L.filter(function(x){return x.kind==='daily';}).slice(0,3),o=L.filter(function(x){return x.kind!=='daily';}).slice(0,3);
+  L=d.concat(o).sort(function(a,b){return b.at-a.at;});
+  while(L.length){try{localStorage.setItem(BAKKEY,JSON.stringify(L));return;}catch(e){L.pop();}}
+}
+function bakDaily(){
+  if(!RAW_SAVE)return;var t=today();
+  if(bakList().some(function(x){return x.kind==='daily'&&x.day===t;}))return;
+  bakPut('Start of the day',RAW_SAVE,'daily');
+}
+function runMigrations(){
+  var v=store.ver||1,steps=MIGRATIONS.filter(function(m){return m.v>v;}).sort(function(a,b){return a.v-b.v;});
+  if(!steps.length){if(store.ver!==Math.max(v,SAVE_VER)){store.ver=Math.max(v,SAVE_VER);}return;}
+  var before=JSON.stringify(store);bakPut('Before the v'+steps[steps.length-1].v+' update',before,'upgrade');
+  if(typeof cloudBackup==='function')cloudBackup('pre-v'+steps[steps.length-1].v,before);
+  steps.forEach(function(m){try{m.run(store);store.ver=m.v;}catch(e){}});
+  save();
+}
+function bakWhen(x){var d=new Date(x.at);return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+', '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});}
+function bakObj(str){try{var o=JSON.parse(str);return o&&typeof o==='object'&&!Array.isArray(o)&&('exp' in o||'dex' in o)?o:null;}catch(e){return null;}}
+function renderBak(){
+  var host=$('bak-list');if(!host)return;host.textContent='';
+  var L=bakList();
+  if(!L.length){host.appendChild(el('p','fine','No automatic backups yet. One is made each day you open the game.'));return;}
+  L.forEach(function(x){
+    var o=bakObj(x.data),row=el('div','bakrow'),t=el('div');
+    t.appendChild(el('b','',bakWhen(x)));t.appendChild(el('span','',x.label+(o?' · Lv '+levelInfo(o.exp||0).lv+', '+count(o.dex||{})+' Pokédex':'')));
+    row.appendChild(t);
+    var b=el('button','btn ghost','Restore');b.type='button';b.addEventListener('click',function(){bakRestore(x.data,bakWhen(x));});row.appendChild(b);
+    host.appendChild(row);
+  });
+}
+function bakRestore(str,what){
+  var o=bakObj(str);if(!o){toast('CAN\'T RESTORE','NOT A DAILYDEX SAVE','That file or backup couldn\'t be read.');return;}
+  confirmBox('RESTORE THIS BACKUP?','Your save will be replaced with the one from '+what+': '+saveDesc(o)+'. Your current save is backed up first, so you can switch back.','Cancel','Restore',function(){
+    try{bakPut('Before a restore',localStorage.getItem(KEY),'upgrade');}catch(e){}
+    o.updatedAt=Date.now();
+    try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}
+    if(typeof ACCT!=='undefined'&&ACCT&&ACCT.uid){ACCT.dirty=true;acctSave();}
+    location.reload();
+  });
+}
+function bakDownload(){
+  save();var name='dailydex-save-'+today()+'.json',data=JSON.stringify(store);
+  try{
+    var file=new File([data],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'DailyDex save'}).catch(function(){});return;}
+  }catch(e){}
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},2000);
+}
 function confirmBox(h,p,no,yes,cb,noCb){
   $('confirm-h').textContent=h;$('confirm-p').textContent=p;$('confirm-no').textContent=no;$('confirm-yes').textContent=yes;
   confirmCb=cb;confirmNoCb=noCb||null;$('confirm').hidden=false;try{$('confirm-no').focus();}catch(e){}
@@ -6338,6 +6416,15 @@ function acctTouched(){
   if(signedIn())cloudQueue(3000);
 }
 function cloudQueue(ms){clearTimeout(cloudT);cloudT=setTimeout(function(){cloudPush(false);},ms);}
+/* one copy of the save per day goes to backups/{uid}/days/{date} in the account (needs the backups rule in firestore.rules) */
+function cloudBackup(id,data){
+  if(!signedIn())return;
+  var base=(FBCONFIG.fsBase||'https://firestore.googleapis.com/v1')+'/projects/'+FBCONFIG.projectId+'/databases/(default)/documents/backups/'+fbUser.uid+'/days/'+id;
+  fbUser.getIdToken().then(function(tok){
+    return fetch(base,{method:'PATCH',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},
+      body:JSON.stringify({fields:{data:{stringValue:data},at:{integerValue:String(Date.now())}}})});
+  }).catch(function(){});
+}
 function cloudUrl(uid){return (FBCONFIG.fsBase||'https://firestore.googleapis.com/v1')+'/projects/'+FBCONFIG.projectId+'/databases/(default)/documents/saves/'+uid;}
 function cloudFetch(method,body,keepalive){
   var u=fbUser;
@@ -6357,7 +6444,9 @@ function cloudPush(keepalive){
     name:{stringValue:(fbUser.displayName||'').slice(0,40)},lv:{integerValue:String(trainerLv())}}};
   return cloudFetch('PATCH',doc,keepalive).then(function(r){
     if(!r.ok)throw new Error('write '+r.status);
-    ACCT.syncedAt=at;if(rev===localRev)ACCT.dirty=false;acctSave();
+    ACCT.syncedAt=at;if(rev===localRev)ACCT.dirty=false;
+    if(ACCT.bakDay!==today()){ACCT.bakDay=today();cloudBackup(today(),RAW_SAVE||doc.fields.data.stringValue);}
+    acctSave();
     cloudBusy=false;acctStatus='ok';lastSync=Date.now();renderAcctChip();
     if(ACCT.dirty)cloudQueue(3000);
   }).catch(function(e){cloudBusy=false;acctStatus='err';renderAcctChip();cloudQueue(30000);throw e;});
@@ -6560,6 +6649,10 @@ $('btn-stats').addEventListener('click',function(){fromProf=true;renderStats();$
 $('btn-badges').addEventListener('click',function(){fromProf=true;renderStats();var h=$('st-bh');if(h)h.parentNode.scrollIntoView({block:'start'});});
 $('prof-back').addEventListener('click',renderStart);
 $('btn-acct2').addEventListener('click',openAcct);
+$('bak-dl').addEventListener('click',bakDownload);
+$('bak-up').addEventListener('click',function(){$('bak-file').value='';$('bak-file').click();});
+$('bak-file').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){bakRestore(String(rd.result),'the file '+f.name);};rd.readAsText(f);});
+$('bak-panel').addEventListener('toggle',function(){if(this.open)renderBak();});
 $('btn-battle').addEventListener('click',function(){openBattle('daily');});
 $('btn-pc').addEventListener('click',function(){openPC(true);});
 $('bt-back').addEventListener('click',btLeave);
@@ -6617,6 +6710,7 @@ $('btn-install').addEventListener('click',function(){
 $('install-hide').addEventListener('click',function(){try{localStorage.setItem('pokedive.noinstall','1');}catch(e){}renderInstall();});
 $('acct-addpw').addEventListener('click',acctAddPw);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
+bakDaily();runMigrations();
 /* one-time thank-you: one of every item so everyone can try them all */
 if(!store.gift1){
   store.gift1=today();['lucky','candy','scope','potion','revive'].forEach(function(k){store.items[k]=(store.items[k]||0)+1;});
