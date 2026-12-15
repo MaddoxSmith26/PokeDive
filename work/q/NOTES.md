@@ -23,3 +23,16 @@ Color work:
 - pal.py pulls each sprite's palette (outline pixels dropped); acc2.py names colors by nearest Lab swatch. Good first pass, too lenient on white/gray.
 - Plan: Claude writes its own color list for all 1,025 from knowledge, then checks disagreements with the measured list on contact sheets (sheet.py).
 Shape work (Normal): merged groups: four legs; two legs (official bipedal + humanoid); has wings (official + manual adds); snake-like; fish; insect; ball or head.
+
+## Progress 2026-12-15 (afternoon)
+- color_final.json / color_final.txt: Claude's "what you see" colors for all 1,025 (mycol.py + FIX after reviewing the 102 disagreements with measured sprite colors; 11 unsure ones use the measured value). Letters ROYGBPKNXAW, '.' separated, Dex order.
+- Normal shape groups (from official XD.shape ids: 1 head, 2 serpentine, 3 fish, 4 head+arms, 5 head+base, 6 bipedal tailed, 7 head+legs, 8 quadruped, 9 wings, 10 tentacles, 11 multi bodies, 12 humanoid, 13 multi wings, 14 insectoid):
+  - four legs = 8 (+Metagross)
+  - two legs = 6 + 12 + from 7: Doduo Dodrio Torchic Exeggutor Dracovish Flittle Shroomish Seedot Bonsly Wooper Poliwag Oddish Tangela Cherrim Roggenrola Bounsweet Hatenna Smoliv Toedscool Stonjourner Carkol
+  - wings = 9 + 13 + manual (Charizard Dragonite Salamence Hydreigon Reshiram Zekrom Kyurem Druddigon Flygon Vibrava Tropius Gligar Gliscor Togetic Togekiss Clefairy Clefable Dunsparce Dudunsparce Giratina Latias Latios Lugia Celebi Hawlucha Lunala Naganadel Roaring Moon Iron Jugulis Iron Moth Slither Wing Sirfetch'd Farfetch'd Delibird Decidueye Oricorio Flapple Volcarona Scizor Scyther ...)
+  - snake-like = Ekans Arbok Onix Gyarados Dratini Dragonair Dunsparce Steelix Seviper Milotic Huntail Gorebyss Rayquaza Serperior Zygarde Silicobra Sandaconda Orthworm Dudunsparce Eelektrik Tynamo Wiglett Wugtrio
+  - fish = 3
+  - no arms or legs = 1 + 5 + Metapod Kakuna Pupitar Slugma Goomy Snom Applin Pyukumuku Shellos
+  - bug, spider or crab body = 14 + (13 and Bug type)
+- Build plan: alt-form entities (types/stats from PokeAPI pokemon.csv ids > 10000) with XD arrays extended; broad species name accepted via a form but one tier more common than naming the form; new prompt families (evolution method N broad / L specific, families, type by stage, region by stage, unique type combo / Ability for L, forms); global-deck scheduler, at most 2 per group per day, about a month before a repeat; DAILY_EPOCH5 with seed 'pd5|'; delete retired prompts.
+- Normal needs 210+ prompts for a 30-day gap: move resists/immune matchups to Legendary, add type-by-stage and region-by-stage.
