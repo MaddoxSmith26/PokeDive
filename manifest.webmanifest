@@ -2,7 +2,7 @@
   "id": "./",
   "name": "DailyDex",
   "short_name": "DailyDex",
-  "description": "Seven prompts a day. The rarer your answer, the deeper you sink.",
+  "description": "A daily Pokémon trivia game. Dive, raid, battle and sort with the professor, and grow your collection.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
