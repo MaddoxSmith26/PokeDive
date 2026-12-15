@@ -3083,7 +3083,6 @@ function drawFire(t){
   sctx.putImageData(SC.img,0,0);
 }
 /* ---------- shared helpers for the other sceneries ---------- */
-function pal(a){return a.map(rgb);}
 /* pick between two palette entries with ordered dithering, for 8-bit style transitions */
 function zoneOf(m,edges,b){var z=0;for(var i=0;i<edges.length;i++){if(m>edges[i]-200+400*b)z=i+1;}return z;}
 
@@ -3590,7 +3589,8 @@ function drawFlying(t){
 }
 
 /* ---------- shared helpers for the hand-built sceneries ---------- */
-function pal(){var a=[];for(var i=0;i<arguments.length;i++)a.push(rgb0(arguments[i]));return a;}
+/* takes either a list of colors or one array of them (the older sceneries pass an array) */
+function pal(){if(arguments.length===1&&Array.isArray(arguments[0]))return arguments[0].map(rgb);var a=[];for(var i=0;i<arguments.length;i++)a.push(rgb0(arguments[i]));return a;}
 function rp(a,v){var i=Math.floor(v*a.length);return a[i<0?0:i>=a.length?a.length-1:i];}
 function skyc(a,v,b){var f=v*(a.length-1);if(f<=0)return a[0];if(f>=a.length-1)return a[a.length-1];var i=Math.floor(f);return a[b<f-i?i+1:i];}
 /* one stamp per grid cell at a hashed spot; returns the stamp pixel or 0 */
