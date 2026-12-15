@@ -925,6 +925,8 @@ body.lab #scene,body.lab #fx{display:none}
 @keyframes cspark{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1);opacity:0}}
 @keyframes cdust{0%{transform:translate(-50%,-50%) scale(.4);opacity:.9}100%{transform:translate(calc(-50% + var(--dx)),-90%) scale(1.8);opacity:0}}
 :root[data-v2] #den .den-msg{top:38px;bottom:auto}
+:root[data-v2] #s-raid{--panel:rgba(46,8,28,.8);--panel-solid:#2c0a1e;--line:rgba(255,150,195,.32);--ink-dim:#f2c4d6;--accent:#ffd84d;--accent-ink:#1c1500;--accent-shadow:#b8900f}
+#raid-how{padding:0}
 :root[data-v2] #s-raid .bar h2{color:#fff;text-shadow:0 2px 0 #1a0510}
 /* professor's groups: thrown balls and recalls */
 #g-throw{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
@@ -1397,8 +1399,9 @@ body.lab #scene,body.lab #fx{display:none}
     <div class="panel sect" id="raid-end" hidden></div>
     <textarea id="raidShareBox" rows="8" readonly hidden aria-label="Result to copy" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:#fff;font:14px/1.4 var(--body);resize:none"></textarea>
     <div class="rt-wrap"><div class="rt" id="raid-table"></div></div>
-    <div class="panel sect">
-      <h2>How to read it</h2>
+    <details class="panel sect dd" id="raid-how">
+      <summary><h2>How to read it</h2><span class="sum">Colors and arrows</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="ddb">
       <div class="legend">
         <span><i style="background:#43D63C"></i>Match</span>
         <span><i style="background:#F5C518"></i>Partly right: the type is in the other slot, or one habitat overlaps</span>
@@ -1407,7 +1410,8 @@ body.lab #scene,body.lab #fx{display:none}
       </div>
       <div class="habkey" id="raid-habkey"></div>
       <p class="fine" style="margin-top:12px">Raids can be any Pokémon from #0001 to #1025. Six guesses (seven with a Max Potion), one raid a day. Gen 4 and later have no official habitat data, so their habitats follow their evolution line and types.</p>
-    </div>
+      </div>
+    </details>
     <div class="panel sect">
       <h2>Raid stats</h2>
       <div class="stats two" id="raid-stats"></div>
@@ -6518,7 +6522,7 @@ function renderRaid(){
   raidTok++;raidBusy=false;clearInterval(raidTimer);
   raidDate=today();
   var r=raidState(raidDate),a=raidAnswer(r.date);
-  show('raid');
+  show('raid');$('raid-how').open=!V2;
   /* den */
   var motes=$('den-motes');
   if(!motes.firstChild&&!calm){for(var i=0;i<14;i++){var m=el('span','mote');m.style.left=(8+Math.random()*84)+'%';m.style.top=(45+Math.random()*50)+'%';m.style.animationDelay=(Math.random()*4)+'s';m.style.animationDuration=(3+Math.random()*3)+'s';motes.appendChild(m);}}
