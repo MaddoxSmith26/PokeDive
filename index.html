@@ -1140,7 +1140,7 @@ body.lab #scene,body.lab #fx{display:none}
       <h2>Scenery and diver</h2>
       <div class="seg" id="theme-seg2" style="margin-bottom:12px"></div>
       <div class="grid" id="grid-start"></div>
-      <div id="box-line" hidden style="margin-top:10px"><p class="fine" id="box-lv"></p><button class="btn ghost" id="box-add" type="button" style="margin-top:8px;padding:11px">+ Add a diver from your PC</button></div>
+      <div id="box-line" hidden style="margin-top:10px"><p class="fine" id="box-lv"></p><button class="btn ghost" id="box-add" type="button" style="margin-top:8px;padding:11px">Swap in a diver from your PC</button></div>
       <div class="forms" data-forms></div>
       <div class="shinyline" data-shiny></div>
     </div>
@@ -1176,7 +1176,7 @@ body.lab #scene,body.lab #fx{display:none}
       <summary><h2>Help</h2><span class="sum">How each game works</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="ddb">
         <details class="hq" open><summary><span>DAILY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Seven prompts a day, the same for everyone. Name a Pokémon that fits each prompt before the 25-second timer runs out.</p><div class="tiers" id="tier-legend"></div><p>The rarer your answer, the deeper you sink. Every point is 10 meters, and a perfect run reaches 7,000 m. Wrong answers bounce back, so keep guessing until time runs out.</p><p>Legendary adds game questions (moves, abilities, items) and doubles your EXP. <span class="v2only">Your diver earns 1 EXP for every meter of a Daily Dive and evolves each time it reaches 2,500 EXP, even in the middle of a dive. EXP carries over from day to day.</span> Once the first prompt appears, leaving counts it as a miss.</p></div></details>
-<details class="hq v2only"><summary><span>SCENERIES AND DIVER BOXES</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>There are 18 sceneries, one for each type. Pick one with the type symbols above your divers. Only Pokémon of that type can dive there, and a dual-type Pokémon can dive in both of its sceneries.</p><p>Every meter of a Daily Dive also counts as EXP for that scenery&#39;s diver box. The box levels up at 2,000, 5,000, 10,000, 17,500 and 27,500 EXP, then every 12,500, and each level unlocks its next diver. You can also add any Pokémon of the right type from your PC with the button under the box.</p></div></details>
+<details class="hq v2only"><summary><span>SCENERIES AND DIVER BOXES</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>There are 18 sceneries, one for each type. Pick one with the type symbols above your divers. Only Pokémon of that type can dive there, and a dual-type Pokémon can dive in both of its sceneries.</p><p>Every meter of a Daily Dive also counts as EXP for that scenery&#39;s diver box. The box levels up at 2,000, 5,000, 10,000, 17,500 and 27,500 EXP, then every 12,500, and each level unlocks its next diver. You can also swap in any Pokémon of the right type from your PC with the button under the box. It takes the place of a diver you choose, and you can swap the original back any time.</p></div></details>
         <details class="hq v2only"><summary><span>PC AND EXP</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Your divers and everything you catch or hatch live in one PC, so progress is shared between dives, raids and battles.</p><p>A Pokémon evolves every 2,500 EXP. Once its line is fully evolved, 7,000 more EXP unlocks the shiny for the whole line. Three Shiny-tier answers with a diver also unlock its shiny.</p><p>EXP comes from Daily Dives (1 per meter), Rival Battle wins (500 per knockout), Max Raid wins (1,000 to your partner) and duplicate catches or hatches (1,000).</p></div></details>
                 <details class="hq"><summary><span>UNLIMITED</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Random prompts with no daily limit, scored the same way as the Daily Dive. Pick which regions the prompts come from in the Regions dropdown.<span class="v2only"> Unlimited dives give no EXP.</span></p></div></details>
         <details class="hq"><summary><span>PARTY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>2 to 4 players take turns on one device, each diving the same 7 prompts. If two or more players give the same answer, each of them drops one tier for it, so go for answers nobody else will think of.<span class="v2only"> Each player picks a diver from the current scenery&#39;s box. Party Dives give no EXP.</span></p></div></details>
@@ -2326,7 +2326,14 @@ Object.keys(LINEUPS).forEach(function(th){
     AVATARS.push(a);return a;
   });
 });
-function lineup(th){return LINEUPS[th]||LINEUPS.ocean;}
+/* the divers shown in a box: one you swapped in from your PC sits in the slot of the diver it replaced */
+function lineup(th){
+  var L=LINEUPS[th]||LINEUPS.ocean,by={},any=false;
+  L.forEach(function(a){if(a.custom&&a.rep&&!by[a.rep]&&L.some(function(d){return d[0]===a.rep&&!d.custom;})){by[a.rep]=a;any=true;}});
+  if(!any)return L;
+  var out=[];L.forEach(function(a){if(a.custom&&by[a.rep]===a)return;out.push(by[a[0]]||a);});
+  return out;
+}
 function avatar(id){for(var i=0;i<AVATARS.length;i++){if(AVATARS[i][0]===id)return AVATARS[i];}return AVATARS[0];}
 /* ================= TRAINER LEVEL ================= */
 /* EXP = dive depth in meters, x2 on Legendary, +25% on a Daily Dive, +5% per streak day (up to +50%) */
@@ -2494,7 +2501,7 @@ function regDiver(th,line,name,lockLv){
 }
 function regCustom(e){
   if(!e||!SKINS[e.th]||!Array.isArray(e.line)||EVO[e.k])return;
-  var a=[e.k,e.n,TYPECOL[THEMETYPE[e.th]],e.th];a.custom=true;
+  var a=[e.k,e.n,TYPECOL[THEMETYPE[e.th]],e.th];a.custom=true;a.rep=e.rep||'';
   LINEUPS[e.th].push(a);AVATARS.push(a);EVO[e.k]=e.line;DLV[e.k]=0;FREE.push(e.k);
 }
 if(V2)(function(){
@@ -2569,7 +2576,7 @@ if(V2)(function(){
     dark:{draw:drawDark,z:['Night Forest','Cave Mouth','Pitch Tunnel','Watching Dark','Shadow Den','The Abyss'],pd:1,pc:'#c85aff',
       stops:['#12242c','#1e1a28','#16131e','#100e16','#0a090f','#040308','#ff3a3a']}
   };
-  var ZD=[0,500,1500,3000,4500,6000],LU={"L":{"normal":[[52,53],[446,143],[427,428],[263,264],[506,507,508],[915,916]],"fighting":[[66,67,68],[447,448],[296,297],[56,57,979],[532,533,534],[619,620]],"flying":[[16,17,18],[163,164],[333,334],[396,397,398],[661,662,663],[821,822,823]],"poison":[[23,24],[29,30,31],[32,33,34],[41,42,169],[88,89],[568,569]],"ground":[[50,51],[27,28],[104,105],[231,232],[449,450],[529,530]],"rock":[[74,75,76],[95,208],[246,247,248],[299,476],[744,745],[837,838,839]],"bug":[[13,14,15],[123,212],[290,291],[415,416],[636,637],[736,737,738]],"ghost":[[92,93,94],[200,429],[353,354],[355,356,477],[708,709],[854,855]],"steel":[[81,82,462],[304,305,306],[374,375,376],[599,600,601],[679,680,681],[957,958,959]],"electric":[[179,180,181],[239,125,466],[403,404,405],[595,596],[694,695],[921,922,923]],"psychic":[[63,64,65],[177,178],[280,281,282],[517,518],[677,678],[856,857,858]],"ice":[[220,221,473],[361,362],[363,364,365],[459,460],[613,614],[872,873]],"dragon":[[147,148,149],[371,372,373],[443,444,445],[610,611,612],[704,705,706],[996,997,998]],"dark":[[198,430],[228,229],[215,461],[261,262],[570,571],[633,634,635]],"fairy":[[35,36],[175,176,468],[209,210],[669,670,671],[684,685],[859,860,861]]},"X":{"ocean":[[501,502,503],[912,913,914]],"lava":[[498,499,500],[813,814,815]],"forest":[[650,651,652]]}};
+  var ZD=[0,500,1500,3000,4500,6000],LU={"L":{"normal":[[52,53],[446,143],[427,428],[263,264],[506,507,508],[915,916],[216,217,901],[293,294,295]],"fighting":[[66,67,68],[447,448],[296,297],[56,57,979],[532,533,534],[619,620],[236,237],[559,560]],"flying":[[16,17,18],[163,164],[333,334],[396,397,398],[661,662,663],[821,822,823],[278,279],[627,628]],"poison":[[23,24],[29,30,31],[32,33,34],[41,42,169],[88,89],[568,569],[109,110],[453,454]],"ground":[[50,51],[27,28],[104,105],[231,232],[449,450],[529,530],[111,112,464],[328,329,330]],"rock":[[74,75,76],[95,208],[246,247,248],[299,476],[744,745],[837,838,839],[524,525,526],[408,409]],"bug":[[13,14,15],[123,212],[290,291],[415,416],[636,637],[736,737,738],[10,11,12],[543,544,545]],"ghost":[[92,93,94],[200,429],[353,354],[355,356,477],[708,709],[854,855],[425,426],[885,886,887]],"steel":[[81,82,462],[304,305,306],[374,375,376],[599,600,601],[679,680,681],[957,958,959],[436,437],[624,625,983]],"electric":[[179,180,181],[239,125,466],[403,404,405],[595,596],[694,695],[921,922,923],[172,25,26],[602,603,604]],"psychic":[[63,64,65],[177,178],[280,281,282],[517,518],[677,678],[856,857,858],[574,575,576],[577,578,579]],"ice":[[220,221,473],[361,362],[363,364,365],[459,460],[613,614],[872,873],[582,583,584],[712,713]],"dragon":[[147,148,149],[371,372,373],[443,444,445],[610,611,612],[704,705,706],[996,997,998],[782,783,784],[714,715]],"dark":[[198,430],[228,229],[215,461],[261,262],[570,571],[633,634,635],[509,510],[827,828]],"fairy":[[35,36],[175,176,468],[209,210],[669,670,671],[684,685],[859,860,861],[682,683],[868,869]]},"X":{"ocean":[[501,502,503],[912,913,914],[116,117,230],[183,184]],"lava":[[498,499,500],[813,814,815],[240,126,467],[322,323]],"forest":[[650,651,652],[273,274,275],[270,271,272],[406,315,407]]}};
   Object.keys(NEW).forEach(function(k){
     var o=NEW[k],ti=TYPEKEYS.indexOf(k),bgr=rampc(o.bg[0],o.bg[1],8);
     THEMETYPE[k]=ti;
@@ -2811,12 +2818,12 @@ function renderPickers(){
 /* V2: this scenery's box level, and the button that adds your own PC Pokemon to its box */
 function renderBoxLine(){
   var host=$('box-line');if(!host)return;host.hidden=!V2;if(!V2)return;
-  var th=store.theme,lv=boxLv(th),x=store.boxXp[th]||0,locked=lineup(th).some(function(a){return !isOpen(a[0]);});
+  var th=store.theme,lv=boxLv(th),x=store.boxXp[th]||0,locked=(LINEUPS[th]||[]).some(function(a){return !isOpen(a[0]);});
   $('box-lv').textContent=SKINS[th].n+' box Lv '+lv+(locked?' · '+fmt(x)+' / '+fmt(boxNeed(lv))+' EXP to the next diver':' · every diver unlocked');
 }
 function boxEligible(th){
   var ty=THEMETYPE[th],P=btPlayable(),out=[],have={};
-  lineup(th).forEach(function(a){EVO[a[0]].forEach(function(id){have[id]=1;});});
+  (LINEUPS[th]||[]).forEach(function(a){EVO[a[0]].forEach(function(id){have[id]=1;});});
   Object.keys(P).map(Number).sort(function(a,b){return a-b;}).forEach(function(id){
     if(have[id])return;if(btTypes(id).indexOf(ty)<0)return;out.push(id);
   });
@@ -2831,21 +2838,31 @@ function boxLineFor(id){
 }
 function openBoxAdd(){
   var th=store.theme,host=$('boxadd-grid'),mine=(store.box[th]||[]);
-  $('boxadd-h').textContent='ADD TO YOUR '+SKINS[th].n.toUpperCase()+' BOX';host.textContent='';
+  $('boxadd-h').textContent='SWAP INTO YOUR '+SKINS[th].n.toUpperCase()+' BOX';host.textContent='';
   var el2=boxEligible(th);
-  $('boxadd-p').textContent=el2.length?'Pokémon from your PC that are '+SKINS[th].n+'-type. Tap one to add it as a diver here.':'Nothing in your PC is '+SKINS[th].n+'-type yet (or it\'s already in this box). Catch one in a raid, hatch one, or evolve into one.';
+  $('boxadd-p').textContent=el2.length?'Pokémon from your PC that are '+SKINS[th].n+'-type. Tap one, then pick the diver it should replace.':'Nothing in your PC is '+SKINS[th].n+'-type yet (or it\'s already in this box). Catch one in a raid, hatch one, or evolve into one.';
   el2.forEach(function(id){
     var b=el('button','pick');b.type='button';var im=el('img');im.alt='';im.width=56;im.height=56;btFront(im,id,btShinyOK(id)&&!!store.bt.use[id]);b.appendChild(im);b.appendChild(el('span','',btName(id)));
     b.addEventListener('click',function(){
-      var line=boxLineFor(id),e={k:th+':pc'+id,n:btName(id),th:th,line:line};
-      if(!store.box[th])store.box[th]=[];store.box[th].push(e);regCustom(e);
-      store.formSel[e.k]=line.indexOf(id);
-      store.avatar=e.k;store.avatarBy[th]=e.k;save();$('boxadd').hidden=true;renderPickers();refreshDiver();
+      /* step two: choose the slot it takes */
+      $('boxadd-h').textContent='REPLACE WHICH DIVER?';$('boxadd-p').textContent=btName(id)+' takes that diver\'s place in this box. You can swap it back any time, and nothing is lost.';
+      host.textContent='';$('boxadd-mine').textContent='';
+      lineup(th).filter(function(a){return !a.custom;}).forEach(function(a){
+        var open=isOpen(a[0]),ln=EVO[a[0]],c=el('button','pick'+(open?'':' locked'));c.type='button';
+        var im2=el('img');im2.alt='';im2.width=56;im2.height=56;btFront(im2,ln[open?Math.min(formOpen(a[0]),ln.length-1):0],false);c.appendChild(im2);c.appendChild(el('span','',open?a[1]:'Locked slot'));
+        c.addEventListener('click',function(){
+          var line=boxLineFor(id),e={k:th+':pc'+id,n:btName(id),th:th,line:line,rep:a[0]};
+          if(!store.box[th])store.box[th]=[];store.box[th].push(e);regCustom(e);
+          store.formSel[e.k]=line.indexOf(id);
+          store.avatar=e.k;store.avatarBy[th]=e.k;save();$('boxadd').hidden=true;renderPickers();refreshDiver();
+        });
+        host.appendChild(c);
+      });
     });
     host.appendChild(b);
   });
   var rm=$('boxadd-mine');rm.textContent='';
-  if(mine.length){rm.appendChild(el('p','fine','Added by you (tap to remove from this box, it stays in your PC):'));
+  if(mine.length){rm.appendChild(el('p','fine','Swapped in by you (tap to swap the original diver back, yours stays in your PC):'));
     var g2=el('div','grid');mine.forEach(function(e){
       var b=el('button','pick');b.type='button';var im=el('img');im.alt='';im.width=56;im.height=56;btFront(im,e.line[Math.min(store.formSel[e.k]||0,e.line.length-1)],false);b.appendChild(im);b.appendChild(el('span','',e.n+' ✕'));
       b.addEventListener('click',function(){boxRemove(th,e.k);openBoxAdd();});g2.appendChild(b);});
