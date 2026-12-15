@@ -930,12 +930,12 @@ body.lab #scene,body.lab #fx{display:none}
 :root[data-v2] #s-raid .bar h2{color:#fff;text-shadow:0 2px 0 #1a0510}
 /* professor's groups: thrown balls and recalls */
 #g-throw{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
-.tb{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #1b2a3a;position:relative;overflow:hidden;flex:none;box-sizing:border-box;
+.pkb{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #1b2a3a;position:relative;overflow:hidden;flex:none;box-sizing:border-box;
   background:linear-gradient(180deg,#ee3d2f 0 44%,#1b2a3a 44% 56%,#fff 56%)}
-.tb::after{content:"";position:absolute;left:50%;top:50%;width:30%;height:30%;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:1.5px solid #1b2a3a;box-sizing:border-box}
-.tb.G{background:linear-gradient(180deg,transparent 0 44%,#1b2a3a 44% 56%,#fff 56%),linear-gradient(90deg,#3b7fe0 0 16%,#ee3d2f 16% 32%,#3b7fe0 32% 68%,#ee3d2f 68% 84%,#3b7fe0 84%)}
-.tb.U{background:linear-gradient(180deg,transparent 0 44%,#1b2a3a 44% 56%,#fff 56%),linear-gradient(90deg,#2a2a2a 0 20%,#f5c518 20% 38%,#2a2a2a 38% 62%,#f5c518 62% 80%,#2a2a2a 80%)}
-.tb.M{background:linear-gradient(180deg,transparent 0 44%,#1b2a3a 44% 56%,#fff 56%),radial-gradient(circle at 20% 22%,#ff7ad0 0 10%,transparent 11%),radial-gradient(circle at 80% 22%,#ff7ad0 0 10%,transparent 11%),#8a4fd8}
+.pkb::after{content:"";position:absolute;left:50%;top:50%;width:30%;height:30%;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:1.5px solid #1b2a3a;box-sizing:border-box}
+.pkb.G{background:linear-gradient(180deg,transparent 0 44%,#1b2a3a 44% 56%,#fff 56%),linear-gradient(90deg,#3b7fe0 0 16%,#ee3d2f 16% 32%,#3b7fe0 32% 68%,#ee3d2f 68% 84%,#3b7fe0 84%)}
+.pkb.U{background:linear-gradient(180deg,transparent 0 44%,#1b2a3a 44% 56%,#fff 56%),linear-gradient(90deg,#2a2a2a 0 20%,#f5c518 20% 38%,#2a2a2a 38% 62%,#f5c518 62% 80%,#2a2a2a 80%)}
+.pkb.M{background:linear-gradient(180deg,transparent 0 44%,#1b2a3a 44% 56%,#fff 56%),radial-gradient(circle at 20% 22%,#ff7ad0 0 10%,transparent 11%),radial-gradient(circle at 80% 22%,#ff7ad0 0 10%,transparent 11%),#8a4fd8}
 .tbx{position:absolute;margin:-11px 0 0 -11px}
 .tflash{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(#fff 0 32%,rgba(255,255,255,.65) 48%,rgba(255,255,255,0) 70%);animation:tflash .42s ease-out forwards}
 @keyframes tflash{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.5);opacity:0}}
@@ -946,15 +946,15 @@ body.lab #scene,body.lab #fx{display:none}
 @keyframes tunveil{0%{transform:scale(.25);opacity:0}100%{transform:none;opacity:1}}
 @keyframes tunvimg{0%,45%{filter:brightness(0) invert(1)}100%{filter:none}}
 .gtile.recall img{animation:trecall .42s ease-in forwards}
-.gtile.recall>span:not(.tb):not(.blob){opacity:0;transition:opacity .25s}
+.gtile.recall>span:not(.pkb):not(.blob){opacity:0;transition:opacity .25s}
 .gtile.recall .blob{opacity:0;transition:opacity .3s}
 @keyframes trecall{0%{filter:none;transform:scale(1.18)}35%{filter:brightness(0) invert(1) drop-shadow(0 0 5px var(--gc));transform:scale(1.18)}100%{filter:brightness(0) invert(1) drop-shadow(0 0 5px var(--gc));transform:scale(0)}}
 .gtile .tin{position:absolute;left:50%;top:44%;width:46%;height:auto;aspect-ratio:1;margin:-23% 0 0 -23%;border-width:2.5px;animation:tin .4s .3s cubic-bezier(.2,1.6,.4,1) both,twob .4s .78s ease-in-out}
 @keyframes tin{0%{transform:scale(0);filter:brightness(3)}60%{transform:scale(1.25);filter:brightness(2)}100%{transform:scale(1);filter:none}}
 @keyframes twob{0%,100%{transform:rotate(0)}30%{transform:rotate(-22deg)}70%{transform:rotate(22deg)}}
 .gbt{display:flex;justify-content:center;align-items:center;gap:5px;margin-bottom:4px}
-.gbt .tb{width:14px;height:14px;border-width:1.5px}
-.gbt .tb::after{border-width:1px}
+.gbt .pkb{width:14px;height:14px;border-width:1.5px}
+.gbt .pkb::after{border-width:1px}
 .gbar .gbt .tier{margin-bottom:0}
 
 .gtile.leave{animation:tleave .35s ease-in forwards}
@@ -7390,7 +7390,7 @@ function gIntro(){
       if(tok!==gTok||$('s-groups').hidden)return;
       if(i===8)profReact('hop');
       var pr=$('g-prof').getBoundingClientRect(),sx=pr.left+pr.width*0.78,sy=pr.top+pr.height*0.42,tr=tl.getBoundingClientRect(),ex=tr.left+tr.width/2,ey=tr.top+tr.height*0.44;
-      var o=el('span','tbx'),b=el('span','tb');o.appendChild(b);o.style.left=sx+'px';o.style.top=sy+'px';host.appendChild(o);
+      var o=el('span','tbx'),b=el('span','pkb');o.appendChild(b);o.style.left=sx+'px';o.style.top=sy+'px';host.appendChild(o);
       o.animate([{transform:'translateX(0)'},{transform:'translateX('+(ex-sx)+'px)'}],{duration:dur,easing:'linear',fill:'forwards'});
       var an=b.animate([{transform:'translateY(0) rotate(0deg)',easing:'cubic-bezier(.2,.7,.5,1)'},{transform:'translateY(-64px) rotate(300deg)',offset:.4,easing:'cubic-bezier(.5,0,.85,.5)'},{transform:'translateY('+(ey-sy)+'px) rotate(720deg)'}],{duration:dur,fill:'forwards'});
       an.onfinish=function(){
@@ -7409,7 +7409,7 @@ function gIntro(){
 }
 function gBar(g,anim){
   var d=el('div','gbar '+g[0]+(anim?' fresh':''));if(!anim)d.style.animation='none';
-  var gt=el('div','gbt');gt.appendChild(el('span','tb '+g[0]));gt.appendChild(el('span','tb '+g[0]));gt.appendChild(el('i','tier',GTIER[g[0]].n.toUpperCase()));gt.appendChild(el('span','tb '+g[0]));gt.appendChild(el('span','tb '+g[0]));d.appendChild(gt);
+  var gt=el('div','gbt');gt.appendChild(el('span','pkb '+g[0]));gt.appendChild(el('span','pkb '+g[0]));gt.appendChild(el('i','tier',GTIER[g[0]].n.toUpperCase()));gt.appendChild(el('span','pkb '+g[0]));gt.appendChild(el('span','pkb '+g[0]));d.appendChild(gt);
   d.appendChild(el('b','',g[1]));
   d.appendChild(el('span','',g[2].map(function(id){return DEX[id-1];}).join(', ')));
   return d;
@@ -7454,12 +7454,12 @@ function gSubmit(){
       if(r.done){labConfetti();setTimeout(function(){profReact('hop');},600);checkProgress(null);gLater(tok,2600,function(){profReact('hop');gSay(giftLine(r));});}
     };
     /* each one is called back into a ball of its group's kind, then the four balls fly up to the sorted row */
-    gLater(tok,340,function(){picked.forEach(function(id){var t=document.querySelector('.gtile[data-id="'+id+'"]');if(t){t.classList.add('recall');t.appendChild(el('span','tb '+g[0]+' tin'));}});});
+    gLater(tok,340,function(){picked.forEach(function(id){var t=document.querySelector('.gtile[data-id="'+id+'"]');if(t){t.classList.add('recall');t.appendChild(el('span','pkb '+g[0]+' tin'));}});});
     gLater(tok,1250,function(){
       var sv=$('g-solved').getBoundingClientRect(),host=$('g-throw');
       picked.forEach(function(id,k){
         var t=document.querySelector('.gtile[data-id="'+id+'"]'),bb=t&&t.querySelector('.tin');if(!bb)return;
-        var br=bb.getBoundingClientRect(),f=el('span','tb '+g[0]);
+        var br=bb.getBoundingClientRect(),f=el('span','pkb '+g[0]);
         f.style.position='absolute';f.style.left=br.left+'px';f.style.top=br.top+'px';f.style.width=br.width+'px';f.style.height=br.height+'px';host.appendChild(f);
         t.className='gtile gone';
         var tx=sv.left+sv.width/2+(k-1.5)*30-br.left-br.width/2,ty=sv.bottom+(sv.height?16:8)-br.top;
