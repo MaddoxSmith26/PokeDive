@@ -214,6 +214,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .seg.many{grid-template-columns:repeat(6,1fr);gap:6px}
 .seg.many button{padding:5px;border-radius:12px;display:grid;place-items:center}
 .seg.many button .ticon{width:36px;height:36px;margin:0}
+.seg button img.tyimg{border-radius:9px;object-fit:cover;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
 .seg.many .segcap{grid-column:1/-1;font-family:var(--display);font-size:9px;color:var(--accent);text-align:center;padding-top:2px}
 :root[data-gen] .divewrap{--tab:var(--gtab);--tabso:var(--gso)}
 :root[data-gen] .divewrap.l{--tab:var(--gtabl)}
@@ -2438,6 +2439,8 @@ var TICON={
   dark:['....#####...', '..#####.....', '.#####......', '.####.......', '#####.......', '#####.......', '#####.......', '######......', '.######....#', '.##########.', '..########..', '....#####...'],
   fairy:['.....##.....', '.....##.....', '....####....', '....####....', '..########..', '############', '############', '..########..', '....####....', '....####....', '.....##.....', '.....##.....']
 };
+var TYPEIMG='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/small/';
+var TYPEICON={normal:1,fighting:2,flying:3,poison:4,ground:5,rock:6,bug:7,ghost:8,steel:9,lava:10,ocean:11,forest:12,electric:13,psychic:14,ice:15,dragon:16,dark:17,fairy:18};
 function typeIcon(k){
   if(!TICON[k])return '<svg class="ticon" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="8" fill="'+SKINS[k].tc+'" stroke="rgba(255,255,255,.9)" stroke-width="1"/><text x="9" y="12" text-anchor="middle" font-size="6.5" font-weight="700" font-family="Rubik,sans-serif" fill="#fff">'+SKINS[k].n.slice(0,3).toUpperCase()+'</text></svg>';
   var g=TICON[k],r='';
@@ -3018,7 +3021,12 @@ function renderThemes(){
   var host=$(hid);if(!host)return;host.textContent='';host.classList.toggle('many',Object.keys(SKINS).length>3);
   Object.keys(SKINS).forEach(function(k){
     var b=el('button');b.type='button';b.setAttribute('aria-pressed',String(store.theme===k));
-    var sw=el('span');sw.innerHTML=typeIcon(k);b.appendChild(sw.firstChild);
+    /* the official type icon (Scarlet and Violet), with the drawn symbol as a fallback if it can't load */
+    (function(k,b){
+      var tid=TYPEICON[k],im=el('img','ticon tyimg');im.alt='';im.width=36;im.height=36;
+      im.onerror=function(){this.onerror=null;var sw=el('span');sw.innerHTML=typeIcon(k);if(this.parentNode)this.parentNode.replaceChild(sw.firstChild,this);};
+      if(tid){im.src=TYPEIMG+tid+'.png';b.appendChild(im);}else{var sw0=el('span');sw0.innerHTML=typeIcon(k);b.appendChild(sw0.firstChild);}
+    })(k,b);
     if(host.classList.contains('many')){b.setAttribute('aria-label',SKINS[k].n);b.title=SKINS[k].n;}else b.appendChild(document.createTextNode(SKINS[k].n));
     b.addEventListener('click',function(){setSkin(k);if(run){store.themesUsed[k]=1;save();}});
     host.appendChild(b);
