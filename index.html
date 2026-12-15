@@ -1200,7 +1200,7 @@ body.lab #scene,body.lab #fx{display:none}
       <div class="ddb">
         <details class="hq" open><summary><span>DAILY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Seven prompts a day, the same for everyone. Name a Pokémon that fits each prompt before the 25-second timer runs out.</p><div class="tiers" id="tier-legend"></div><p>The rarer your answer, the deeper you sink. Every point is 10 meters, and a perfect run reaches 7,000 m. Wrong answers bounce back, so keep guessing until time runs out.</p><p>Forms count when the question is about types, matchups, stats, size or Abilities. Naming the exact form, like Mega Charizard X or Wash Rotom, scores on that form&#39;s own rarity. The plain name still counts when only a form fits, one tier more common.</p><p>On Normal, colors and body shapes go by how a Pokémon looks. The official Pokédex color and shape tags are Legendary questions.</p><p>Legendary adds game questions (moves, abilities, items) and doubles your EXP. <span class="v2only">Your diver earns 1 EXP for every meter of a Daily Dive and evolves each time it reaches 2,500 EXP, even in the middle of a dive. EXP carries over from day to day.</span> Once the first prompt appears, leaving counts it as a miss.</p></div></details>
 <details class="hq v2only"><summary><span>SCENERIES AND DIVER BOXES</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>There are 18 sceneries, one for each type. Pick one with the type symbols above your divers. Only Pokémon of that type can dive there, and a dual-type Pokémon can dive in both of its sceneries.</p><p>Every meter of a Daily Dive also counts as EXP for that scenery&#39;s diver box. The box levels up at 2,000, 5,000, 10,000, 17,500 and 27,500 EXP, then every 12,500, and each level unlocks its next diver. Each box shows eight slots. With the button under the box you can swap any slot for another diver of that type, including Pokémon of that type from your PC.</p></div></details>
-        <details class="hq v2only"><summary><span>PC AND EXP</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Your divers and everything you catch or hatch live in one PC, so progress is shared between dives, raids and battles.</p><p>A Pokémon evolves every 2,500 EXP. Once its line is fully evolved, 7,000 more EXP unlocks the shiny for the whole line. Three Shiny-tier answers with a diver also unlock its shiny.</p><p>EXP comes from Daily Dives (1 per meter), Rival Battle wins (500 per knockout), Max Raid wins (1,000 to your partner) and duplicate catches or hatches (1,000).</p></div></details>
+        <details class="hq v2only"><summary><span>PC AND EXP</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Your divers and everything you catch or hatch live in one PC, so progress is shared between dives, raids and battles.</p><p>A Pokémon evolves every 2,500 EXP. Once its line is fully evolved, 7,000 more EXP unlocks the shiny for the whole line. Three Shiny-tier answers with a diver also unlock its shiny.</p><p>EXP comes from Daily Dives (1 per meter), Rival Battle wins (500 per knockout), Max Raid wins (1,000 to your partner) and catches or hatches of a Pokémon you already have (1,000). Every stage of an evolution family counts as the same Pokémon, so catching Archaludon when you have Duraludon gives Duraludon 1,000 EXP instead of a second entry.</p></div></details>
                 <details class="hq"><summary><span>UNLIMITED</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Random prompts with no daily limit, scored the same way as the Daily Dive. Pick which regions the prompts come from in the Regions dropdown.<span class="v2only"> Unlimited dives give no EXP.</span></p></div></details>
         <details class="hq"><summary><span>PARTY DIVE</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>2 to 4 players take turns on one device, each diving the same 7 prompts. If two or more players give the same answer, each of them drops one tier for it, so go for answers nobody else will think of.<span class="v2only"> Each player picks a diver from the current scenery&#39;s box. Party Dives give no EXP.</span></p></div></details>
         <details class="hq"><summary><span>MAX RAID</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hb"><p>Guess the day&#39;s Dynamax Pokémon in 6 tries. Each guess compares type, evolution stage, color, habitats and generation.</p><p>Green is a match, yellow is partly right, red is no match, and the arrows show whether the answer&#39;s stage or generation is higher or lower. A Max Potion adds a 7th guess and a Silph Scope reveals one clue. Pick a raid partner from your PC before your first guess. <span class="v2only">Winning gives it 1,000 EXP. Catching a Pokémon you already own gives that Pokémon 1,000 EXP instead.</span></p></div></details>
@@ -2852,7 +2852,24 @@ if(V2)(function(){
   SKINS.ocean.draw=drawOcean2;SKINS.lava.draw=drawLava2;SKINS.forest.draw=drawForest2;
   Object.keys(LU.X).forEach(function(th){LU.X[th].forEach(function(line,i){regDiver(th,line,null,i+1);});});
   if(!store.box||typeof store.box!=='object')store.box={};
-  Object.keys(store.box).forEach(function(th){if(Array.isArray(store.box[th]))store.box[th].forEach(regCustom);else delete store.box[th];});
+  /* one diver per evolution family in a box: drop extra PC divers from a family already in that box */
+  Object.keys(store.box).forEach(function(th){
+    if(!Array.isArray(store.box[th])||!LINEUPS[th]){delete store.box[th];return;}
+    var fam={},kept=[];
+    LINEUPS[th].forEach(function(a){if(!a.custom)(EVO[a[0]]||[]).forEach(function(id){fam[id]=1;});});
+    store.box[th].forEach(function(e){
+      if(!e||!Array.isArray(e.line)||!e.line.length)return;
+      if(e.line.some(function(id){return fam[id];})){
+        var keep=kept.filter(function(k){return k.line.some(function(id){return e.line.indexOf(id)>=0;});})[0];
+        if(store.slots&&Array.isArray(store.slots[th]))store.slots[th]=store.slots[th].filter(function(k){return k!==e.k;});
+        if(store.avatar===e.k)store.avatar=keep?keep.k:'';
+        if(store.avatarBy&&store.avatarBy[th]===e.k)store.avatarBy[th]=keep?keep.k:'';
+        return;
+      }
+      e.line.forEach(function(id){fam[id]=1;});kept.push(e);
+    });
+    store.box[th]=kept;kept.forEach(regCustom);
+  });
 })();
 function rgb0(h){var n=parseInt(h.slice(1),16);return (0xff000000|((n&255)<<16)|(n&0xff00)|((n>>16)&255))>>>0;}
 if(!DIFFS[store.mode])store.mode='normal';
@@ -3068,12 +3085,15 @@ function renderBoxLine(){
   $('box-lv').textContent=SKINS[th].n+' box Lv '+lv+(locked?' · '+fmt(x)+' / '+fmt(boxNeed(lv))+' EXP to the next diver':' · every diver unlocked');
 }
 function boxEligible(th){
-  var ty=THEMETYPE[th],P=btPlayable(),out=[],have={};
+  var ty=THEMETYPE[th],out=[],have={};
   (LINEUPS[th]||[]).forEach(function(a){EVO[a[0]].forEach(function(id){have[id]=1;});});
-  Object.keys(P).map(Number).sort(function(a,b){return a-b;}).forEach(function(id){
-    if(have[id])return;if(btTypes(id).indexOf(ty)<0)return;out.push(id);
+  /* one tile per evolution family: Duraludon and Archaludon are the same Pokémon in your PC */
+  btPC().forEach(function(e){
+    if(btFamily(e.root).some(function(id){return have[id];}))return;
+    var fit=e.forms.filter(function(id){return btTypes(id).indexOf(ty)>=0;});if(!fit.length)return;
+    out.push(fit.indexOf(e.sel)>=0?e.sel:fit[fit.length-1]);
   });
-  return out;
+  return out.sort(function(a,b){return a-b;});
 }
 function boxLineFor(id){
   var P=btPlayable(),line=[id],x=id;
@@ -6482,7 +6502,7 @@ function raidFinal(r,a){
   var card=el('div','ans'),tile=el('div','tile');tile.appendChild(monImg(a,76));card.appendChild(tile);
   var info=el('div');info.appendChild(el('b','','#'+('000'+a.id).slice(-4)+' '+a.name));
   info.appendChild(el('small','',cap(a.t1)+(a.t2?' / '+cap(a.t2):'')+' type. Stage '+a.stage+', '+(a.full?'fully evolved':'not fully evolved')+'. '+cap(a.color)+'. '+a.habs.map(function(h){return HABS[h];}).join(' and ')+'. Gen '+a.gen+'.'));
-  info.appendChild(el('small','',r.won?(r.dup?'You already had '+a.name+', so it gained '+fmt(DUPXP)+' EXP. '+r.dup.note:'Added to your Pokédex as a Raid catch.'):'Not added to your Pokédex.'));
+  info.appendChild(el('small','',r.won?(r.dup?'You already had '+(r.dup.of||a.name)+', so it gained '+fmt(DUPXP)+' EXP. '+r.dup.note:'Added to your Pokédex as a Raid catch.'):'Not added to your Pokédex.'));
   card.appendChild(info);end.appendChild(card);
   if(r.won&&r.partner&&r.pgain){var pg=el('div','pgain'),pim=el('img','px');pim.alt='';btFront(pim,r.pgain.evo||r.partner.id,!r.pgain.evo&&r.partner.sh);pg.appendChild(pim);var pt=el('div');pt.appendChild(el('b','',btName(r.partner.id)+' '+RAIDTXT));pt.appendChild(el('span','',r.pgain.note));pg.appendChild(pt);end.appendChild(pg);}
   var cd=el('p','fine');cd.style.marginTop='12px';end.appendChild(cd);
@@ -6519,7 +6539,7 @@ function raidGuess(m){
       if(!st.last||st.last<r.date)st.last=r.date;
       if(st.streak>st.best)st.best=st.streak;
       if(r.g.length<=2)st.perfect=1;
-      if(V2&&btPlayable()[a.id])r.dup=btGain2(a.id,DUPXP);
+      if(V2)r.dup=btDup(a.id)||undefined;
       store.dex[a.id]=1;store.raidCaught[a.id]=1;
     }else st.streak=0;
   }
@@ -6943,6 +6963,9 @@ function btOwned(){
 }
 /* owning a form also lets you play as any earlier stage of it */
 function btPlayable(){var own=btOwned(),p={};for(var k in own){var id=+k;while(id&&!p[id]){p[id]=1;id=EVF[id-1];}}return p;}
+/* the PC entry a caught Pokémon belongs to, if you already have its family */
+function btHasFam(id){var r=btRoot(id),pc=btPC();for(var i=0;i<pc.length;i++)if(pc[i].root===r)return pc[i];return null;}
+function btDup(id){var e=btHasFam(id);if(!e)return null;var d=btGain2(e.sel,DUPXP);d.of=btName(e.sel);return d;}
 /* only one Legendary or Mythical Pokemon per team */
 function btLeg(id){return (parseInt(SPD.flag.charAt(id-1),32)&6)!==0;}
 function btLegRoot(r,by){var e=by[r];return !!(e&&e.forms.some(btLeg));}
@@ -8166,7 +8189,7 @@ function checkEggs(){
   if(!due.length)return;
   store.eggs=store.eggs.filter(function(e){return due.indexOf(e)<0;});
   due.forEach(function(e){
-    if(V2){if(btPlayable()[e.id])e.dup=btGain2(e.id,DUPXP);if(e.shiny)store.bt.shl[btRoot(e.id)]=1;}
+    if(V2){e.dup=btDup(e.id)||undefined;if(e.shiny)store.bt.shl[btRoot(e.id)]=1;}
     store.dex[e.id]=1;store.eggCaught[e.id]=Math.max(store.eggCaught[e.id]||0,e.shiny?2:1);});
   save();
   hatchQ=hatchQ.concat(due);
@@ -8192,7 +8215,7 @@ function hatchNext(){
     var h=$('hatch-h');h.textContent=DEX[e.id-1].toUpperCase()+' HATCHED!';
     if(e.shiny){h.appendChild(el('span','shy','SHINY'));
       [[12,18],[78,10],[86,62],[8,70],[48,2]].forEach(function(p,i){var s=el('span','hspark','✦');s.style.left=p[0]+'%';s.style.top=p[1]+'%';s.style.animationDelay=(i*0.22)+'s';stg.appendChild(s);});}
-    $('hatch-p').textContent='#'+('000'+e.id).slice(-4)+' '+DEX[e.id-1]+' was added to your Pokédex'+(e.shiny?' as a shiny Egg hatch.':' as an Egg hatch.')+(e.dup?' You already had it, so it gained '+fmt(DUPXP)+' EXP. '+e.dup.note:'');
+    $('hatch-p').textContent='#'+('000'+e.id).slice(-4)+' '+DEX[e.id-1]+' was added to your Pokédex'+(e.shiny?' as a shiny Egg hatch.':' as an Egg hatch.')+(e.dup?' You already had '+(e.dup.of?e.dup.of:'it')+', so it gained '+fmt(DUPXP)+' EXP. '+e.dup.note:'');
     var ok=$('hatch-ok');ok.hidden=false;ok.textContent=hatchQ.length?'Next egg':'Nice!';try{ok.focus();}catch(err){}
   });
 }
