@@ -2400,7 +2400,9 @@ function badgeSVG(b){
 
 /* ================= STORAGE ================= */
 /* ?beta=1 opens a test copy: it plays on its own copy of the save, never syncs, and runs the next save format (V2) */
-var BETA=/[?&]beta=1(&|$)/.test(location.search),V2=BETA;
+var BETA=/[?&]beta=1(&|$)/.test(location.search);
+/* the new collection system (EXP, 18 sceneries, diver boxes) is on for everyone from local midnight, Dec 15 2026; the beta copy has it already */
+var V2_FROM=new Date(2026,11,15).getTime(),V2=BETA||Date.now()>=V2_FROM;
 var KEY=BETA?'pokedive.beta':'pokedive.v1';
 if(V2){
   document.documentElement.setAttribute('data-v2','1');
