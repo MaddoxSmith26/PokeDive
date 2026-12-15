@@ -2476,6 +2476,8 @@ function badgeSVG(b){
 var BETA=/[?&]beta=1(&|$)/.test(location.search);
 /* the new collection system (EXP, 18 sceneries, diver boxes) is on for everyone from local midnight, Dec 15 2026; the beta copy has it already */
 var V2_FROM=new Date(2026,11,15).getTime(),V2=BETA||Date.now()>=V2_FROM;
+/* a save that has already been upgraded (synced from a device that is past midnight) always runs on the new system, so its EXP is never read as wins */
+if(!V2){try{var pk0=JSON.parse(localStorage.getItem('pokedive.v1')||'null');if(pk0&&pk0.ver>=2)V2=true;}catch(e){}}
 var KEY=BETA?'pokedive.beta':'pokedive.v1';
 if(V2){
   document.documentElement.setAttribute('data-v2','1');
