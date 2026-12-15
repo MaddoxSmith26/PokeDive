@@ -36,3 +36,11 @@ Shape work (Normal): merged groups: four legs; two legs (official bipedal + huma
   - bug, spider or crab body = 14 + (13 and Bug type)
 - Build plan: alt-form entities (types/stats from PokeAPI pokemon.csv ids > 10000) with XD arrays extended; broad species name accepted via a form but one tier more common than naming the form; new prompt families (evolution method N broad / L specific, families, type by stage, region by stage, unique type combo / Ability for L, forms); global-deck scheduler, at most 2 per group per day, about a month before a repeat; DAILY_EPOCH5 with seed 'pd5|'; delete retired prompts.
 - Normal needs 210+ prompts for a 30-day gap: move resists/immune matchups to Legendary, add type-by-stage and region-by-stage.
+
+## Built (Dec 15, 2026): v5 question sets, live from the Dec 16 daily
+- Build: `python3 gen5.py` (needs /tmp/pk CSVs) writes q5d.js; `python3 apply5.py [index.html]` patches the game with q5d.js + q5.js (new prompts) + q5b.js (membership and scheduler).
+- New epoch DAILY_EPOCH5 '2026-12-16', seeds 'pd5|' and 'pokedive5|'. Epochs 1 to 4 untouched (checked: Nov 20 to Dec 15 dailies identical before and after).
+- Prompts carry s5 (N/L) and g5 (group). Normal 245 prompts in 13 groups, Legendary 565 in 18 groups.
+- Alternate forms: 152 (93 Megas incl. Legends Z-A, 2 Primals, 57 others), kept in ALT, not ENT. Count on prompts flagged p.alts. Plain species name counts through a form, one tier more common (P.broad).
+- Scheduler: stride credit per group, rate = size/30 capped (0.6 when there are plenty of prompts), block-shuffled decks. 120-day check: Normal min gap 25 days, Legendary 30.
+- Retired from v5: last place prompt, old in* lists (replaced by bo*), official color/shape on Normal (now Legendary 'tags'), resists/immune on Normal (now Legendary 'matchup2').
