@@ -889,6 +889,72 @@ body.lab #scene,body.lab #fx{display:none}
 .gtile span{font-family:var(--display);font-size:clamp(6px,1.9vw,8px);line-height:1.45;text-align:center;overflow-wrap:anywhere;max-width:100%}
 .gtile[aria-pressed="true"]{background:#2a3b4f;border-color:#2a3b4f;color:#fff;transform:translateY(-5px);box-shadow:0 8px 0 #12202e}
 .gtile.shake{animation:tshake .45s linear}
+/* raid: pixel den backdrop and the catch */
+:root[data-v2] .den{background:none;border-color:transparent;overflow:visible;max-height:none}
+:root[data-v2] .den-bg{display:none}
+:root[data-v2] .den-flash{background:radial-gradient(ellipse at 66% 50%,#ff1f3d 0,rgba(255,31,61,.5) 40%,rgba(255,31,61,0) 72%);inset:-20% -6%}
+:root[data-v2] .den .mote{display:none}
+:root[data-v2] .ball{z-index:2;box-shadow:inset -3px -3px 0 rgba(0,0,0,.28),inset 2px 2px 0 rgba(255,255,255,.4)}
+:root[data-v2] .ball.charge{animation:bcharge .7s ease-out forwards}
+:root[data-v2] .ball.throw{animation:bthrow2 .8s cubic-bezier(.3,.1,.6,1) forwards}
+:root[data-v2] .ball.open{left:64%;top:10%;transform:scale(2.3);animation:bopen .8s ease-out forwards}
+:root[data-v2] .ball.drop{left:64%;top:10%;animation:bdrop2 .9s ease-in forwards}
+:root[data-v2] .ball.rest{left:64%;top:70%;transform:scale(1.2)}
+:root[data-v2] .ball.wobble{animation:bwobble2 .55s ease-in-out}
+:root[data-v2] .ball.shut{animation:bshut2 .6s ease-out}
+:root[data-v2] .ball.caught{box-shadow:inset -3px -3px 0 rgba(0,0,0,.28),inset 2px 2px 0 rgba(255,255,255,.4),0 0 12px 3px rgba(255,216,77,.7)}
+@keyframes bcharge{0%{transform:scale(.2);filter:brightness(3)}55%{transform:scale(2.7);filter:brightness(1.8) drop-shadow(0 0 12px #ff4f8b)}100%{transform:scale(2.3);filter:drop-shadow(0 0 8px #ff4f8b)}}
+@keyframes bthrow2{0%{left:18%;top:62%;transform:scale(2.3) rotate(0)}50%{left:40%;top:-4%}100%{left:64%;top:10%;transform:scale(2.3) rotate(-720deg)}}
+@keyframes bopen{0%{filter:none}15%{filter:brightness(4) drop-shadow(0 0 16px #fff)}100%{filter:brightness(1.5) drop-shadow(0 0 10px #ff4f8b)}}
+@keyframes bdrop2{0%{top:10%;transform:scale(2.3);filter:brightness(3)}45%{top:70%;transform:scale(1.3,1);filter:none}62%{top:50%;transform:scale(1.2)}80%{top:70%;transform:scale(1.28,1.05)}90%{top:63%;transform:scale(1.2)}100%{top:70%;transform:scale(1.2)}}
+@keyframes bwobble2{0%,100%{transform:scale(1.2) rotate(0)}25%{transform:scale(1.2) rotate(-30deg) translateX(-4px)}75%{transform:scale(1.2) rotate(30deg) translateX(4px)}}
+@keyframes bshut2{0%{filter:brightness(4);transform:scale(1.6)}100%{filter:none;transform:scale(1.2)}}
+:root[data-v2] .cbeam{position:absolute;left:50%;top:22%;width:36%;height:58%;opacity:0;pointer-events:none;z-index:1;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,#fff 0,rgba(255,170,200,.9) 25%,rgba(255,60,120,.55) 70%,rgba(255,60,120,0) 100%)}
+:root[data-v2] .cbeam.on{animation:cbeam .9s ease-out forwards}
+@keyframes cbeam{0%{opacity:0;transform:scaleX(.2)}15%{opacity:1;transform:scaleX(1)}30%,50%,70%{opacity:.75}40%,60%{opacity:1}100%{opacity:0;transform:scaleX(.15)}}
+:root[data-v2] .boss-s.energy img.revealed{filter:brightness(0) invert(1) drop-shadow(0 0 8px #ff4f8b);animation:none}
+:root[data-v2] .boss-s.sucked{transform:translate(-3%,-56%) scale(0);opacity:0;transition:transform .5s ease-in,opacity .15s .4s}
+:root[data-v2] #raid-stars{position:absolute;inset:0;pointer-events:none;z-index:3}
+:root[data-v2] #raid-stars i{position:absolute;font-style:normal;line-height:1;transform:translate(-50%,-50%)}
+:root[data-v2] #raid-stars .st{color:#ffd84d;font-size:20px;text-shadow:0 0 6px #ffb000,0 2px 0 #7a4a00;animation:cstar .9s cubic-bezier(.2,.7,.4,1) forwards}
+:root[data-v2] #raid-stars .sp{color:#fff;font-size:9px;text-shadow:0 0 5px #ff8ab8;animation:cspark .7s ease-out forwards}
+:root[data-v2] #raid-stars .tk{color:#fff;font-size:12px;text-shadow:0 0 5px #fff;animation:cspark .45s ease-out forwards}
+:root[data-v2] #raid-stars .du{width:14px;height:8px;border-radius:50%;background:rgba(255,200,220,.55);animation:cdust .5s ease-out forwards}
+@keyframes cstar{0%{transform:translate(-50%,-50%) scale(.2) rotate(0);opacity:1}40%{transform:translate(calc(-50% + var(--dx)*.7),calc(-50% + var(--dy))) scale(1.2) rotate(140deg);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)*.2 + 26px)) scale(.7) rotate(300deg);opacity:0}}
+@keyframes cspark{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1);opacity:0}}
+@keyframes cdust{0%{transform:translate(-50%,-50%) scale(.4);opacity:.9}100%{transform:translate(calc(-50% + var(--dx)),-90%) scale(1.8);opacity:0}}
+:root[data-v2] #den .den-msg{top:38px;bottom:auto}
+:root[data-v2] #s-raid .bar h2{color:#fff;text-shadow:0 2px 0 #1a0510}
+/* professor's groups: thrown balls and recalls */
+#g-throw{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.tb{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #1b2a3a;position:relative;overflow:hidden;flex:none;box-sizing:border-box;
+  background:linear-gradient(180deg,#ee3d2f 0 44%,#1b2a3a 44% 56%,#fff 56%)}
+.tb::after{content:"";position:absolute;left:50%;top:50%;width:30%;height:30%;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:1.5px solid #1b2a3a;box-sizing:border-box}
+.tb.G{background:linear-gradient(180deg,transparent 0 44%,#1b2a3a 44% 56%,#fff 56%),linear-gradient(90deg,#3b7fe0 0 16%,#ee3d2f 16% 32%,#3b7fe0 32% 68%,#ee3d2f 68% 84%,#3b7fe0 84%)}
+.tb.U{background:linear-gradient(180deg,transparent 0 44%,#1b2a3a 44% 56%,#fff 56%),linear-gradient(90deg,#2a2a2a 0 20%,#f5c518 20% 38%,#2a2a2a 38% 62%,#f5c518 62% 80%,#2a2a2a 80%)}
+.tb.M{background:linear-gradient(180deg,transparent 0 44%,#1b2a3a 44% 56%,#fff 56%),radial-gradient(circle at 20% 22%,#ff7ad0 0 10%,transparent 11%),radial-gradient(circle at 80% 22%,#ff7ad0 0 10%,transparent 11%),#8a4fd8}
+.tbx{position:absolute;margin:-11px 0 0 -11px}
+.tflash{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(#fff 0 32%,rgba(255,255,255,.65) 48%,rgba(255,255,255,0) 70%);animation:tflash .42s ease-out forwards}
+@keyframes tflash{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.gtile{position:relative}
+.gtile.wait,.gtile.gone{visibility:hidden}
+.gtile.unveil{animation:tunveil .42s cubic-bezier(.2,1.5,.4,1) both}
+.gtile.unveil img{animation:tunvimg .55s ease-out both}
+@keyframes tunveil{0%{transform:scale(.25);opacity:0}100%{transform:none;opacity:1}}
+@keyframes tunvimg{0%,45%{filter:brightness(0) invert(1)}100%{filter:none}}
+.gtile.recall img{animation:trecall .42s ease-in forwards}
+.gtile.recall>span:not(.tb):not(.blob){opacity:0;transition:opacity .25s}
+.gtile.recall .blob{opacity:0;transition:opacity .3s}
+@keyframes trecall{0%{filter:none;transform:scale(1.18)}35%{filter:brightness(0) invert(1) drop-shadow(0 0 5px var(--gc));transform:scale(1.18)}100%{filter:brightness(0) invert(1) drop-shadow(0 0 5px var(--gc));transform:scale(0)}}
+.gtile .tin{position:absolute;left:50%;top:44%;width:46%;height:auto;aspect-ratio:1;margin:-23% 0 0 -23%;border-width:2.5px;animation:tin .4s .3s cubic-bezier(.2,1.6,.4,1) both,twob .4s .78s ease-in-out}
+@keyframes tin{0%{transform:scale(0);filter:brightness(3)}60%{transform:scale(1.25);filter:brightness(2)}100%{transform:scale(1);filter:none}}
+@keyframes twob{0%,100%{transform:rotate(0)}30%{transform:rotate(-22deg)}70%{transform:rotate(22deg)}}
+.gbt{display:flex;justify-content:center;align-items:center;gap:5px;margin-bottom:4px}
+.gbt .tb{width:14px;height:14px;border-width:1.5px}
+.gbt .tb::after{border-width:1px}
+.gbar .gbt .tier{margin-bottom:0}
+
 .gtile.leave{animation:tleave .35s ease-in forwards}
 .gbtns{display:flex;gap:8px}
 .gbtns button{flex:1;padding:13px 6px;border-radius:999px;border:2px solid #1b2a3a;background:#fff;color:#1b2a3a;font-weight:600;font-size:14px}
@@ -1048,6 +1114,7 @@ body.lab #scene,body.lab #fx{display:none}
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="g-throw" aria-hidden="true"></div>
 
 <div id="app">
   <!-- HOME -->
@@ -1308,7 +1375,7 @@ body.lab #scene,body.lab #fx{display:none}
       <div class="pips" id="raid-pips" aria-label="Shields left"></div>
       <div class="boss" id="raid-boss"><div class="boss-s" id="raid-boss-s"><img id="raid-boss-img" alt=""></div><div class="cloud" id="raid-cloud" aria-label="A Dynamax Pokémon hidden in a storm cloud"></div></div>
       <div class="partner" id="raid-partner"><img id="raid-partner-img" alt=""></div>
-      <div class="ball" id="raid-ball" hidden></div>
+      <div class="cbeam" id="raid-beam"></div><div class="ball" id="raid-ball" hidden></div><div id="raid-stars" aria-hidden="true"></div>
       <canvas class="den-fx" id="den-fx" aria-hidden="true"></canvas>
       <div class="den-move" id="den-move" aria-live="polite"></div>
       <div class="den-flash" id="den-flash"></div>
@@ -2935,6 +3002,7 @@ function resize(){
 window.addEventListener('resize',resize);
 function drawParticles(boost){
   cx.clearRect(0,0,W,H);
+  if(sceneMode==='raid')return;
   var kind=skin.part;
   for(var i=0;i<parts.length;i++){
     var b=parts[i];
@@ -4601,8 +4669,57 @@ function drawGen(t,g){
   }
   sctx.putImageData(SC.img,0,0);
 }
+/* ================= MAX RAID: pixel den, behind the whole screen and inside the den box ================= */
+var sceneMode='',RD=null;
+function rdInit(){
+  RD={sky:pal('#07030c','#12061a','#240a28','#3e0c30','#641038','#921a42','#c22c50','#ee4c6e','#ff8aa6'),rock:pal('#32182a','#24101e','#180a14','#0e060c'),edge:rgb0('#8a2e5a'),
+    beam:pal('#ffffff','#ffd6e4','#ff86b0','#e23c70','#8a1840'),cry:pal('#ffd0e2','#ff5a94','#a8184e'),ember:pal('#ffd6e4','#ff5a8a'),bolt:rgb0('#fff0f6'),floor:pal('#2a1222','#1c0b18','#44203a'),
+    gem:mkStamp(['..a..','.ab..','.abc.','aabc.','abbcc','abccc'],{a:'#ffd0e2',b:'#ff5a94',c:'#a8184e'}),den:null};
+}
+function raidScene(t){
+  if(!RD)rdInit();
+  /* the scene is pinned to the den area of the page, so it scrolls with it */
+  var G=RD,buf=SC.buf,PW=SC.PW,PH=SC.PH,rc=$('den').getBoundingClientRect(),kx=PW/Math.max(1,window.innerWidth),ky=PH/Math.max(1,window.innerHeight);
+  var vx=(rc.left+rc.width*0.68)*kx,vy=(rc.top+rc.height*0.2)*ky,fl=Math.round((rc.top+rc.height*0.83)*ky),oy=Math.round(rc.top*ky),cy=(rc.top-108)*ky,SL=PH*0.045,reach=PH*0.6;
+  var fs=Math.floor(t*4),flash=(fs%13===0||fs%19===6),bseed=fs*7,bw=5*(1+0.18*Math.sin(t*5)),eye=8,pool=PW*0.3;
+  for(var r=0;r<PH;r++){
+    var row=r*PW,by=(r&3)*4,w=r-oy,wl=PW*0.1*(0.55+vn1(w/15,3)*0.9)+(vn1(w/4,4)-0.5)*4,wr=PW-(PW*0.1*(0.55+vn1(w/17,5)*0.9)+(vn1(w/4,6)-0.5)*4),deep=r-fl;
+    for(var x=0;x<PW;x++){
+      var b=BAYER[by+(x&3)],c,s,dx=x-vx,ad=dx<0?-dx:dx;
+      if(deep>=-vn1(x/6,11)*3){
+        /* the den floor, then rock below it */
+        var fv=vn2(x/5,w/3,12)+b*0.2;c=deep>14?G.rock[fv<0.4?3:fv<0.8?2:1]:G.floor[fv<0.45?1:fv<0.85?0:2];
+        var ex=dx/pool,ey=(deep-3)/4,ed=ex*ex+ey*ey;
+        if(ed<1)c=ed<0.2?G.beam[1]:ed<0.5?G.beam[2]:b<1.1-ed?G.beam[3]:c;
+        else if(Math.abs(vn2(x/7,w/4,13)-0.5)<0.022)c=G.beam[(Math.floor(t*3)+x)&7?4:3];
+        else if(deep>10&&(s=cst(G.gem,x,w+4000,19,25,3,0.3)))c=((Math.floor(x/19)+Math.floor(w/25)+Math.floor(t*1.5))%4===0&&s===G.gem.d[2])?G.beam[0]:s;
+      }else if(r<cy+SL*(0.3+1.7*vn1(x/6,9))+(((x%11)<3)?SL*1.3*hsh(Math.floor(x/11),10):0)){
+        c=G.rock[vn2(x/4,w/4,14)<0.5?2:3];
+      }else{
+        var dy=(r-vy)*1.35,rad=Math.sqrt(dx*dx+dy*dy),ang=Math.atan2(dy,dx)+rad*0.045-t*0.35;
+        var v=vn2(Math.cos(ang)*2.6+rad/13,Math.sin(ang)*2.6-t*0.25,7)*0.65+vn2(x/9+t*0.12,w/7-t*0.05,8)*0.35,gl=1-rad/reach;
+        var k=Math.floor((v*0.62+(gl>0?gl:0)*0.6)*9+b-0.5);c=G.sky[k<0?0:k>8?8:k];
+        if(rad<eye)c=G.beam[rad<eye*0.45?0:rad<eye*0.75?1:2];
+        if(flash&&r>vy){var lx=vx+(hsh(bseed,2)-0.5)*PW*0.7+(vn1(w/4,bseed)-0.5)*26;if(Math.abs(x-lx)<1)c=G.bolt;else if(b<0.1)c=G.sky[7];}
+        if(r>vy){if(ad<bw*0.35)c=G.beam[0];else if(ad<bw*0.7)c=G.beam[1];else if(ad<bw)c=G.beam[((r+Math.floor(t*30))&3)<2?2:3];else if(ad<bw*3.2&&b<0.62-ad/(bw*5.2))c=G.beam[3];else if(ad<bw*6&&b<0.22-ad/(bw*30))c=G.beam[4];}
+        if(hsh(x,w+Math.floor(t*11))<0.0045)c=G.ember[b<0.5?0:1];
+      }
+      if(x<wl||x>wr){var rv=vn2(x/5,w/6,15)+(b-0.5)*0.2;c=G.rock[rv<0.3?3:rv<0.55?2:rv<0.85?1:0];
+        if((x<wl&&x>wl-1.6)||(x>wr&&x<wr+1.6))c=G.edge;
+        if((s=cst(G.gem,x,w+4000,17,23,3,0.32)))c=((Math.floor(x/17)+Math.floor(w/23)+Math.floor(t*1.5))%4===0&&s===G.gem.d[2])?G.beam[0]:s;}
+      buf[row+x]=c;
+    }
+  }
+  sctx.putImageData(SC.img,0,0);
+}
+function raidStar(cls,ch,x,y,dx,dy,ms){
+  var h=$('raid-stars'),i=el('i',cls,ch);i.style.left=x+'%';i.style.top=y+'%';i.style.setProperty('--dx',dx+'px');i.style.setProperty('--dy',dy+'px');h.appendChild(i);
+  setTimeout(function(){if(i.parentNode)i.parentNode.removeChild(i);},ms||1000);
+}
+
 function drawScene(t){
   if(!SC.buf)return;
+  if(sceneMode==='raid'){raidScene(t);return;}
   if(skin.draw){skin.draw(t);return;}
   if(skin.gen)drawGen(t,skin.gen);else if(store.theme==='lava')drawFire(t);else if(store.theme==='forest')drawGrass(t);else drawWater(t);
 }
@@ -4660,6 +4777,7 @@ var SCREENS=['start','profile','battle','raid','groups','party','pass','play','r
 function show(name){
   SCREENS.forEach(function(s){$('s-'+s).hidden=(s!==name);});
   document.body.classList.toggle('lab',name==='groups');
+  sceneMode=(V2&&name==='raid')?'raid':'';if(name!=='groups'&&$('g-throw'))$('g-throw').textContent='';
   $('lane').hidden=(name!=='play');
 }
 function total(res){return res.reduce(function(s,r){return s+r.p;},0);}
@@ -6411,7 +6529,7 @@ function renderRaid(){
   bi.onerror=function(){this.onerror=null;this.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2c5 0 9 4 9 9 0 3-1 5-3 7l1 4-5-2-2 1-2-1-5 2 1-4c-2-2-3-4-3-7 0-5 4-9 9-9z" fill="'+TYPECOL[TYPEKEYS.indexOf(a.t1)]+'"/></svg>');};
   bi.dataset.src=SPR+a.id+'.png';bi.dataset.name=a.name;
   raidPartner();raidPips(MAXG(r)-(r.won?r.g.length-1:r.g.length));raidScopeRender(r,a);raidItemsRender(r);
-  var ball=$('raid-ball');ball.hidden=true;ball.className='ball';
+  var ball=$('raid-ball');ball.hidden=true;ball.className='ball';$('raid-beam').className='cbeam';$('raid-stars').textContent='';
   var msg=$('raid-msg');msg.hidden=true;
   /* table */
   var tb=$('raid-table');tb.textContent='';
@@ -6474,7 +6592,7 @@ function raidFinal(r,a){
   $('raid-entry').hidden=true;
   raidReveal();
   $('raid-boss-s').className='boss-s captured';
-  var ball=$('raid-ball');ball.hidden=!r.won;ball.className='ball rest';
+  var ball=$('raid-ball');ball.hidden=!r.won;ball.className='ball rest'+(r.won?' caught':'');
   var msg=$('raid-msg');msg.hidden=false;msg.textContent=r.won?'Gotcha! '+a.name+' was caught!':a.name+' fled the den...';
   var end=$('raid-end');end.textContent='';end.hidden=false;
   end.appendChild(el('div','rhead '+(r.won?'win':'lose'),r.won?'RAID WON IN '+r.g.length+(r.g.length===1?' GUESS':' GUESSES'):'RAID FAILED AFTER '+r.g.length+' GUESSES'));
@@ -6651,7 +6769,7 @@ function moveFrame(now){
   else{ctx.clearRect(0,0,MV.c.width,MV.c.height);MV.hitT=0;}
 }
 
-function raidWin(tok,r,a){
+function raidWinOld(tok,r,a){
   $('raid-entry').hidden=true;
   var o=calm?0:1000;
   raidMove(1.6,function(){$('den').className='den shake';});
@@ -6662,6 +6780,29 @@ function raidWin(tok,r,a){
   raidLater(tok,o+3150,function(){$('raid-ball').className='ball rest wobble';});
   raidLater(tok,o+5350,function(){$('raid-ball').className='ball rest shut';});
   raidLater(tok,o+5800,function(){raidBusy=false;raidFinal(r,a);raidStatsRender();checkProgress(null);});
+}
+function raidWin(tok,r,a){
+  if(!V2)return raidWinOld(tok,r,a);
+  $('raid-entry').hidden=true;
+  var o=calm?0:1000,ball=$('raid-ball'),bs=$('raid-boss-s');
+  raidMove(1.6,function(){$('den').className='den shake';});
+  raidLater(tok,o+300,raidReveal);
+  raidLater(tok,o+1000,function(){bs.className='boss-s small';});
+  /* the ball swells to Dynamax size, flies over and pulls the Pokémon in as red light */
+  raidLater(tok,o+1800,function(){ball.hidden=false;ball.className='ball charge';});
+  raidLater(tok,o+2500,function(){ball.className='ball throw';});
+  raidLater(tok,o+3300,function(){ball.className='ball open';$('raid-beam').className='cbeam on';bs.className='boss-s small energy';$('den-flash').className='den-flash';void $('den-flash').offsetWidth;$('den-flash').className='den-flash on';});
+  raidLater(tok,o+3650,function(){bs.className='boss-s energy sucked';});
+  raidLater(tok,o+4200,function(){ball.className='ball drop';});
+  raidLater(tok,o+4610,function(){raidStar('du','',66,86,-16,0,500);raidStar('du','',72,86,16,0,500);});
+  [0,1,2].forEach(function(n){raidLater(tok,o+5400+n*800,function(){ball.className='ball rest';void ball.offsetWidth;ball.className='ball rest wobble';raidStar('tk','✦',n%2?74:63,66,n%2?8:-8,-10,450);});});
+  raidLater(tok,o+7800,function(){
+    ball.className='ball rest shut caught';
+    [[-44,-46],[0,-62],[44,-46]].forEach(function(d){raidStar('st','★',68.5,72,d[0],d[1],950);});
+    for(var q=0;q<10;q++){var an=q/10*6.283;raidStar('sp','✦',68.5,76,Math.cos(an)*46,Math.sin(an)*30,700);}
+    var msg=$('raid-msg');msg.hidden=false;msg.textContent='Gotcha! '+a.name+' was caught!';
+  });
+  raidLater(tok,o+8900,function(){raidBusy=false;raidFinal(r,a);raidStatsRender();checkProgress(null);});
 }
 function raidLose(tok,r,a){
   $('raid-entry').hidden=true;
@@ -7635,6 +7776,7 @@ function renderGroups(){
   gRender(false);
   groupsStatsRender();
   $('s-groups').scrollTop=0;
+  if(V2&&!calm&&!r.done&&!r.guesses.length&&!r.solved.length&&!r.intro){r.intro=1;save();gIntro();}
 }
 function gRender(animateLast){
   var r=groupsState(groupsDate),pz=groupsPuzzle(r.date);
@@ -7653,9 +7795,38 @@ function gRender(animateLast){
   gBalls(4-r.mistakes,false);gButtons();
   if(r.done)gFinal(r,pz);else{$('g-end').hidden=true;}
 }
+/* the professor throws out sixteen Poké Balls and each one opens on its tile */
+function gIntro(){
+  var tiles=Array.prototype.slice.call(document.querySelectorAll('#g-grid .gtile'));if(!tiles.length)return;
+  var tok=gTok,host=$('g-throw'),step=75,dur=540;
+  gBusy=true;gButtons();host.textContent='';
+  tiles.forEach(function(tl){tl.classList.add('wait');});
+  profReact('hop');
+  tiles.forEach(function(tl,i){
+    setTimeout(function(){
+      if(tok!==gTok||$('s-groups').hidden)return;
+      if(i===8)profReact('hop');
+      var pr=$('g-prof').getBoundingClientRect(),sx=pr.left+pr.width*0.78,sy=pr.top+pr.height*0.42,tr=tl.getBoundingClientRect(),ex=tr.left+tr.width/2,ey=tr.top+tr.height*0.44;
+      var o=el('span','tbx'),b=el('span','tb');o.appendChild(b);o.style.left=sx+'px';o.style.top=sy+'px';host.appendChild(o);
+      o.animate([{transform:'translateX(0)'},{transform:'translateX('+(ex-sx)+'px)'}],{duration:dur,easing:'linear',fill:'forwards'});
+      var an=b.animate([{transform:'translateY(0) rotate(0deg)',easing:'cubic-bezier(.2,.7,.5,1)'},{transform:'translateY(-64px) rotate(300deg)',offset:.4,easing:'cubic-bezier(.5,0,.85,.5)'},{transform:'translateY('+(ey-sy)+'px) rotate(720deg)'}],{duration:dur,fill:'forwards'});
+      an.onfinish=function(){
+        if(o.parentNode)o.parentNode.removeChild(o);
+        if(tok!==gTok)return;
+        var f=el('span','tflash');f.style.left=ex+'px';f.style.top=ey+'px';host.appendChild(f);setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f);},450);
+        tl.classList.remove('wait');tl.classList.add('unveil');
+      };
+    },380+i*step);
+  });
+  setTimeout(function(){
+    if(tok!==gTok)return;
+    tiles.forEach(function(tl){tl.classList.remove('wait','unveil');});
+    gBusy=false;gButtons();
+  },380+16*step+dur+600);
+}
 function gBar(g,anim){
   var d=el('div','gbar '+g[0]+(anim?' fresh':''));if(!anim)d.style.animation='none';
-  d.appendChild(el('i','tier',GTIER[g[0]].n.toUpperCase()));
+  var gt=el('div','gbt');gt.appendChild(el('span','tb '+g[0]));gt.appendChild(el('span','tb '+g[0]));gt.appendChild(el('i','tier',GTIER[g[0]].n.toUpperCase()));gt.appendChild(el('span','tb '+g[0]));gt.appendChild(el('span','tb '+g[0]));if(!V2)Array.prototype.slice.call(gt.querySelectorAll('.tb')).forEach(function(x){gt.removeChild(x);});d.appendChild(gt);
   d.appendChild(el('b','',g[1]));
   d.appendChild(el('span','',g[2].map(function(id){return DEX[id-1];}).join(', ')));
   return d;
@@ -7694,12 +7865,30 @@ function gSubmit(){
     picked.forEach(function(id){var t=document.querySelector('.gtile[data-id="'+id+'"]');if(t){t.style.setProperty('--gc',GTIERCOL[g[0]]);t.classList.add('gfound');}});
     profReact('hop');
     gSay(r.done?'Amazing work! You sorted every group. My notes are finally in order!':SAY_RIGHT[(r.solved.length+r.date.length)%SAY_RIGHT.length].replace('{g}',g[1]));
-    gLater(tok,340,function(){picked.forEach(function(id){var t=document.querySelector('.gtile[data-id="'+id+'"]');if(t)t.className='gtile leave';});});
-    gLater(tok,720,function(){
+    var fin=function(){
       gSel=[];gBusy=false;gMsg('');gRender(true);
       var bars=document.querySelectorAll('#g-solved .gbar.fresh');if(bars.length)barSparks(bars[bars.length-1],g[0]);
       if(r.done){labConfetti();setTimeout(function(){profReact('hop');},600);checkProgress(null);gLater(tok,2600,function(){profReact('hop');gSay(giftLine(r));});}
+    };
+    if(!V2){
+      gLater(tok,340,function(){picked.forEach(function(id){var t=document.querySelector('.gtile[data-id="'+id+'"]');if(t)t.className='gtile leave';});});
+      gLater(tok,720,fin);
+      return;
+    }
+    /* each one is called back into a ball of its group's kind, then the four balls fly up to the sorted row */
+    gLater(tok,340,function(){picked.forEach(function(id){var t=document.querySelector('.gtile[data-id="'+id+'"]');if(t){t.classList.add('recall');t.appendChild(el('span','tb '+g[0]+' tin'));}});});
+    gLater(tok,1250,function(){
+      var sv=$('g-solved').getBoundingClientRect(),host=$('g-throw');
+      picked.forEach(function(id,k){
+        var t=document.querySelector('.gtile[data-id="'+id+'"]'),bb=t&&t.querySelector('.tin');if(!bb)return;
+        var br=bb.getBoundingClientRect(),f=el('span','tb '+g[0]);
+        f.style.position='absolute';f.style.left=br.left+'px';f.style.top=br.top+'px';f.style.width=br.width+'px';f.style.height=br.height+'px';host.appendChild(f);
+        t.className='gtile gone';
+        var tx=sv.left+sv.width/2+(k-1.5)*30-br.left-br.width/2,ty=sv.bottom+(sv.height?16:8)-br.top;
+        f.animate([{transform:'translate(0,0) scale(1) rotate(0deg)'},{transform:'translate('+tx+'px,'+ty+'px) scale(.5) rotate(360deg)'}],{duration:420,delay:k*40,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
+      });
     });
+    gLater(tok,1820,function(){$('g-throw').textContent='';fin();});
     return;
   }
   r.mistakes++;
