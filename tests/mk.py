@@ -1,0 +1,5 @@
+import re
+s=open('/home/claude/pokedive/index.html').read()
+H="var sceneMode='',RD=null;window.__T={store:function(){return store;},raidAnswer:function(){return raidAnswer(today());},pz:function(){return groupsPuzzle(today());},save:function(){save();},hit:function(){var k=Object.keys(TIERS).filter(function(x){return TIERS[x].p>0;}).sort(function(a,b){return TIERS[b].p-TIERS[a].p;})[1];if(state==='ask')settle({a:'Test',t:k,p:TIERS[k].p});return [state,run?run.res.length:-1];},nx:function(){if(state==='reveal')next();return state;},B:function(){return B;},q:function(){return btQ();},busy:function(){return btBusy;},setSkin:function(n){setSkin(n);},startBt:function(kind){B=kind==='daily'?btDaily():btSetup('free',today());var by=btPC();btPick=by.filter(function(e){return !e.forms.some(btLeg);}).slice(0,3).map(function(e){return e.root;});show('battle');btStart();return btPick;}};"
+t=s.replace("var sceneMode='',RD=null;",H,1);assert t!=s
+open('/tmp/bt/t.html','w').write(re.sub(r"var FBCONFIG=\{.*?\};","var FBCONFIG=null;",t,count=1,flags=re.S))
