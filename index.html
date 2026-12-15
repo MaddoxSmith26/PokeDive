@@ -926,7 +926,7 @@ body.lab #scene,body.lab #fx{display:none}
 @keyframes cdust{0%{transform:translate(-50%,-50%) scale(.4);opacity:.9}100%{transform:translate(calc(-50% + var(--dx)),-90%) scale(1.8);opacity:0}}
 :root[data-v2] #den .den-msg{top:38px;bottom:auto}
 :root[data-v2] #s-raid{--panel:rgba(46,8,28,.8);--panel-solid:#2c0a1e;--line:rgba(255,150,195,.32);--ink-dim:#f2c4d6;--accent:#ffd84d;--accent-ink:#1c1500;--accent-shadow:#b8900f}
-#raid-how{padding:0}
+#raid-how,#raid-statdd{padding:0}
 :root[data-v2] #s-raid .bar h2{color:#fff;text-shadow:0 2px 0 #1a0510}
 /* professor's groups: thrown balls and recalls */
 #g-throw{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
@@ -1412,12 +1412,14 @@ body.lab #scene,body.lab #fx{display:none}
       <p class="fine" style="margin-top:12px">Raids can be any Pokémon from #0001 to #1025. Six guesses (seven with a Max Potion), one raid a day. Gen 4 and later have no official habitat data, so their habitats follow their evolution line and types.</p>
       </div>
     </details>
-    <div class="panel sect">
-      <h2>Raid stats</h2>
+    <details class="panel sect dd" id="raid-statdd">
+      <summary><h2>Raid stats</h2><span class="sum" id="raid-statsum"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="ddb">
       <div class="stats two" id="raid-stats"></div>
       <h2 style="margin-top:14px">Guess distribution</h2>
       <div class="bars" id="raid-dist"></div>
-    </div>
+      </div>
+    </details>
   </section>
 
   <!-- PROFESSOR'S GROUPS -->
@@ -6522,7 +6524,7 @@ function renderRaid(){
   raidTok++;raidBusy=false;clearInterval(raidTimer);
   raidDate=today();
   var r=raidState(raidDate),a=raidAnswer(r.date);
-  show('raid');$('raid-how').open=!V2;
+  show('raid');$('raid-how').open=!V2;$('raid-statdd').open=!V2;
   /* den */
   var motes=$('den-motes');
   if(!motes.firstChild&&!calm){for(var i=0;i<14;i++){var m=el('span','mote');m.style.left=(8+Math.random()*84)+'%';m.style.top=(45+Math.random()*50)+'%';m.style.animationDelay=(Math.random()*4)+'s';m.style.animationDuration=(3+Math.random()*3)+'s';motes.appendChild(m);}}
@@ -6579,6 +6581,7 @@ function raidReveal(){
 function raidStatsRender(){
   var s=store.raidStats,host=$('raid-stats');host.textContent='';
   var lost=Math.max(0,s.played-s.wins);
+  $('raid-statsum').textContent=s.wins+' won, streak '+raidStreak();
   [[String(s.played),'Raids played'],[(s.played?Math.round(s.wins/s.played*100):0)+'%','Win rate'],[String(s.wins),'Raids won'],[String(lost),'Raids lost'],[String(raidStreak()),'Current streak'],[String(s.best),'Best streak']].forEach(function(x){
     var d=el('div','stat');d.appendChild(el('b','',x[0]));d.appendChild(el('span','',x[1]));host.appendChild(d);
   });
