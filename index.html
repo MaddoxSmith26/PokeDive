@@ -2972,6 +2972,14 @@ function buildGrid(host,selected,onPick,shinyFor,formFor){
     host.appendChild(b);
   });
 }
+/* one shiny switch per evolution family, shared by its divers in every dive box and its PC card */
+function shinyDivers(root){return AVATARS.map(function(a){return a[0];}).filter(function(k){return btRoot(EVO[k][0])===root;});}
+function shinySet(root,on){
+  var ch=false,put=function(m,k){if(!!m[k]!==on){m[k]=on;ch=true;}};
+  btFamily(root).forEach(function(id){put(store.bt.use,id);});
+  shinyDivers(root).forEach(function(k){put(store.shinyOn,k);});
+  return ch;
+}
 function mineShiny(id){return !!store.shinyOn[id]&&shinyReady(id);}
 /* evolved forms: unlocked only by evolving that diver during a solo dive */
 function formOpen(k){
@@ -2987,6 +2995,11 @@ function btSyncDivers(){
     if(isOpen(k)){var fo=Math.min(store.formsOpen[k]||0,line.length-1);for(var i=0;i<=fo;i++)if(!b.own[line[i]]){b.own[line[i]]=1;ch=true;}}
     if((store.shinyCount[k]||0)>=3){var r=btRoot(line[0]);if(!b.shl[r]){b.shl[r]=1;ch=true;}}
   });
+  /* shiny on in one place means on everywhere (older saves kept the dive box and the PC apart) */
+  for(var sr in b.shl)if(b.shl[sr]){
+    var on=btFamily(+sr).some(function(id){return b.use[id];})||shinyDivers(+sr).some(function(k){return store.shinyOn[k];});
+    if(on&&shinySet(+sr,true))ch=true;
+  }
   return ch;
 }
 function runLv(r,depth){
@@ -3073,7 +3086,7 @@ function renderPickers(){
     if(n>=3||shinyReady(av[0])){
       host.appendChild(el('span','','Shiny '+av[1]+' unlocked'));
       var sw=el('button','switch',myShiny()?'Shiny: on':'Shiny: off');sw.type='button';sw.setAttribute('aria-pressed',String(myShiny()));
-      sw.addEventListener('click',function(){store.shinyOn[store.avatar]=!store.shinyOn[store.avatar];save();renderPickers();refreshDiver();});
+      sw.addEventListener('click',function(){shinySet(btRoot(EVO[store.avatar][0]),!myShiny());save();renderPickers();refreshDiver();});
       host.appendChild(sw);
     }else host.appendChild(el('span','','Shiny '+av[1]+': '+n+' of 3 Shiny-tier answers with this diver'));
   }
@@ -3131,7 +3144,7 @@ function openBoxAdd(){
     var b=tile(id,btName(id)+' (PC)',false);
     b.addEventListener('click',function(){pickSlot(btName(id),function(){
       var line=boxLineFor(id),e={k:th+':pc'+id,n:btName(id),th:th,line:line};
-      if(!store.box[th])store.box[th]=[];store.box[th].push(e);regCustom(e);store.formSel[e.k]=line.indexOf(id);return e.k;
+      if(!store.box[th])store.box[th]=[];store.box[th].push(e);regCustom(e);store.formSel[e.k]=line.indexOf(id);btSyncDivers();return e.k;
     });});
     host.appendChild(b);
   });
@@ -7159,7 +7172,7 @@ function renderPC(){
     }else{
     var shOK=btShinyOK(id),useSh=shOK&&!!store.bt.use[id];
     if(shOK){var st=el('button','star'+(useSh?' a':''),'★');st.type='button';st.setAttribute('aria-label','Use shiny');
-      st.addEventListener('click',function(ev){ev.stopPropagation();store.bt.use[id]=!store.bt.use[id];save();renderPC();});c.appendChild(st);}
+      st.addEventListener('click',function(ev){ev.stopPropagation();shinySet(e.root,!useSh);save();renderPC();});c.appendChild(st);}
     var im=el('img','px');im.alt='';btFront(im,id,useSh);c.appendChild(im);
     c.appendChild(el('b','',btName(id)));
     if(e.forms.length>1){var dots=el('div','dots');e.forms.forEach(function(f){var d=el('button',f===id?'a':'');d.type='button';d.setAttribute('aria-label',btName(f));
