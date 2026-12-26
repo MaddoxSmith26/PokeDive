@@ -44,3 +44,8 @@ Shape work (Normal): merged groups: four legs; two legs (official bipedal + huma
 - Alternate forms: 152 (93 Megas incl. Legends Z-A, 2 Primals, 57 others), kept in ALT, not ENT. Count on prompts flagged p.alts. Plain species name counts through a form, one tier more common (P.broad).
 - Scheduler: stride credit per group, rate = size/30 capped (0.6 when there are plenty of prompts), block-shuffled decks. 120-day check: Normal min gap 25 days, Legendary 30.
 - Retired from v5: last place prompt, old in* lists (replaced by bo*), official color/shape on Normal (now Legendary 'tags'), resists/immune on Normal (now Legendary 'matchup2').
+
+## v6 (Dec 26, 2026), live from the Dec 27 games
+- work/g/cats.py is the category pool (core | also | block lists), gen.py builds the 120-puzzle groups bank, q6.py the 40 new dive prompts, apply6.py patches index.html.
+- Groups: about 230 kinds of group (was 60), easy groups at least 21 days apart, the rest 26. Dive epoch 6, seed 'pd6|', prompts seen since Dec 5 go to the back of the first decks.
+- Category ideas from Pokennection and PokeDoku; anime rosters and banned episodes from Bulbapedia.
