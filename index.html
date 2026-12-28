@@ -231,6 +231,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 :root[data-gen] #btn-daily.scene{--sky:var(--gsky);--so:var(--gso)}
 :root[data-gen] #btn-daily.scene.lgd{--sky:var(--gskyl)}
 :root[data-gen] #btn-daily .scn .p{background:var(--gpc);border-radius:2px;width:6px;height:6px;animation-name:dvrise;box-shadow:0 0 6px var(--gpc)}
+.bakh{margin:12px 0 4px;font-size:13px;font-weight:600}
 .bakrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .bakrow:first-child{border-top:0}
 .bakrow>div{flex:1;min-width:0}
@@ -8237,7 +8238,7 @@ function bakList(){try{var b=JSON.parse(localStorage.getItem(BAKKEY)||'[]');retu
 function bakPut(label,data,kind){
   if(!data)return;
   var L=bakList();L.unshift({label:label,kind:kind||'auto',at:Date.now(),day:today(),data:data});
-  var d=L.filter(function(x){return x.kind==='daily';}).slice(0,3),o=L.filter(function(x){return x.kind!=='daily';}).slice(0,3);
+  var d=L.filter(function(x){return x.kind==='daily';}).slice(0,3),o=L.filter(function(x){return x.kind!=='daily';}).slice(0,5);
   L=d.concat(o).sort(function(a,b){return b.at-a.at;});
   while(L.length){try{localStorage.setItem(BAKKEY,JSON.stringify(L));return;}catch(e){L.pop();}}
 }
@@ -8259,14 +8260,33 @@ function bakObj(str){try{var o=JSON.parse(str);return o&&typeof o==='object'&&!A
 function renderBak(){
   var host=$('bak-list');if(!host)return;host.textContent='';
   var L=bakList();
-  if(!L.length){host.appendChild(el('p','fine','No automatic backups yet. One is made each day you open the game.'));return;}
-  L.forEach(function(x){
+  if(!L.length)host.appendChild(el('p','fine','No automatic backups on this device yet. One is made each day you open the game.'));
+  else host.appendChild(el('p','bakh','On this device'));
+  L.forEach(function(x){bakRow(host,x);});
+  if(!signedIn())return;
+  var ch=el('p','bakh','From your account'),box=el('div');host.appendChild(ch);host.appendChild(box);
+  box.appendChild(el('p','fine','Loading...'));
+  cloudBackList().then(function(C){
+    box.textContent='';
+    if(!C.length)box.appendChild(el('p','fine','No backups in your account yet.'));
+    C.forEach(function(x){bakRow(box,x);});
+  }).catch(function(e){box.textContent='';box.appendChild(el('p','fine',/403/.test(e.message)?'Your account\'s backups can\'t be opened (permission denied).':'Couldn\'t load your account\'s backups. Check your connection, then close and reopen this section.'));});
+}
+/* the 20 newest daily copies kept in the account */
+function cloudBackList(){
+  return fbUser.getIdToken().then(function(tok){
+    return fetch((FBCONFIG.fsBase||'https://firestore.googleapis.com/v1')+'/projects/'+FBCONFIG.projectId+'/databases/(default)/documents/backups/'+fbUser.uid+'/days?pageSize=20&orderBy='+encodeURIComponent('at desc'),{headers:{'Authorization':'Bearer '+tok}});
+  }).then(function(r){if(!r.ok)throw new Error('backups '+r.status);return r.json();}).then(function(d){
+    return (d.documents||[]).map(function(x){var f=x.fields||{},id=x.name.split('/').pop();
+      return {at:+((f.at&&f.at.integerValue)||0),data:(f.data&&f.data.stringValue)||'',label:/^pre-v/.test(id)?'Before an update':'Start of that day'};});
+  });
+}
+function bakRow(host,x){
     var o=bakObj(x.data),row=el('div','bakrow'),t=el('div');
-    t.appendChild(el('b','',bakWhen(x)));t.appendChild(el('span','',x.label+(o?' · Lv '+levelInfo(o.exp||0).lv+', '+count(o.dex||{})+' Pokédex':'')));
+    t.appendChild(el('b','',bakWhen(x)));t.appendChild(el('span','',x.label+(o?' · Lv '+levelInfo(o.exp||0).lv+', '+count(o.dex||{})+' Pokédex, '+(o.played||0)+' dives':'')));
     row.appendChild(t);
     var b=el('button','btn ghost','Restore');b.type='button';b.addEventListener('click',function(){bakRestore(x.data,bakWhen(x));});row.appendChild(b);
     host.appendChild(row);
-  });
 }
 function bakRestore(str,what){
   var o=bakObj(str);if(!o){toast('CAN\'T RESTORE','NOT A DAILYDEX SAVE','That file or backup couldn\'t be read.');return;}
@@ -8396,10 +8416,16 @@ function acctTouched(){
   localRev++;if(!ACCT.dirty){ACCT.dirty=true;acctSave();}
   if(signedIn())cloudQueue(3000);
 }
-function cloudQueue(ms){clearTimeout(cloudT);cloudT=setTimeout(function(){cloudPush(false);},ms);}
+/* cloudOK: this visit has compared itself with the account and may write to it. cloudUT is the account copy's version
+   stamp; every write names the version it replaces, so an out-of-date device can never overwrite a newer save. */
+var cloudOK=false,cloudUT='';
+function cloudQueue(ms){clearTimeout(cloudT);cloudT=setTimeout(function(){cloudPush(false).catch(function(){});},ms);}
 /* one copy of the save per day goes to backups/{uid}/days/{date} in the account (needs the backups rule in firestore.rules) */
 function cloudBackup(id,data){
   if(!signedIn())return;
+  /* each device keeps its own copy for the day, so one can't replace another's */
+  if(!ACCT.dev){ACCT.dev=Math.random().toString(36).slice(2,6);acctSave();}
+  id+='-'+ACCT.dev;
   var base=(FBCONFIG.fsBase||'https://firestore.googleapis.com/v1')+'/projects/'+FBCONFIG.projectId+'/databases/(default)/documents/backups/'+fbUser.uid+'/days/'+id;
   fbUser.getIdToken().then(function(tok){
     return fetch(base,{method:'PATCH',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},
@@ -8407,62 +8433,89 @@ function cloudBackup(id,data){
   }).catch(function(){});
 }
 function cloudUrl(uid){return (FBCONFIG.fsBase||'https://firestore.googleapis.com/v1')+'/projects/'+FBCONFIG.projectId+'/databases/(default)/documents/saves/'+uid;}
-function cloudFetch(method,body,keepalive){
+function cloudFetch(method,body,keepalive,query){
   var u=fbUser;
-  function go(tok){cloudTok=tok;var o={method:method,headers:{'Authorization':'Bearer '+tok}};if(body){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}if(keepalive)o.keepalive=true;return fetch(cloudUrl(u.uid),o);}
+  function go(tok){cloudTok=tok;var o={method:method,headers:{'Authorization':'Bearer '+tok}};if(body){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}if(keepalive)o.keepalive=true;return fetch(cloudUrl(u.uid)+(query||''),o);}
   if(keepalive&&cloudTok)return go(cloudTok);
   return u.getIdToken().then(go);
 }
 function cloudGet(){
   return cloudFetch('GET').then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('read '+r.status);return r.json();})
-    .then(function(d){if(!d||!d.fields)return null;var f=d.fields;return {data:(f.data&&f.data.stringValue)||'',updatedAt:+((f.updatedAt&&f.updatedAt.integerValue)||0)};});
+    .then(function(d){if(!d||!d.fields)return null;var f=d.fields;return {ut:d.updateTime||'',data:(f.data&&f.data.stringValue)||'',updatedAt:+((f.updatedAt&&f.updatedAt.integerValue)||0)};});
 }
 function cloudPush(keepalive){
-  if(!signedIn()||!ACCT.dirty)return Promise.resolve();
+  if(!signedIn()||!ACCT.dirty||!cloudOK)return Promise.resolve();
   if(cloudBusy&&!keepalive){cloudQueue(1500);return Promise.resolve();}
   cloudBusy=true;acctStatus='busy';renderAcctChip();
   var at=Date.now(),rev=localRev,doc={fields:{data:{stringValue:JSON.stringify(store)},updatedAt:{integerValue:String(at)},
     name:{stringValue:(fbUser.displayName||'').slice(0,40)},lv:{integerValue:String(trainerLv())}}};
-  return cloudFetch('PATCH',doc,keepalive).then(function(r){
+  /* remember the stamp first: if the phone closes the page before the answer arrives, the next visit still knows this write was ours */
+  ACCT.pend=(Array.isArray(ACCT.pend)?ACCT.pend:[]).concat(at).slice(-6);acctSave();
+  return cloudFetch('PATCH',doc,keepalive,'?currentDocument.'+(cloudUT?'updateTime='+encodeURIComponent(cloudUT):'exists=false')).then(function(r){
+    if(r.status===400||r.status===404||r.status===409||r.status===412){
+      /* the account changed since this device last looked: compare again instead of writing over it */
+      cloudOK=false;cloudBusy=false;
+      if(!keepalive)setTimeout(cloudPullSoon,1500);
+      throw new Error('stale');
+    }
     if(!r.ok)throw new Error('write '+r.status);
+    return r.json();
+  }).then(function(d){
+    cloudUT=d&&d.updateTime||'';
     ACCT.syncedAt=at;if(rev===localRev)ACCT.dirty=false;
     if(ACCT.bakDay!==today()){ACCT.bakDay=today();cloudBackup(today(),RAW_SAVE||doc.fields.data.stringValue);}
     acctSave();
     cloudBusy=false;acctStatus='ok';lastSync=Date.now();renderAcctChip();
     if(ACCT.dirty)cloudQueue(3000);
-  }).catch(function(e){cloudBusy=false;acctStatus='err';renderAcctChip();cloudQueue(30000);throw e;});
+  }).catch(function(e){cloudBusy=false;acctStatus='err';renderAcctChip();if(e.message!=='stale')cloudQueue(30000);throw e;});
 }
 function hasProgress(o){return !!o&&((o.exp||0)>0||(o.played||0)>0||count(o.dex||{})>0||((o.raidStats||{}).played||0)>0||((o.groupsStats||{}).played||0)>0);}
 function saveDesc(o){return 'Trainer Lv '+levelInfo(o.exp||0).lv+', '+count(o.dex||{})+' Pokédex entries and '+(o.played||0)+(o.played===1?' dive':' dives');}
 /* take the account's save: write it as this device's save and reload so every screen starts from it */
 function cloudAdopt(c){
+  try{var mine=localStorage.getItem(KEY);if(mine&&mine!==c.data&&hasProgress(bakObj(mine)))bakPut('This device, before loading your account',mine,'upgrade');}catch(e){}
   ACCT.uid=fbUser.uid;ACCT.syncedAt=c.updatedAt;ACCT.dirty=false;acctSave();
   try{localStorage.setItem(KEY,c.data);}catch(e){}
   location.reload();
 }
 /* keep this device's save and make it the account's */
-function cloudClaim(){ACCT.uid=fbUser.uid;ACCT.dirty=true;acctSave();localRev++;return cloudPush(false).catch(function(){});}
+function cloudClaim(old){
+  if(old&&old.data)bakPut('Your account, before this device replaced it',old.data,'upgrade');
+  cloudOK=true;ACCT.uid=fbUser.uid;ACCT.dirty=true;acctSave();localRev++;return cloudPush(false).catch(function(){});}
+function saveWhen(o){if(!o.lastDaily)return '';var p=o.lastDaily.split('-');return ', last daily dive '+new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString(undefined,{month:'short',day:'numeric'});}
+/* true when a has something b is missing: more EXP, dives, Pokédex entries or caught Pokémon */
+function saveAhead(a,b){return (a.exp||0)>(b.exp||0)||(a.played||0)>(b.played||0)||count(a.dex||{})>count(b.dex||{})||count(a.raidCaught||{})>count(b.raidCaught||{});}
 function cloudChoose(obj,c){
   $('acct').hidden=true;
-  confirmBox('WHICH SAVE DO YOU WANT?','Your account has '+saveDesc(obj)+'. This device has '+saveDesc(store)+'. The one you don\'t pick gets replaced.',
-    'This device','My account',function(){cloudAdopt(c);},function(){cloudClaim();});
+  var dev=(store.exp||0)>(obj.exp||0),same=(store.exp||0)===(obj.exp||0);
+  confirmBox('WHICH SAVE DO YOU WANT?','Your account: '+saveDesc(obj)+saveWhen(obj)+'. This device: '+saveDesc(store)+saveWhen(store)+'. '+(same?'':(dev?'This device':'Your account')+' has more progress. ')+'The other one is kept under Profile, Backups.',
+    'This device','My account',function(){cloudAdopt(c);},function(){cloudClaim(c);});
+}
+/* compare again once the home screen is free, so a game in progress isn't interrupted */
+function cloudPullSoon(){
+  if(!signedIn()||cloudOK)return;
+  if(!$('s-start').hidden&&!run&&$('confirm').hidden&&$('lobby').hidden&&$('hatch').hidden&&$('acct').hidden)cloudPull();
+  else setTimeout(cloudPullSoon,3000);
 }
 function cloudPull(){
   var u=fbUser;if(!u)return Promise.resolve();
-  acctStatus='busy';renderAcctChip();
+  if(cloudBusy)return Promise.resolve();
+  cloudOK=false;acctStatus='busy';renderAcctChip();
   return cloudGet().then(function(c){
     if(fbUser!==u)return;
     var obj=null;if(c&&c.data){try{obj=JSON.parse(c.data);}catch(e){obj=null;}}
+    cloudUT=c?c.ut:'';
     if(!obj)return cloudClaim();                       /* nothing saved yet: this device's progress becomes the account's */
     if(ACCT.uid===u.uid){                              /* this device already belongs to this account */
-      if(c.updatedAt<=ACCT.syncedAt){acctStatus='ok';lastSync=Date.now();renderAcctChip();return ACCT.dirty?cloudPush(false):null;}
-      if(!ACCT.dirty)return cloudAdopt(c);             /* played on another device since */
-      return cloudChoose(obj,c);                       /* both changed */
+      if(Array.isArray(ACCT.pend)&&ACCT.pend.indexOf(c.updatedAt)>=0&&c.updatedAt>ACCT.syncedAt){ACCT.syncedAt=c.updatedAt;acctSave();}   /* our own last write */
+      if(c.updatedAt<=ACCT.syncedAt){cloudOK=true;acctStatus='ok';lastSync=Date.now();renderAcctChip();return ACCT.dirty?cloudPush(false):null;}
+      if(!saveAhead(store,obj))return cloudAdopt(c);   /* played on another device since, and nothing here is missing from it */
+      return cloudChoose(obj,c);                       /* this device has something the account doesn't: never decide silently */
     }
     if(!hasProgress(store))return cloudAdopt(c);       /* first sign-in here, nothing to lose */
     if(!hasProgress(obj))return cloudClaim();
     return cloudChoose(obj,c);
-  }).catch(function(){acctStatus='err';renderAcctChip();});
+  }).catch(function(){acctStatus='err';renderAcctChip();if(!cloudOK)setTimeout(cloudPullSoon,30000);});
 }
 function fbBoot(){
   if(!FBCONFIG)return;
