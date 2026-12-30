@@ -1905,8 +1905,10 @@ Q6D.forEach(function(d){
 });
 /* v7 (from DAILY_EPOCH7): name-length questions retired, the hardest Normal ones moved to Legendary, and sheep and
    cows moved to Normal. [set, group]; '' retires a prompt. Earlier days keep their own sets. */
-var DAILY_EPOCH7='2026-12-30',DSCHED7={},Q7MOVE={v613:['L','inspire2'],v612:['L','games2'],v6hor:['',''],v64:['',''],v7hold:['N','body'],bosheep:['N','inspire']};
+var DAILY_EPOCH7='2026-12-30',DSCHED7={},Q7MOVE={v613:['L','inspire2'],v612:['L','games2'],v6hor:['',''],v64:['',''],v7hold:['N','body'],v65:['',''],v66:['',''],v610:['',''],v6serena:['',''],v6clem:['',''],v68:['N','body'],v69:['N','body'],bosheep:['N','inspire']};
 [1,2,3,4,5,7,8].forEach(function(n){Q7MOVE['eg'+n]=['L','dex'];});
+['Mouse','Dragon','Fox','PoisonPin','Mushroom'].forEach(function(g){Q7MOVE['v6g'+g]=['',''];});
+['Kanto','Johto','Hoenn','Sinnoh','Unova','Kalos','Alola'].forEach(function(g){Q7MOVE['v6a'+g]=['',''];});
 function set7(p){return /^nl\d+$/.test(p.id||'')?'':Q7MOVE[p.id]?Q7MOVE[p.id][0]:p.s5;}
 function group7(p){return Q7MOVE[p.id]?Q7MOVE[p.id][1]:p.g5;}
 function avail7(p,F){return available(p,F)&&(set7(p)!=='N'||!p.data||!!Q7MOVE[p.id]||pcount(p,F)>=NORMALMIN);}
