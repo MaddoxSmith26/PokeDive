@@ -1905,12 +1905,16 @@ Q6D.forEach(function(d){
 });
 /* v7 (from DAILY_EPOCH7): name-length questions retired, the hardest Normal ones moved to Legendary, and sheep and
    cows moved to Normal. [set, group]; '' retires a prompt. Earlier days keep their own sets. */
-var DAILY_EPOCH7='2026-12-30',DSCHED7={},Q7MOVE={v613:['L','inspire2'],v612:['L','games2'],v6hor:['',''],v64:['',''],bosheep:['N','inspire']};
+var DAILY_EPOCH7='2026-12-30',DSCHED7={},Q7MOVE={v613:['L','inspire2'],v612:['L','games2'],v6hor:['',''],v64:['',''],v7hold:['N','body'],bosheep:['N','inspire']};
 [1,2,3,4,5,7,8].forEach(function(n){Q7MOVE['eg'+n]=['L','dex'];});
 function set7(p){return /^nl\d+$/.test(p.id||'')?'':Q7MOVE[p.id]?Q7MOVE[p.id][0]:p.s5;}
 function group7(p){return Q7MOVE[p.id]?Q7MOVE[p.id][1]:p.g5;}
 function avail7(p,F){return available(p,F)&&(set7(p)!=='N'||!p.data||!!Q7MOVE[p.id]||pcount(p,F)>=NORMALMIN);}
 function Q7ON(){return today()>=DAILY_EPOCH7;}
+/* no older set (s5 is empty), so only days from DAILY_EPOCH7 can deal it; every sprite was checked by eye */
+(function(){var S=SET([64,65,83,97,104,105,113,225,242,440,501,502,503,532,533,534,562,654,655,670,674,675,707,765,766,810,811,812,865,866,953,954,957,958,959,962,1017]);
+  dp5('v7hold','','','look','Name a Pokémon that holds or carries something, like a bone, a hammer or an egg',function(e){return !!S[e.id];},function(e){return e.name+' isn\'t on DailyDex\'s list of Pokémon that hold or carry something.';});
+})();
 var Q5I={};for(var q5k in Q5D.ins)Q5I[q5k]=SET(Q5D.ins[q5k]);
 [['cat','a cat (big cats count)'],['dog','a dog or wolf'],['monkey','a monkey or ape'],['rodent','a mouse, rat, squirrel or other rodent'],
  ['fish','a fish (seahorses and rays count)'],['bird','a bird'],['food','a food, fruit or drink'],['object','an object, like a magnet, key, candle or sword'],
