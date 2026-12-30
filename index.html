@@ -1988,6 +1988,19 @@ var ALLF=REGIONS.map(function(){return true;});
 function fkey(F){return F.map(function(b){return b?1:0;}).join('');}
 function allOn(F){return F.every(function(b){return b;});}
 
+/* ---------- rankings from RANKON ----------
+   FAME8 is each species' place (1 = the first people think of): 65% how often players recall it in a
+   name-every-Pokémon quiz with 118,000 plays, 35% popularity polls. HAND8 re-ranks the hand-made lists the same
+   way, from recall quizzes on moves, items, Berries and Abilities, and adds answers they were missing.
+   Sources and scripts: work/r. Days before RANKON keep the old order. */
+var RANKON='2026-12-31',FAME8="00102800e00903a00200d0360060740ec0340cb0fe02006507502b0910e513a0ed0e608e00400504004610310807c08c09901d04c05b01601702207007b0e703c0aa06614512b11514407309d03107d03f0a50b708901f0130ac06a09302f04d01b0c50cd0380bc12a0d61570db0760fd06f05904804f05405c06b0841791611100df10608d1390e404a01900804e17012412c1230f10fc1a30d10600880b109a10d0a009e0de0860690dd0ab11c12717e1710b203e07a0250c10800970f508a02601402103700300f01002405d10c1460ee07f07801101801c07101e01a00b00700a03d09804b02906e02d02e1160441940e81891402301e21d21c005a2051a803215818208210e1f819c0b813808f12e10f0d91180e11d82c41ac1aa2962501af0a10ce01200c0f70920da15414215328322e15017c0452b72ff2180411e109c0c21211291951b81691c51c42721f01d61be0e311908b0b41471750cf1f31bc1c313c1e910118e1480fa0af0720500a718504202a0570790680c305305217203003511a0491681340ca15616220f1d51ff1f11782381201eb2341d01f61801a51840630d50332432a91bd1411f425216528c1e416b2a72bf24a2531e81b122b15a2170f211b1021de0e22b820b1f517f16a17b30034916f2a52e52b91431a91071c816619225b31720d14d1b20a32652601600ea16418a2312353712742b328437d2b62691fc2791fe1a40a62732671e715b1521ab17a1df0bf22913613e11d2a41d725a2de2dd2402511371da07713216c06115d13512f0a90c005105502c0960a206c19d0640ae15c05e0431860581761db0c411f20e3282f00d81770941ce10925920426e2332802e33051c91f71551911e33253142711ef23c1881ee1830e00f016e2eb2752bd3653532f828f2481ad1d12cb1870be1280470ba08303937c32038c2922031d432235033b25d24e18b0c90a42471511cc0bb13b0901b302302716713d0ad0672ab15f0cc0f41e51ed1a005607e1bb0dc05f18c22c15e06d0d00620c608519a0950b61cb0d308710b09f2ea30426a2b12102a129b23e27e2622662642872e033120932627b2fc2072e431227a2d33332a81b61d932a37a2e936137034f3012dc2f130a22830830e1ba3211fd2cf1a62c61dd26f1932e722a2da37335627626c2fb21d21a37631e2ac1f920026d0fb0f931d2fa35738429930c37722d3023552883672ee2ce2ca16d3c43443683463923423b419b1fb3ba3192b531b27c2853972233c13a814c2141141732ba14a2ae29f3663b93813373942f33103241dc28117d39e2df1c138e31838032c1b023610422714e1ec24b1fa22f2570b90c72211311971a71c610528a1590ff1300d41001b903b34a3721f221916337537929026122525e27728e31c25c2412ad31521123723b2a01903c03913633642c82953eb3af3892d13ca3873523412201ae2c22820151e01c72f412620c0e921e24221f22231336e2b421b19e0f60ef1121cf2012680812020a80b31a20b01132450eb33c3902c13b73a93882f52943bf3cc32f3292e61bf18136a3a03473ab34e3cf35b3c23233e13d133f28d38b2cc39f3b62e23bc3c53d23ae29e3b03a73742ec2d73353be3a32d60b53b22c736f33839a2931ea24f2d528919625412511729d1e62c030334829a23a18d2982262c530d2c93112492b027d13f30f14b0d21b40d711e2fe1223d73d82632461493e63ea39b3b33c83f13d327f3b83e33b12f936d3dc3f43a61b52582324013f63d03ff3fc34d2553f03583e73e52be3303623542863963dd2fd1d331633619920a33e38a2782d03f526b31a3ed3b53952d43f93d93a43bd33d3d62e82153321cd0f81331742e123d36c1a118f38d3062f22bb1b712d28b21235c32b09b1c20c80bd2af14f11135120832d3d53ee3cd3e839c2d831f2d935d30936035e36b3ef3ac3fb3c93f33692db2aa2443fe3a53d43984003ce3e03ad3fd3f837e3433e93ec3a13fa3e23f73cb37b35f2242b22bc3df38632e3da39d35a3de3f238f3933c63bb3e43aa3db3342a619f1ca25623f2392a221c3c724d3273833392ef29737f2c333a3993c32d22a325f3402703822f621319810a0f32162f729c37835934538534c20630724c30b2cd3a234b2912ed",ASH8={"25":100,"6":93,"12":90,"1":85,"7":85,"18":82,"131":67,"153":61,"57":60,"658":59,"156":59,"158":58,"392":57,"143":57,"254":56,"128":56,"89":55,"214":54,"99":52,"389":51,"499":50,"495":49,"398":49,"164":48,"663":48,"706":47,"501":47,"701":46,"443":45,"722":45,"277":45,"745":44,"715":44,"472":42,"726":42,"521":42,"362":41,"418":39,"542":37,"324":37,"525":36,"232":36,"553":36,"559":34,"190":33,"808":33,"536":33,"341":30,"20":30,"15":29,"803":29},HAND8={"Name an Electric-type move":"P:Thunder,Thunderbolt,Thunder Punch|C:Thunder Wave,Thunder Fang,Thunder Shock,Spark,Charge|T:Volt Tackle,Electro Ball,Volt Switch,Electric Terrain,Electroweb,Nuzzle,Discharge,Zap Cannon,Wild Charge,Charge Beam|R:Shock Wave,Magnet Rise,Fusion Bolt,Thunderclap,Bolt Strike,Electro Drift,Electro Shot,Plasma Fists|D:Parabolic Charge,Zing Zap,Overdrive,Thunder Cage,Zippy Zap,Bolt Beak,Aura Wheel,Double Shock|S:Eerie Impulse,Supercell Slam,Ion Deluge,Rising Voltage,Wildbolt Storm,Electrify","Name an HM move from any generation":"P:Fly,Surf,Cut|C:Flash|T:Waterfall,Rock Smash|R:Dive,Strength|D:Whirlpool|S:Rock Climb,Defog","Name a move that can put the target to sleep":"P:Sleep Powder,Spore,Hypnosis|C:Sing,Yawn|T:Dark Void|R:Grass Whistle,Lovely Kiss|D:Dire Claw|S:Relic Song","Name a type of Poké Ball":"P:Poké Ball,Ultra Ball,Great Ball,Master Ball|C:Quick Ball,Safari Ball|T:Net Ball,Dusk Ball,Love Ball,Premier Ball,Heavy Ball,Dive Ball|R:Timer Ball,Nest Ball,Luxury Ball,Heal Ball,Friend Ball|D:Moon Ball,Fast Ball,Repeat Ball,Beast Ball,Lure Ball,Level Ball,Cherish Ball|S:Dream Ball,Park Ball,Sport Ball","Name an evolution stone":"P:Fire Stone,Water Stone,Thunder Stone|C:Leaf Stone|T:Moon Stone,Sun Stone|R:Dusk Stone,Dawn Stone|D:Ice Stone|S:Shiny Stone","Name a Berry":"P:Oran Berry,Pecha Berry,Sitrus Berry,Rawst Berry,Cheri Berry|C:Lum Berry,Leppa Berry,Chesto Berry,Persim Berry,Razz Berry,Aspear Berry|T:Pinap Berry,Nanab Berry,Pomeg Berry,Enigma Berry,Rindo Berry,Liechi Berry,Kelpsy Berry,Bluk Berry,Grepa Berry,Tamato Berry,Wiki Berry,Roseli Berry,Mago Berry,Yache Berry,Occa Berry,Iapapa Berry|R:Passho Berry,Chople Berry,Salac Berry,Shuca Berry,Wacan Berry,Starf Berry,Chilan Berry,Payapa Berry,Coba Berry,Colbur Berry,Haban Berry,Qualot Berry,Figy Berry,Babiri Berry|D:Charti Berry,Watmel Berry,Tanga Berry,Hondew Berry,Micle Berry,Custap Berry,Kasib Berry,Aguav Berry,Nomel Berry,Kee Berry,Durin Berry,Kebia Berry,Ganlon Berry|S:Petaya Berry,Apicot Berry,Magost Berry,Belue Berry,Maranga Berry,Rowap Berry,Lansat Berry,Wepear Berry,Cornn Berry,Jaboca Berry,Pamtre Berry,Hopo Berry,Rabuta Berry,Spelon Berry","Name an Ability that sets weather or terrain when the Pokémon enters battle":"P:Drizzle,Drought|C:Sand Stream|T:Snow Warning,Grassy Surge,Electric Surge|R:Psychic Surge,Misty Surge,Delta Stream,Primordial Sea|D:Desolate Land|S:Orichalcum Pulse,Hadron Engine","Name an Ability that makes its Pokémon immune to a whole type of move":"P:Levitate|C:Wonder Guard,Flash Fire|T:Water Absorb,Lightning Rod,Volt Absorb|R:Dry Skin,Storm Drain|D:Sap Sipper,Motor Drive|S:Earth Eater,Well-Baked Body","Name a Pokémon that evolves when traded (with or without a held item)":"P:Haunter,Scyther,Kadabra|C:Onix,Slowpoke,Porygon|T:Poliwhirl,Electabuzz,Rhydon,Magmar,Machoke,Porygon2|R:Graveler,Seadra,Feebas,Dusclops,Pumpkaboo|D:Phantump,Clamperl,Boldore,Swirlix|S:Gurdurr,Shelmet,Spritzee,Karrablast","Name a Pokémon that evolves with a Fire, Water, Thunder or Leaf Stone":"P:Eevee,Pikachu|C:Vulpix,Growlithe|T:Poliwhirl,Magneton,Gloom,Staryu,Hisuian Voltorb,Weepinbell|R:Shellder,Exeggcute,Nosepass,Nuzleaf|D:Lombre,Pansage,Pansear,Panpour|S:Charjabug,Eelektrik,Capsakid,Tadbulb","Name a Pokémon whose name includes punctuation, a symbol or an accent":"P:Ho-Oh,Mr. Mime,Farfetch'd|C:Nidoran♂,Porygon-Z,Nidoran♀|T:Sirfetch'd,Mime Jr.,Mr. Rime,Flabébé|R:Chien-Pao,Kommo-o,Type: Null,Chi-Yu|D:Jangmo-o,Wo-Chien,Ting-Lu|S:Hakamo-o","Name a Gen 1 Pokémon that had no evolution and no pre-evolution in the original games":"P:Mewtwo,Mew,Snorlax,Articuno|C:Zapdos,Lapras,Scyther|T:Ditto,Onix,Porygon,Chansey,Moltres,Aerodactyl|R:Mr. Mime,Electabuzz,Farfetch'd,Tauros,Magmar,Hitmonchan|D:Kangaskhan,Hitmonlee,Jynx,Tangela|S:Pinsir,Lickitung","Name a two-turn move that charges up or hides on the first turn":"P:Fly,Dig,Solar Beam=Solarbeam|C:Dive,Bounce|T:Sky Attack,Phantom Force,Geomancy,Shadow Force|R:Razor Wind,Solar Blade,Skull Bash|D:Meteor Beam,Electro Shot,Sky Drop|S:Freeze Shock,Ice Burn","Name a one-hit KO move, or a move that makes its own user faint":"P:Explosion,Self-Destruct|C:Fissure,Sheer Cold|T:Guillotine,Horn Drill|R:Memento,Healing Wish|D:Lunar Dance,Misty Explosion|S:Final Gambit","Name a move that sets an entry hazard or a damage-reducing screen":"P:Spikes,Toxic Spikes|C:Reflect,Light Screen|T:Stealth Rock=Stealth Rocks|R:Sticky Web,Aurora Veil|D:Stone Axe|S:Ceaseless Edge","Name a move that sets weather or terrain":"P:Rain Dance,Sunny Day|C:Sandstorm,Hail|T:Electric Terrain,Grassy Terrain|R:Psychic Terrain,Misty Terrain|D:Snowscape|S:Chilly Reception","Name a move with \"Punch\" in its name":"P:Ice Punch,Fire Punch,Thunder Punch|C:Mach Punch,Mega Punch,Bullet Punch|T:Sucker Punch,Drain Punch,Shadow Punch,Focus Punch|R:Power-Up Punch,Dynamic Punch,Dizzy Punch|D:Comet Punch|S:Jet Punch","Name a priority attack that strikes first (like Quick Attack)":"P:Quick Attack|C:Aqua Jet,Shadow Sneak,Mach Punch|T:Extreme Speed=Extremespeed,Bullet Punch,Sucker Punch,Fake Out,Water Shuriken|R:Ice Shard,Baby-Doll Eyes,Feint,Grassy Glide|D:Accelerock,First Impression,Vacuum Wave,Thunderclap,Jet Punch|S:Zippy Zap,Upper Hand","Name an Ability that punishes attackers who make contact":"P:Static,Flame Body|C:Cute Charm,Poison Point|T:Rough Skin,Effect Spore,Aftermath|R:Mummy,Iron Barbs,Pickpocket|D:Gooey,Wandering Spirit,Perish Body|S:Tangling Hair,Lingering Aroma","Name an Ability that Eevee or one of its evolutions can have (hidden included)":"P:Guts,Flash Fire|C:Water Absorb,Chlorophyll,Cute Charm|T:Volt Absorb,Run Away,Synchronize|R:Adaptability,Inner Focus,Snow Cloak,Anticipation|D:Pixilate,Magic Bounce,Ice Body,Hydration|S:Quick Feet,Leaf Guard","Name a healing item (HP, status or revival)":"P:Potion,Super Potion,Hyper Potion,Max Potion|C:Full Restore,Oran Berry,Sitrus Berry,Antidote|T:Burn Heal,Lum Berry,Revive,Full Heal,Max Revive,Paralyze Heal=Parlyz Heal=Paralyse Heal,Awakening,Ice Heal|R:Fresh Water,Lemonade,Soda Pop,Lava Cookie,Moomoo Milk,Revival Herb,Berry Juice|D:Old Gateau,Sacred Ash,Rage Candy Bar,Casteliacone,Energy Root,Energy Powder,Heal Powder|S:Big Malasada,Shalour Sable,Lumiose Galette,Sweet Heart,Max Honey","Name a vitamin (the stat and PP boosting medicines)":"P:Iron|C:Protein,PP Up|T:HP Up,Carbos|R:Calcium|D:Zinc|S:PP Max","Name a fossil item":"P:Helix Fossil,Dome Fossil|C:Old Amber=Amber|T:Claw Fossil,Root Fossil,Skull Fossil|R:Jaw Fossil,Armor Fossil,Plume Fossil|D:Sail Fossil,Fossilized Fish|S:Cover Fossil,Fossilized Bird,Fossilized Drake,Fossilized Dino","Name one of Arceus's type Plates":"P:Flame Plate,Draco Plate|C:Earth Plate,Mind Plate|T:Pixie Plate,Insect Plate,Stone Plate,Splash Plate|R:Spooky Plate,Fist Plate,Zap Plate,Iron Plate|D:Meadow Plate,Sky Plate,Toxic Plate|S:Dread Plate,Icicle Plate","Name a Berry that weakens a super-effective hit (like the Occa Berry)":"P:Occa Berry,Rindo Berry|C:Roseli Berry,Yache Berry|T:Passho Berry,Chople Berry,Shuca Berry,Wacan Berry|R:Payapa Berry,Chilan Berry,Haban Berry,Coba Berry|D:Colbur Berry,Charti Berry,Babiri Berry,Tanga Berry|S:Kasib Berry,Kebia Berry","Name a Berry that cures a status condition or boosts a stat in a pinch":"P:Pecha Berry,Rawst Berry|C:Cheri Berry,Lum Berry|T:Chesto Berry,Persim Berry,Aspear Berry|R:Liechi Berry,Salac Berry,Starf Berry|D:Micle Berry,Custap Berry,Petaya Berry|S:Ganlon Berry,Apicot Berry,Lansat Berry","Name a Key Item for getting around or finding things (bikes, rods, scopes)":"P:Bicycle=Bike,Old Rod,Super Rod|C:Town Map=Map,Good Rod|T:Poké Flute,Mach Bike,Acro Bike,Silph Scope,Itemfinder=Dowsing Machine=Item Finder|R:Vs. Seeker,Roller Skates,Go-Goggles,Devon Scope|D:Explorer Kit,Poké Radar,Rotom Bike|S:Ride Pager","Name an item a Pokémon holds to evolve when traded":"P:Metal Coat,King's Rock|C:Magmarizer,Up-Grade|T:Dragon Scale,Reaper Cloth,Dubious Disc|R:Protector,Deep Sea Tooth,Deep Sea Scale|D:Electirizer,Prism Scale|S:Whipped Dream,Sachet","Name a move that was a TM in Pokémon Red and Blue":"P:Thunder,Earthquake,Psychic,Thunderbolt|C:Ice Beam,Toxic,Water Gun,Dig|T:Hyper Beam,Thunder Wave,Swords Dance,Blizzard,Solar Beam,Bubble Beam,Rock Slide,Fire Blast,Mega Drain|R:Explosion,Body Slam,Rest,Self-Destruct,Rage,Reflect,Dragon Rage,Double Team,Mega Punch,Counter,Fissure|D:Mega Kick,Whirlwind,Teleport,Seismic Toss,Metronome,Double-Edge,Tri Attack,Substitute,Horn Drill,Sky Attack,Take Down,Swift,Dream Eater,Bide,Psywave,Pay Day,Soft-Boiled|S:Mimic,Egg Bomb,Razor Wind,Submission,Skull Bash","Name an Ultra Beast":"P:Buzzwole,Guzzlord|C:Kartana,Nihilego|T:Pheromosa,Poipole,Stakataka|R:Xurkitree,Naganadel|D:Blacephalon,Celesteela","Name a held item that boosts the power of attacks":"P:Charcoal,Mystic Water,Metal Coat,Black Glasses|C:Choice Band,Choice Specs,Silk Scarf|T:Miracle Seed,Light Ball,Magnet,Never-Melt Ice,Life Orb,Sharp Beak,Hard Stone,Soft Sand,Twisted Spoon,Dragon Fang,Black Belt,Flame Plate|R:Poison Barb,Expert Belt,Spell Tag,Draco Plate,Lustrous Orb,Earth Plate,Mind Plate,Pixie Plate,Silver Powder,Adamant Orb,Griseous Orb,Insect Plate,Stone Plate,Splash Plate,Spooky Plate,Fist Plate,Zap Plate,Iron Plate,Muscle Band,Thick Club,Meadow Plate,Sky Plate|D:Toxic Plate,Wise Glasses,Soul Dew,Metronome,Dread Plate,Rose Incense|S:Wave Incense,Icicle Plate,Odd Incense,Rock Incense,Fairy Feather,Punching Glove,Sea Incense","Name a held item that heals or protects its holder in battle":"P:Oran Berry,Sitrus Berry,Lum Berry|C:Leftovers,Focus Band|T:Focus Sash,Black Sludge,Shell Bell,Air Balloon,Eviolite|R:Assault Vest,Rocky Helmet,Big Root,White Herb,Berry Juice|D:Weakness Policy,Safety Goggles,Mental Herb,Heavy-Duty Boots,Protective Pads|S:Covert Cloak,Clear Amulet,Ability Shield","Name a move whose effect changes with the weather":"P:Thunder,Blizzard|C:Solar Beam,Hurricane,Moonlight|T:Aurora Veil,Weather Ball,Growth,Synthesis,Solar Blade|R:Morning Sun,Electro Shot,Shore Up|D:Bleakwind Storm,Hydro Steam,Sandsear Storm|S:Wildbolt Storm"};
+function rankOn(){return today()>=RANKON;}
+ENT.forEach(function(e){e.fame8=(1-(parseInt(FAME8.substr((e.id-1)*3,3),16)-1)/1024)*(e.form?0.6:1);});
+ALT.forEach(function(e){e.fame8=e.base.fame8*0.6;});
+/* a Pokémon named in the question itself, like the one after "like", always scores lowest */
+function inAsk(p,e){return p.q.indexOf(e.name)>=0&&new RegExp('(^|[^A-Za-zé])'+e.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^A-Za-zé])').test(p.q);}
+function fame8(p,e){return p.id==='v68'&&!e.form&&ASH8[e.id]?1+ASH8[e.id]:e.fame8;}
+
 /* ---------- surprise picks (from 2026-12-05) ----------
    Famous Pokémon that people rarely think of for a question score Shiny for it, like Pikachu in the
    Fairy Egg Group. Rules flag answers whose look or typing points elsewhere; SURPMAN adds hand-picked
@@ -2013,7 +2026,7 @@ function surprising(p,e){
 var PCACHE={};
 /* Ranks every valid answer by fame inside this prompt's pool: most famous 10% Pidgey, least famous 15% Shiny */
 function poolOf(p,F){
-  var surp=today()>=SURPON,q5=!!p.alts&&Q5ON(),key=p.id+'|'+fkey(F)+(surp?'|s':'')+(q5?'|5':'');
+  var surp=today()>=SURPON,q5=!!p.alts&&Q5ON(),r8=rankOn(),key=p.id+'|'+fkey(F)+(surp?'|s':'')+(q5?'|5':'')+(r8?'|8':'');
   if(PCACHE[key])return PCACHE[key];
   var list=ENT.filter(function(e){
     if(e.form&&!p.forms)return false;
@@ -2021,21 +2034,25 @@ function poolOf(p,F){
     return p.gimmick!==undefined||F[e.reg];
   }),n0=list.length;
   if(q5)list=list.concat(ALT.filter(function(e){return p.test(e)&&(p.gimmick!==undefined||F[e.reg]);}));
-  list.sort(function(a,b){return b.fame-a.fame||a.id-b.id;});
+  list.sort(function(a,b){return (r8?fame8(p,b)-fame8(p,a):b.fame-a.fame)||a.id-b.id;});
   var map={},n=list.length;
   list.forEach(function(e,i){
     var q=(i+0.5)/n,t=q<0.10?'P':q<0.35?'T':q<0.60?'R':q<0.85?'D':'S';
-    if(e.clever&&!e.form)t='C';
+    /* from RANKON a joke pick is only Too Clever when plenty of people really do think of it */
+    if(e.clever&&!e.form&&(!r8||q<0.5))t='C';
     map[e.k]=t;
   });
   if(p.pidgey)list.forEach(function(e){if(!e.form&&p.pidgey.indexOf(e.id)>=0)map[e.k]='P';});
+  if(r8)list.forEach(function(e){if(inAsk(p,e))map[e.k]='P';});
   var lifted={};
   if(surp&&p.data){
     var cap=Math.max(1,Math.round(n*0.15)),got=0;
     list.forEach(function(e){
       var hand=SURPSET[p.id]&&SURPSET[p.id][e.id];
-      if(got>=cap||(map[e.k]==='C'&&!hand)||!surprising(p,e))return;
-      got++;if(map[e.k]!=='S')lifted[e.k]=1;map[e.k]='S';
+      if(got>=cap||(map[e.k]==='C'&&!hand)||!surprising(p,e)||(r8&&inAsk(p,e)))return;
+      /* from RANKON a hand-picked surprise moves up two steps from its measured place instead of straight to Shiny */
+      var up=r8&&hand?{P:'R',C:'R',T:'D',R:'S',D:'S',S:'S'}[map[e.k]]:'S';
+      got++;if(map[e.k]!==up)lifted[e.k]=1;map[e.k]=up;
     });
   }
   /* v5: a plain species name counts through one of its forms, one tier more common than that form */
@@ -2261,9 +2278,9 @@ var GAMEP=[];
 })();
 var ALLP=GAMEP.slice();
 PACKS.forEach(function(pk){pk.p.forEach(function(p){if(ALLP.indexOf(p)<0)ALLP.push(p);});});
-ALLP.forEach(function(p){
+function readList(p,a){
   p.list=[];p.map={};p.disp={};
-  p.a.split('|').forEach(function(seg){
+  a.split('|').forEach(function(seg){
     var i=seg.indexOf(':'),t=seg.slice(0,i);
     seg.slice(i+1).split(',').forEach(function(item){
       var names=item.split('='),ans={name:names[0],t:t};
@@ -2271,11 +2288,22 @@ ALLP.forEach(function(p){
       names.forEach(function(n){p.map[norm(n)]=ans;p.disp[norm(n)]=n;});
     });
   });
+}
+ALLP.forEach(function(p){
+  readList(p,p.a);
   var hits=p.list.filter(function(a){return dexId(a.name)>0;}).length;
   p.pk=hits>=p.list.length*0.8;
 });
 
+/* swaps the hand-made lists to their new ranking once RANKON arrives, also in an app left open overnight */
+var HAND8IN=false;
+function hand8(){
+  if(HAND8IN||!rankOn())return;
+  HAND8IN=true;
+  ALLP.forEach(function(p){if(HAND8[p.q])readList(p,HAND8[p.q]);});
+}
 function matchAnswer(p,raw){
+  hand8();
   var n=norm(raw);if(!n)return null;
   var c=[n];
   if(ALIAS[n])c.push(ALIAS[n]);
@@ -2305,7 +2333,8 @@ function judge(p,raw,F){
    item or Ability, or every answer in the prompt's category), never just this prompt's answer list. */
 var POOLS={};
 function poolFor(p){
-  var key=p.pk?'dex':p.c;
+  hand8();
+  var key=(p.pk?'dex':p.c)+(HAND8IN?'8':'');
   if(POOLS[key])return POOLS[key];
   var m={},base=p.pk?DEX:p.c==='move'?MOVES:p.c==='item'?ITEMS:p.c==='ability'?ABILS:[];
   base.forEach(function(n){m[norm(n)]=n;});
@@ -5140,6 +5169,7 @@ function showResults(r){
   $('s-results').scrollTop=0;
 }
 function missLine(p,given,F){
+  hand8();
   var mine=given.map(norm),best=[],list=p.list;
   if(p.data){var P=poolOf(p,F||ALLF);list=P.list.map(function(e){return {name:e.name,t:P.map[e.k]};});}
   ORDER.forEach(function(t){list.forEach(function(a){if(a.t===t&&best.length<3&&mine.indexOf(norm(a.name))<0)best.push(a);});});

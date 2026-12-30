@@ -49,3 +49,6 @@ Shape work (Normal): merged groups: four legs; two legs (official bipedal + huma
 - work/g/cats.py is the category pool (core | also | block lists), gen.py builds the 120-puzzle groups bank, q6.py the 40 new dive prompts, apply6.py patches index.html.
 - Groups: about 230 kinds of group (was 60), easy groups at least 21 days apart, the rest 26. Dive epoch 6, seed 'pd6|', prompts seen since Dec 5 go to the back of the first decks.
 - Category ideas from Pokennection and PokeDoku; anime rosters and banned episodes from Bulbapedia.
+
+## Rankings (from Dec 31, 2026)
+See work/r: recall.txt (JetPunk recall %, 118k plays), rank.py (species order), hand.py (hand-made lists). RANKON gates it; earlier days keep the old order. Test: tests/rankt.py <old index>.
