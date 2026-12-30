@@ -1903,6 +1903,14 @@ Q6D.forEach(function(d){
   var S=SET(d[5]),what=d[4].replace(/^Name (a Pokémon |the )/,'').replace(/ \(.*\)$/,'');
   dp5(d[0],d[1],d[2],d[3],d[4],function(e){return !!S[e.id];},function(e){return e.name+' isn\'t on DailyDex\'s list for "'+what+'".';},{min:6,lg:d[2]+'2'}).v6=true;
 });
+/* v7 (from DAILY_EPOCH7): name-length questions retired, the hardest Normal ones moved to Legendary, and sheep and
+   cows moved to Normal. [set, group]; '' retires a prompt. Earlier days keep their own sets. */
+var DAILY_EPOCH7='2026-12-30',DSCHED7={},Q7MOVE={v613:['L','inspire2'],v612:['L','games2'],v6hor:['L','anime2'],bosheep:['N','inspire']};
+[1,2,3,4,5,7,8].forEach(function(n){Q7MOVE['eg'+n]=['L','dex'];});
+function set7(p){return /^nl\d+$/.test(p.id||'')?'':Q7MOVE[p.id]?Q7MOVE[p.id][0]:p.s5;}
+function group7(p){return Q7MOVE[p.id]?Q7MOVE[p.id][1]:p.g5;}
+function avail7(p,F){return available(p,F)&&(set7(p)!=='N'||!p.data||!!Q7MOVE[p.id]||pcount(p,F)>=NORMALMIN);}
+function Q7ON(){return today()>=DAILY_EPOCH7;}
 var Q5I={};for(var q5k in Q5D.ins)Q5I[q5k]=SET(Q5D.ins[q5k]);
 [['cat','a cat (big cats count)'],['dog','a dog or wolf'],['monkey','a monkey or ape'],['rodent','a mouse, rat, squirrel or other rodent'],
  ['fish','a fish (seahorses and rays count)'],['bird','a bird'],['food','a food, fruit or drink'],['object','an object, like a magnet, key, candle or sword'],
@@ -2322,23 +2330,58 @@ function forms(p,n){
   (p.strip||[]).forEach(function(s){if(n.indexOf(s)===0&&n.length>s.length)c.push(n.slice(s.length));});
   return c;
 }
+/* Spelling help for dives and raids. A guess is compared with every name two ways, letter by letter (swapped
+   neighbors count as one slip) and by sound, and a long enough beginning of a name counts too. */
+function slips(a,b,max){
+  var la=a.length,lb=b.length,p2=null,p1=[],cur,i,j;
+  if(Math.abs(la-lb)>max)return max+1;
+  for(j=0;j<=lb;j++)p1[j]=j;
+  for(i=1;i<=la;i++){
+    cur=[i];var low=i;
+    for(j=1;j<=lb;j++){
+      var v=Math.min(p1[j]+1,cur[j-1]+1,p1[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(p2&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);
+      cur[j]=v;if(v<low)low=v;
+    }
+    if(low>max)return max+1;
+    p2=p1;p1=cur;
+  }
+  return p1[lb];
+}
+function soundOf(n){
+  return n.replace(/ph/g,'f').replace(/tch/g,'ch').replace(/ch/g,'C').replace(/sh|sch/g,'S').replace(/th/g,'t').replace(/gh/g,'g').replace(/wh/g,'w').replace(/rh/g,'r')
+    .replace(/ck/g,'k').replace(/qu?/g,'kw').replace(/x/g,'ks').replace(/c(?=[eiy])/g,'s').replace(/c/g,'k').replace(/z/g,'s').replace(/dg/g,'j').replace(/^kn/,'n').replace(/^gn/,'n')
+    .replace(/ee|ea|ie|ei|ey|y/g,'i').replace(/ai|ay|ae|eigh/g,'a').replace(/oo|ou|ew|ue|eu|ui/g,'u').replace(/oa|ow|oe|au|aw/g,'o').replace(/([a-z])h/g,'$1').replace(/e$/,'').replace(/(.)\1+/g,'$1');
+}
+var SOUND={};
+function nearNames(qs,keys){
+  var out=[],n=qs[0];
+  qs=qs.map(function(q){return [q,soundOf(q)];});
+  keys.forEach(function(k){
+    var L=k.length,max=L<=4?1:L<=6?2:L<=8?3:4,ks=SOUND[k]||(SOUND[k]=soundOf(k)),best=99;
+    qs.forEach(function(q){
+      var lim=Math.min(max,Math.max(1,Math.ceil(q[0].length*0.4))),a=slips(q[0],k,lim),smax=Math.min(lim,Math.max(1,Math.floor(ks.length/3))),b=slips(q[1],ks,smax);
+      if(a>lim&&b>smax)return;
+      a=Math.min(a,lim+1);b=Math.min(b,smax+1);
+      var c=Math.min(a,(a+b*2)/3+0.1);
+      if(q[0].charAt(0)!==k.charAt(0)&&q[1].charAt(0)!==ks.charAt(0))c+=0.6;
+      if(c<best)best=c;
+    });
+    if(n.length>=5&&n.length>=L*0.5&&k.indexOf(n)===0)best=Math.min(best,0.8);   /* typed the start of a longer name */
+    if(best<99)out.push([best+Math.abs(L-n.length)*0.02,k]);
+  });
+  out.sort(function(x,y){return x[0]-y[0]||(x[1]<y[1]?-1:1);});
+  if(!out.length)return [];
+  var top=out[0][0];
+  return out.filter(function(x){return x[0]<=top+(top<=1.2?0.45:0.8);}).slice(0,3).map(function(x){return x[1];});
+}
 function suggest(p,raw){
   var n=norm(raw);if(n.length<3)return null;
-  var pool=poolFor(p),f=forms(p,n),i,best=99,found=[];
+  var pool=poolFor(p),f=forms(p,n),i;
   if(n==='nidoran')return null;
   for(i=0;i<f.length;i++){if(pool[f[i]]||(p.map&&p.map[f[i]]))return null;}
-  for(var k in pool){
-    var thr=k.length<=5?1:k.length<=9?2:3,d=thr+1;
-    for(i=0;i<f.length;i++){var x=lev(f[i],k,thr);if(x<d)d=x;}
-    if(d<=thr){if(d<best){best=d;found=[];}if(d===best)found.push(pool[k]);}
-  }
-  if(!found.length)return null;
-  var c0=n.charAt(0);
-  found.sort(function(a,b){
-    var fa=norm(a).charAt(0)===c0?0:1,fb=norm(b).charAt(0)===c0?0:1;
-    return fa-fb||Math.abs(norm(a).length-n.length)-Math.abs(norm(b).length-n.length)||(a<b?-1:1);
-  });
-  return found.slice(0,3);
+  var found=nearNames(f,Object.keys(pool)).map(function(k){return pool[k];}).filter(function(x,i,a){return a.indexOf(x)===i;});
+  return found.length?found:null;
 }
 /* Party twist: matching answers on a prompt each drop one tier */
 function applyClash(players){
@@ -2359,7 +2402,7 @@ function shuffle(a,rand){for(var i=a.length-1;i>0;i--){var j=Math.floor(rand()*(
 /* Pick n prompts round-robin across categories, so 36 matchup prompts don't crowd out the rest */
 function pickCats(list,n,rand,merged){
   var groups={},cats=[],out=[];
-  list.forEach(function(p){var g=merged==='g5'?p.g5:merged==='g3'?p.g3:merged?dgrp(p):p.c;if(!groups[g]){groups[g]=[];cats.push(g);}groups[g].push(p);});
+  list.forEach(function(p){var g=merged==='g7'?group7(p):merged==='g5'?p.g5:merged==='g3'?p.g3:merged?dgrp(p):p.c;if(!groups[g]){groups[g]=[];cats.push(g);}groups[g].push(p);});
   shuffle(cats,rand);
   while(out.length<n){
     var any=false;
@@ -2449,9 +2492,9 @@ function avail5(p,F){return available(p,F)&&(p.s5!=='N'||!p.data||pcount(p,F)>=N
    the most), and the seven groups with the most credit each deal one prompt from their own shuffled deck.
    Small groups come up less often, so a prompt takes about a month or longer to return. */
 /* recent (optional): prompts dealt lately, oldest first. They go to the back of the first decks. */
-function makeSched5(list,seed,recent){
+function makeSched5(list,seed,recent,groupOf){
   var S={seed:seed,groups:{},names:[],credit:{},rate:{},decks:{},cycles:{},last:{},order:{}};
-  list.forEach(function(p){var g=p.g5;if(!S.groups[g]){S.groups[g]=[];S.names.push(g);}S.groups[g].push(p);});
+  list.forEach(function(p){var g=groupOf?groupOf(p):p.g5;if(!S.groups[g]){S.groups[g]=[];S.names.push(g);}S.groups[g].push(p);});
   S.names.sort();
   var r=rng(seed+'|init'),c=1,cap=0.6,lo,hi,it;
   /* Rates add up to seven picks a day. A group's rate is its size over 30 (so a prompt takes a month to
@@ -2484,6 +2527,10 @@ function schedDay5(S){
 }
 q5fix();
 function pickRun(diff,F,rand,legacy){
+  if(!legacy&&Q7ON()){
+    var code7=diff==='legend'?'L':'N',own7=NORMALP.concat(GAMEP).filter(function(p){return set7(p)===code7&&avail7(p,F);});
+    return shuffle(pickCats(own7,7,rand,'g7'),rand);
+  }
   if(!legacy&&Q5ON()){
     var code5=diff==='legend'?'L':'N',own5=NORMALP.concat(GAMEP).filter(function(p){return p.s5===code5&&(!p.v6||Q6ON())&&avail5(p,F);});
     return shuffle(pickCats(own5,7,rand,'g5'),rand);
@@ -2547,6 +2594,21 @@ function set4(p){return (p.g3==='dex'&&/^dx/.test(p.id))?'L':p.set3;}
 var DWEIGHT3={type:2,matchup:2,names:2,stats:2,ability:2};
 function dailyPrompts(date,diff){
   if(date<DAILY_EPOCH)return pickRun(diff,ALLF,rng('pokedive|'+diff+'|'+date),true);
+  if(date>=DAILY_EPOCH7){
+    var code7=diff==='legend'?'L':'N',i7=Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(DAILY_EPOCH7+'T00:00:00Z'))/864e5),s7=DSCHED7[diff];
+    if(!s7){
+      /* anything dealt in the last 25 days, in either mode, waits its turn */
+      var pool7=NORMALP.concat(GAMEP).filter(function(p){return set7(p)===code7&&avail7(p,ALLF);}),seen7=[];
+      for(var k7=24;k7>=0;k7--)['normal','legend'].forEach(function(m){
+        dailyPrompts(new Date(Date.parse('2026-12-29T00:00:00Z')-k7*864e5).toISOString().slice(0,10),m).forEach(function(o){
+          pool7.forEach(function(p){if(p.q===o.q){var at=seen7.indexOf(p);if(at>=0)seen7.splice(at,1);seen7.push(p);}});
+        });
+      });
+      s7=DSCHED7[diff]={upTo:-1,days:[],S:makeSched5(pool7,'pd7|'+diff,seen7,group7)};
+    }
+    while(s7.upTo<i7){s7.upTo++;s7.days[s7.upTo]=schedDay5(s7.S);}
+    return shuffle(s7.days[i7].slice(),rng('pokedive7|'+diff+'|'+date));
+  }
   if(date>=DAILY_EPOCH6){
     /* from Dec 27, 2026: the v6 prompts join in, and anything dealt since Dec 5 waits its turn */
     var code6=diff==='legend'?'L':'N',i6=Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(DAILY_EPOCH6+'T00:00:00Z'))/864e5),s6=DSCHED6[diff];
@@ -6772,11 +6834,7 @@ function raidReject(msg){
 }
 function raidHideSug(){$('raid-sug').hidden=true;$('raid-sug').textContent='';raidSugRaw=null;}
 /* spelling help, same closeness rule as the dives, drawn from the raid pool */
-function raidNear(n){
-  var best=99,found=[];
-  for(var k in RAIDNORM){var thr=k.length<=5?1:k.length<=9?2:3,d=lev(n,k,thr);if(d<=thr){if(d<best){best=d;found=[];}if(d===best)found.push(RAIDNORM[k]);}}
-  return found.slice(0,3);
-}
+function raidNear(n){return nearNames([n],Object.keys(RAIDNORM)).map(function(k){return RAIDNORM[k];});}
 function raidSubmit(){
   var inp=$('raid-input'),raw=inp.value.trim();if(!raw||raidBusy)return;
   var n=norm(raw);n=ALIAS[n]||n;if(n==='nidoran')n='nidoranf';
