@@ -31,7 +31,7 @@ with sync_playwright() as P:
                 if x[4]:n6+=1
                 cnt[x[1]]=cnt.get(x[1],0)+1
             if 14<=k<19:print(m,d,[x[2][5:62] for x in r])
-        bad=[x for x in last if last[x]>=14 and (x.startswith('nl') or (m=='normal' and (x in('v613','v612','v6hor') or (x.startswith('eg') and x[2:].isdigit()))) or (m=='legend' and x=='bosheep'))];print(m,'wrongly dealt after the change:',bad,'| sheep dealt:',last.get('bosheep'),'folklore:',last.get('v613'))
+        bad=[x for x in last if last[x]>=14 and (x.startswith('nl') or x=='v6hor' or (m=='normal' and (x in('v613','v612','v6hor') or (x.startswith('eg') and x[2:].isdigit()))) or (m=='legend' and x=='bosheep'))];print(m,'wrongly dealt after the change:',bad,'| sheep dealt:',last.get('bosheep'),'folklore:',last.get('v613'))
         gaps=[g for g in gaps if g[2]>'2026-12-29'];gaps.sort();print(m,'shortest repeat gaps',gaps[:4],'new-style questions in 120 days',n6,cnt)
     for id,r in(('v68','Pidgeot'),('v68','Mewtwo'),('v60','Ponyta'),('v6gl','x'),('v6kgl','Onix'),('v611','Jigglypuff')):
         try:print(id,r,ev("([a,b])=>__D.j(a,b)",[id,r]))
